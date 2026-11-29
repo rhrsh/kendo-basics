@@ -30,7 +30,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 ## Laut sprechen
 
-- Was man laut sagt, wird mitgeübt. Bei Übungen mit 10× oder 20× zählt man laut mit (`z:1`), bei 20× zweimal bis zehn. Die Animation spricht bei jedem Schlag die nächste Zahl und zeigt sie an.
+- Was man laut sagt, wird mitgeübt. Bei Übungen mit 10× oder 20× zählt man laut mit (`z:1`), bei 20× zweimal bis zehn. Die Animation spricht bei jedem Schlag die nächste Zahl (Knopf „Zählen“). Im Bild steht das Zahlwort nur auf der Basics-Karte „Zählen bis zehn“, bei den übrigen gezählten Übungen steht dort gar kein Wort (auf Wunsch, auch kein „Men!“).
 - Kiai ist der Kampfschrei an sich, seine Form ist frei (Anfängern wird ein langes „Yaaa!“ empfohlen). Beim Schlag ruft man das Ziel („Men!“ …), das gehört ebenfalls zum Kiai. Bei Übungen mit Ziel ruft man also das Ziel. Steht in `r` ({t, y, s}) und erscheint in der Übung als „Rufen:“ mit eigenem Lautsprecher. Die Animation spricht den Ruf beim Schlag mit.
 - Schläge sind in `seq` über das Feld `ausruf` markiert: das Wort („Men!“) oder `"#"` für einen Schlag ohne eigenes Wort (dort setzt die App die Zahl ein). `poseAt` liefert `seg`, damit die App den Schlag erkennt.
 - In der Übung steht „Rufen: …“ nur als Text. Hören kann man es über den Knopf in der Animation (synchron). Einen eigenen Lautsprecher hat die Zeile nur, wenn die Animation etwas anderes ruft (`r.own`, z. B. „Yaaa!“ bei Kiai).
