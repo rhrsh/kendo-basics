@@ -7,6 +7,7 @@ Lern-App für die Kendo-Prüfung zum 6. Kyu. Zielgruppe: Kendo-Anfänger, Nutzun
 - Statische Seite ohne Build und ohne Abhängigkeiten. `index.html` lädt `anim3d.js`, danach `app.js` (klassische Scripts, kein ES-Modul).
 - `anim3d.js` definiert globale Konstanten (`EX`, `scene`, `poseAt`, …). `app.js` läuft in einem `{ }`-Block und darf keine gleichnamigen Top-Level-Namen anlegen.
 - Am Ende von `anim3d.js` steht ein `module.exports`-Guard, damit `tools/render-sheets.js` die Engine in Node laden kann.
+- PWA: `manifest.webmanifest`, `sw.js` (Netz zuerst, Cache als Rückfall), Icons in `icons/` (Quelle `icon.svg`). Bei neuen Dateien die Liste `FILES` in `sw.js` ergänzen und `V` hochzählen.
 
 ## Animations-Engine (`anim3d.js`)
 
@@ -34,3 +35,7 @@ Lern-App für die Kendo-Prüfung zum 6. Kyu. Zielgruppe: Kendo-Anfänger, Nutzun
 ## Prüfen
 
 Nach Änderungen an Posen oder Kameras: `node tools/render-sheets.js <übung>` ausführen und die Bilder in `sheets/` ansehen. Treffer, Überdeckungen und Bildausschnitt kontrollieren.
+
+## Veröffentlichen
+
+Die App läuft über GitHub Pages vom Branch `main`. Der Nutzer will nicht selbst mergen: Nach jeder fertigen Änderung einen Pull Request nach `main` erstellen und ihn direkt selbst mergen (Squash). Bei geänderten App-Dateien vorher `V` in `sw.js` hochzählen.
