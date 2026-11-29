@@ -41,7 +41,7 @@ Nach Änderungen an App-Dateien in `sw.js` die Version `V` hochzählen.
 | `app.js` | Karten-Daten (`D`), Kyu-Liste (`KYU`), Liste, Übungsansicht mit Blättern, Einstellungen, Sprachausgabe, Animations-Player |
 | `anim3d.js` | 3D-Engine: Figuren, Kamera, Posen und Ablauf jeder Übung (`EX`) |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Installierbare App: Name, Icon, Offline-Cache |
-| `audio/`, `tools/make-count-audio*.py` | Zähl-Aufnahmen (Kokoro, Open JTalk) und die Skripte, die sie erzeugen |
+| `audio/`, `tools/make-count-audio-kokoro.py` | Zähl-Aufnahmen (Kokoro) und das Skript, das sie erzeugt |
 | `tools/render-sheets.js` | Rendert Standbilder aller Keyframes zur Kontrolle |
 
 ## Standbilder prüfen
@@ -57,4 +57,4 @@ Die Bilder landen in `sheets/` (nicht im Repo).
 
 ## Lizenzen
 
-Die Zähl-Aufnahmen `audio/count-*-k.mp3` sind mit [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) erzeugt (Apache 2.0, Stimme jm_kumo). Die Aufnahmen `audio/count-*-m.mp3` sind mit [Open JTalk](https://open-jtalk.sourceforge.net/) erzeugt, mit der HTS-Stimme „nitech_jp_atr503_m001“ des Nagoya Institute of Technology ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
+Die Zähl-Aufnahmen in `audio/` sind mit [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) erzeugt (Apache 2.0, Stimme jm_kumo).
