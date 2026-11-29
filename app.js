@@ -58,7 +58,7 @@ const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},s
 const $=id=>document.getElementById(id);
 const avail=k=>D.some(x=>x.t===k);
 let area=store.get("area")==="b"?"b":"kyu",kyu=avail(store.get("kyu"))?store.get("kyu"):"6";
-let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")!=="0",countVar=store.get("countVar")==="a"?"a":"k";
+let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")==="1",countVar=store.get("countVar")==="a"?"a":"k";
 let voice=null,deVoice=null,voicesKnown=false,cur=-1;
 const key=()=>area==="b"?"b":kyu;
 const items=()=>D.map((x,i)=>({x,i})).filter(o=>o.x.t===key());
@@ -108,16 +108,26 @@ function go(dir){const its=items(),pos=its.findIndex(o=>o.i===cur),t=its[pos+dir
 let act=null;
 function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
  const svg=$("stage").querySelector("svg");svg.setAttribute("aria-label","Animation: "+D[i].n);
- act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,n:0,word:"",seg:0};
+ const ends=[];ex.fr.reduce((s,f)=>(ends.push(s+f.d),s+f.d),0);
+ act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
+ const hasHit=ex.fr.some(f=>f.ki);$("call").hidden=!hasHit;updCall();
  $("camname").textContent=ex.cams[0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
  act.raf=requestAnimationFrame(tick)}
 function tick(now){if(!act)return;
  if(!act.paused)act.t+=(now-act.last)*(slowAnim?.45:.8);act.last=now;
  try{const r=poseAt(act.ex.fr,act.t);
-  if(r.seg!==act.seg){act.seg=r.seg;const ki=act.ex.fr[r.seg].ki;if(ki&&!act.paused)hit(ki)}
+  // Treffer: Der Abschnitt mit „ausruf“ endet im Moment des Treffers. Ruf und Zahl starten kurz davor,
+  // damit die Verzögerung der Tonausgabe ausgeglichen ist (Aufnahme ~80 ms, Handy-Stimme ~200 ms).
+  const tm=act.t%act.tot,sp=slowAnim?.45:.8;let i=act.ends.findIndex(e=>tm<e);if(i<0)i=act.ends.length-1;
+  const ki=act.ex.fr[i].ki,key=Math.floor(act.t/act.tot)*1000+i;
+  if(ki&&act.fired!==key&&!act.paused&&(act.ends[i]-tm)/sp<=(act.z&&countVar==="k"?80:200)){act.fired=key;hit(ki)}
   act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?act.word:r.kw)}catch(e){console.error(e);stop();return}
  act.raf=requestAnimationFrame(tick)}
 function stop(){if(act){cancelAnimationFrame(act.raf);act=null}}
+// Knopf in der Animation: Zählen (bei Übungen mit z) bzw. Kiai mitsprechen, standardmäßig aus, gilt für alle Übungen
+function updCall(){const b=$("call");if(!act)return;
+ b.innerHTML=ICON.spk+(act.z?"Zählen":"Kiai");b.setAttribute("aria-pressed",callAnim);
+ b.setAttribute("aria-label",(act.z?"Mitzählen":"Kiai mitsprechen")+(callAnim?" ausschalten":" einschalten"))}
 // Beim Schlag: Zahl (bei Übungen mit z) oder Kiai mitsprechen und anzeigen
 function hit(ki){if(act.z){act.n=act.n%10+1;act.word=COUNT[act.n-1][0]+"!";if(callAnim)countOne(act.n-1)}
  else if(KIAI[ki]&&callAnim)say(KIAI[ki][0],KIAI[ki][1],1.1)}
@@ -153,7 +163,6 @@ function settings(){
  sheet(`<h3 id="sh">Einstellungen</h3>
   ${sw("slowSpeak",slowSpeak,"Langsam sprechen","Silben deutlicher, zum Nachsprechen")}
   ${sw("slowAnim",slowAnim,"Animation langsam","Gilt für alle Übungen")}
-  ${sw("callAnim",callAnim,"Ruf in der Animation","Kiai und Zählen beim Schlag mitsprechen")}
   <div class="opt static"><span class="t">Stimme<small>${vt}</small></span></div>
   <div class="opt static col"><span class="t">Zählen<small>Dojo: einsilbig wie im Training („itsch, nii, san …“), aus einer Aufnahme. Lehrbuch: vollständige Wörter („i-chi, ni, san …“), mit der Stimme des Handys.</small></span>
    <span class="seg"><button class="pill" data-cv="k" aria-pressed="${countVar==="k"}">Dojo</button><button class="pill" data-cv="a" aria-pressed="${countVar==="a"}">Lehrbuch</button></span></div>
@@ -172,7 +181,7 @@ document.addEventListener("click",e=>{
  if(b=q("[data-kyu]")){kyu=b.dataset.kyu;store.set("kyu",kyu);unsheet();renderList();return}
  if(q("#gear")||q("#gear2"))return settings();
  if(b=q("[data-sw]")){const k=b.dataset.sw,v=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",v);store.set(k,v?"1":"0");
-  if(k==="slowSpeak")slowSpeak=v;else if(k==="callAnim")callAnim=v;else slowAnim=v;return}
+  if(k==="slowSpeak")slowSpeak=v;else slowAnim=v;return}
  if(q("#scrim"))return unsheet();
  if(q("#back"))return history.back();
  if(b=q("#prev,#next")){if(b.dataset.go!=="")open(+b.dataset.go,"replace");return}
@@ -181,6 +190,7 @@ document.addEventListener("click",e=>{
  if(b=q("[data-cv]")){clearTimeout(seqTimer);document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));countVar=b.dataset.cv;store.set("countVar",countVar);document.querySelectorAll("[data-cv]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cv===countVar));return}
  if(!act)return;
  if(b=q("#pause")){act.paused=!act.paused;b.innerHTML=act.paused?ICON.play:ICON.pause;b.setAttribute("aria-label",act.paused?"Weiter":"Pause");return}
+ if(q("#call")){callAnim=!callAnim;store.set("callAnim",callAnim?"1":"0");updCall();if(!callAnim){try{speechSynthesis.cancel()}catch(e){}}return}
  if(q("#cam")){act.ci=(act.ci+1)%act.ex.cams.length;$("camname").textContent=act.ex.cams[act.ci][0];return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("sheet-on"))unsheet();else if(cur>=0)history.back()}
