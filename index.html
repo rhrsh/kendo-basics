@@ -105,6 +105,14 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 <div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" tabindex="-1"></div>
 <script src="anim3d.js"></script>
 <script src="app.js"></script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>
+// Updates: Kommt die App in den Vordergrund, fragt sie nach einer neuen sw.js. Übernimmt ein neuer Service Worker, lädt die Seite neu.
+if("serviceWorker" in navigator)addEventListener("load",()=>{
+ const had=!!navigator.serviceWorker.controller;let done=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});
+ navigator.serviceWorker.register("sw.js").then(reg=>{
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})})}).catch(()=>{});
+});
+</script>
 </body>
 </html>

@@ -142,6 +142,8 @@ $("detail").addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;
 $("detail").addEventListener("touchend",e=>{if(tx==null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(dx<0?1:-1)});
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-history.replaceState({},"");
+// Nach einem Neuladen (z. B. durch ein Update) die offene Übung wiederherstellen
+const st=history.state;
 renderList();
+if(st&&st.d!=null&&D[st.d]&&D[st.d].t===key())open(st.d);else if(!st)history.replaceState({},"");
 }

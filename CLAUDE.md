@@ -50,8 +50,10 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 ## Prüfen
 
-Nach Änderungen an Posen oder Kameras: `node tools/render-sheets.js <übung>` ausführen und die Bilder in `sheets/` ansehen. Treffer, Überdeckungen und Bildausschnitt kontrollieren.
+- Nach Änderungen an Posen oder Kameras: `node tools/render-sheets.js <übung>` ausführen und die Bilder in `sheets/` ansehen. Treffer, Überdeckungen und Bildausschnitt kontrollieren.
+- Die Standbilder zeigen nur Schlüsselposen. Fehler entstehen oft dazwischen, weil `lerp` die Schwertrichtung linear interpoliert: Liegen zwei Richtungen weit auseinander (z. B. Spitze hinten → Spitze vorne unten), schwingt das Shinai unten durch den Körper. Dann eine Zwischenpose über dem Kopf einfügen (siehe `JMID` bei Joge-buri).
+- `node tools/check-clipping.js` prüft alle Übungen alle 10 ms darauf, ob die Klinge Kopf oder Rumpf der eigenen Figur schneidet. Muss „fertig“ ohne Treffer ausgeben.
 
 ## Veröffentlichen
 
-Die App läuft über GitHub Pages vom Branch `main`. Der Nutzer will nicht selbst mergen: Nach jeder fertigen Änderung einen Pull Request nach `main` erstellen und ihn direkt selbst mergen (Squash). Bei geänderten App-Dateien vorher `V` in `sw.js` hochzählen.
+Die App läuft über GitHub Pages vom Branch `main`. Der Nutzer will nicht selbst mergen: Nach jeder fertigen Änderung einen Pull Request nach `main` erstellen und ihn direkt selbst mergen (Squash). Bei geänderten App-Dateien vorher `V` in `sw.js` hochzählen. Nur dann merkt die installierte App das Update: Sie prüft beim Zurückholen in den Vordergrund `sw.js` und lädt sich neu, wenn sich die Datei geändert hat.
