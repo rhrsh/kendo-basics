@@ -33,6 +33,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Was man laut sagt, wird mitgeübt. Bei Übungen mit 10× oder 20× zählt man laut mit (`z:1`), bei 20× zweimal bis zehn. Die Animation spricht bei jedem Schlag die nächste Zahl und zeigt sie an.
 - Kiai ist der Kampfschrei an sich, seine Form ist frei (Anfängern wird ein langes „Yaaa!“ empfohlen). Beim Schlag ruft man das Ziel („Men!“ …), das gehört ebenfalls zum Kiai. Bei Übungen mit Ziel ruft man also das Ziel. Steht in `r` ({t, y, s}) und erscheint in der Übung als „Rufen:“ mit eigenem Lautsprecher. Die Animation spricht den Ruf beim Schlag mit.
 - Schläge sind in `seq` über das Feld `ausruf` markiert: das Wort („Men!“) oder `"#"` für einen Schlag ohne eigenes Wort (dort setzt die App die Zahl ein). `poseAt` liefert `seg`, damit die App den Schlag erkennt.
+- In der Übung steht „Rufen: …“ nur als Text. Hören kann man es über den Knopf in der Animation (synchron). Einen eigenen Lautsprecher hat die Zeile nur, wenn die Animation etwas anderes ruft (`r.own`, z. B. „Yaaa!“ bei Kiai).
 - Mitsprechen in der Animation schaltet ein Knopf in der Animation selbst an und aus („Zählen“ bzw. „Rufen“, `callAnim`). Standard: aus. Die Wahl gilt für alle Übungen und bleibt gespeichert. Nicht in den Einstellungen (auf Wunsch).
 - Synchron: Ruf und Zahl kommen im Moment des Treffers, also am Ende des Abschnitts mit `ausruf`, gestartet 80 ms (Aufnahme) bzw. 200 ms (Handy-Stimme) vorher als Ausgleich für die Verzögerung der Tonausgabe.
 - Zählen klingt im Dojo einsilbig: Der letzte Vokal wird verschluckt (Vokal-Entstimmung: „ichi“ → „itsch“, „roku“ → „rok“), kurze Zahlen gedehnt („nii“, „goo“). Sieben spricht der Verein „tschi“ statt „shichi“ (vom Nutzer so gewünscht).
@@ -46,7 +47,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 - Zwei Ebenen: Liste (kompakte Zeilen, gruppiert nach `g`) und Übung. Tippen auf eine Zeile öffnet die Übung, die Animation läuft sofort, ohne extra Knopf.
 - In der Übung blättert man mit Wischen, mit den Knöpfen unten oder mit den Pfeiltasten durch alle Übungen des Bereichs. Die Android-Zurück-Taste führt zur Liste (`history.pushState`).
-- Die Reiter Basics und Kyu stehen immer unten, auch in der Übung (auf Wunsch). Die Blätterleiste sitzt in der Übung direkt darüber. Ein Tipp auf einen Reiter in der Übung führt zur Liste dieses Bereichs.
+- Die Reiter Basics und Kyu stehen immer unten, auch in der Übung (auf Wunsch). `.app` ist `position:fixed` mit `top/bottom:0` statt `height:100dvh`: In der installierten App auf dem Pixel fehlte mit `100dvh` die untere Leiste. Die Blätterleiste sitzt in der Übung direkt darüber. Ein Tipp auf einen Reiter in der Übung führt zur Liste dieses Bereichs.
 - Kopfzeile ist nur eine schmale Leiste. Einstellungen hinter dem Zahnrad: „Langsam sprechen“, „Animation langsam“, Anzeige der aktiven Stimme, Wahl der Zähl-Aussprache (Dojo/Lehrbuch), Quelle.
 - Es gibt keinen Abfrage-Modus mehr (auf Wunsch gestrichen) und keinen Knopf zur Wahl der Stimme.
 
