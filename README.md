@@ -1,13 +1,20 @@
 # Kendo Basics – 6. Kyu
 
-Lern-App für die erste Kendo-Prüfung (6. Kyu). Jede Übung hat eine Karte mit Name, deutscher Lautschrift, Erklärung, Sprachausgabe und einer animierten 3D-Figur.
+Lern-App für die Kendo-Kyu-Prüfungen. Jede Übung hat eine Karte mit Name, deutscher Lautschrift, Erklärung, Sprachausgabe und einer animierten 3D-Figur.
 
-Inhalte nach den Prüfungsanforderungen von [Frankfurt Kendo](https://frankfurt-kendo.de/kyu-pruefungen/):
+Inhalte nach der [Kyu-Prüfungsordnung des DKenB (2023)](https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf). Die App hat Reiter:
 
-- Fußarbeit: Ayumi-ashi, Okuri-ashi, Hiraki-ashi
-- Suburi: Joge-buri, Shomen-Suburi, Naname-buri, Sayu-Men
-- Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Kihon 1 und 2
-- Rollen: Kakarite, Motodachi
+- **6. Kyu**: nur was geprüft wird, mit der Anforderung auf der Karte
+  - Fußarbeit: Ayumi-ashi, Okuri-ashi
+  - Suburi: Joge-buri, Shomen-Suburi, Naname-buri, Sayu-Men
+  - Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Kihon 1 und 2
+- **Basics**: nötig, aber nicht eigens geprüft
+  - Haltung: Chūdan-no-kamae, Rei, Sonkyo
+  - Fußarbeit: Suri-ashi, Hiraki-ashi
+  - Schlag: Ki-ken-tai-itchi
+  - Begriffe: Suburi, Bokuto, Bokuto ni yoru …, Kakarite, Motodachi
+
+Weitere Kyu folgen Schritt für Schritt.
 
 ## Starten
 
@@ -31,7 +38,7 @@ Nach Änderungen an App-Dateien in `sw.js` die Version `V` hochzählen.
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Seite und Styles |
-| `app.js` | Karten-Daten (`D`), Filter, Abfrage-Modus, Sprachausgabe, Animations-Player |
+| `app.js` | Karten-Daten (`D`), Reiter (`TABS`), Filter, Abfrage-Modus, Sprachausgabe, Animations-Player |
 | `anim3d.js` | 3D-Engine: Figuren, Kamera, Posen und Ablauf jeder Übung (`EX`) |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Installierbare App: Name, Icon, Offline-Cache |
 | `tools/render-sheets.js` | Rendert Standbilder aller Keyframes zur Kontrolle |

@@ -1,7 +1,7 @@
 {
-  "name": "Kendo 6. Kyu",
+  "name": "Kendo Kyu",
   "short_name": "Kendo",
-  "description": "Alle Begriffe der ersten Kendo-Prüfung, zum Anhören und mit 3D-Animation.",
+  "description": "Kendo-Prüfungsinhalte nach Kyu, zum Anhören und mit 3D-Animation.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
