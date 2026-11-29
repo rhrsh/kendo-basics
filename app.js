@@ -15,7 +15,7 @@ const D=[
 {t:"b",g:"Fußarbeit",a:"suri",k:"すり足",y:"すりあし",n:"Suri-ashi",s:"su-ri a-schi",l:"„schleifender Fuß“",d:"Die Füße gleiten flach über den Boden, statt gehoben zu werden. Das Gewicht liegt auf den Ballen, die linke Ferse ist leicht angehoben. Grundlage für Ayumi-ashi und Okuri-ashi."},
 {t:"b",g:"Fußarbeit",a:"hiraki",k:"開き足",y:"ひらきあし",n:"Hiraki-ashi",s:"hi-ra-ki a-schi",l:"„öffnender Schritt“",d:"Schräg zur Seite ausweichen, der andere Fuß zieht nach, sodass du wieder zum Partner zeigst. Gehört zum Naname-buri."},
 {t:"b",g:"Schlag",a:"kiken",k:"気剣体一致",y:"きけんたいいっち",n:"Ki-ken-tai-itchi",s:"ki-ken-tai it-tschi",l:"„Geist, Schwert und Körper als Einheit“",d:"Ein gültiger Schlag entsteht nur, wenn drei Dinge im selben Moment passieren: der Ruf (Ki), der Treffer mit dem Shinai (Ken) und der Körper, der mit dem rechten Fuß aufsetzt (Tai). Beim Suburi übst du das schon: Fuß und Schlag kommen zusammen an."},
-{t:"b",g:"Sprache",a:"kiken",k:"気合",y:"きあい",n:"Kiai",s:"ki-ai",l:"„gesammelte Kraft“",d:"Der laute Ruf beim Schlag. Du rufst das Ziel, das du triffst: „Men!“, „Kote!“, „Dō!“ oder „Tsuki!“. Ohne Kiai gilt ein Treffer nicht, er gehört zu Ki-ken-tai-itchi. In den Bokuto-Formen ruft Kakarite, Motodachi bleibt still."},
+{t:"b",g:"Sprache",a:"kiken",r:{t:"zum Beispiel ein langes „Yaaa!“ (Anfänger), sonst frei",y:"やあああ",s:"jaaa"},k:"気合",y:"きあい",n:"Kiai",s:"ki-ai",l:"„gesammelte Kraft“",d:"Kiai ist der Kampfschrei, mit dem du Kampfgeist und Entschlossenheit zeigst. Wie er klingt, ist dir überlassen, kräftig muss er sein. Anfängern wird oft ein langes „Yaaa!“ empfohlen, zum Beispiel in Kamae vor dem Angriff. Beim Schlag selbst rufst du das Ziel: „Men!“, „Kote!“, „Dō!“ oder „Tsuki!“. Ohne diesen Ruf gilt ein Treffer nicht, er gehört zu Ki-ken-tai-itchi. In den Bokuto-Formen ruft Kakarite, Motodachi bleibt still."},
 {t:"b",g:"Sprache",a:"joge",z:1,k:"一から十",y:"いち、に、さん、し、ご、ろく、しち、はち、く、じゅう",n:"Zählen bis zehn",ks:"itsch, nii, san … dschuu",s:"itsch, nii, san, schii, goo, rok, tschi, hatsch, kuu, dschuu",l:"„eins bis zehn“",d:"Beim Suburi zählst du jeden Schlag laut mit. Bei 20 Wiederholungen zählst du zweimal bis zehn. Im Kendo sagt man „shi“ für vier und „ku“ für neun. Beim Zählen ist jede Zahl eine Silbe: Der letzte Vokal wird verschluckt („ichi“ klingt wie „itsch“, „roku“ wie „rok“), kurze Zahlen werden gedehnt („nii“, „goo“). Im 5. Kyu wird das Zählen geprüft."},
 {t:"b",g:"Sprache",a:"rei",k:"お願いします",y:"おねがいします",n:"Onegaishimasu",s:"o-ne-gai-schi-mas",l:"„Bitte (übe mit mir)“",d:"Sagst du beim Rei vor einer Übung mit Partner, vor dem Training zum Lehrer und vor der Prüfung."},
 {t:"b",g:"Sprache",a:"rei",k:"有難うございました",y:"ありがとうございました",n:"Arigatō gozaimashita",s:"a-ri-ga-too go-sai-ma-schi-ta",l:"„Vielen Dank“",d:"Sagst du beim Rei nach einer Übung mit Partner und am Ende des Trainings."},
@@ -124,10 +124,10 @@ function tick(now){if(!act)return;
   act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?act.word:r.kw)}catch(e){console.error(e);stop();return}
  act.raf=requestAnimationFrame(tick)}
 function stop(){if(act){cancelAnimationFrame(act.raf);act=null}}
-// Knopf in der Animation: Zählen (bei Übungen mit z) bzw. Kiai mitsprechen, standardmäßig aus, gilt für alle Übungen
+// Knopf in der Animation: Zählen (bei Übungen mit z) bzw. Ruf beim Schlag („Men!“ …) mitsprechen, standardmäßig aus, gilt für alle Übungen
 function updCall(){const b=$("call");if(!act)return;
- b.innerHTML=ICON.spk+(act.z?"Zählen":"Kiai");b.setAttribute("aria-pressed",callAnim);
- b.setAttribute("aria-label",(act.z?"Mitzählen":"Kiai mitsprechen")+(callAnim?" ausschalten":" einschalten"))}
+ b.innerHTML=ICON.spk+(act.z?"Zählen":"Rufen");b.setAttribute("aria-pressed",callAnim);
+ b.setAttribute("aria-label",(act.z?"Mitzählen":"Ruf beim Schlag mitsprechen")+(callAnim?" ausschalten":" einschalten"))}
 // Beim Schlag: Zahl (bei Übungen mit z) oder Kiai mitsprechen und anzeigen
 function hit(ki){if(act.z){act.n=act.n%10+1;act.word=COUNT[act.n-1][0]+"!";if(callAnim)countOne(act.n-1)}
  else if(KIAI[ki]&&callAnim)say(KIAI[ki][0],KIAI[ki][1],1.1)}
