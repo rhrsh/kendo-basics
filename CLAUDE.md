@@ -21,16 +21,23 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 ## Inhalte und Reiter
 
 - Quelle ist die Kyu-Prüfungsordnung des DKenB (2023): https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf
-- Reiter stehen in `TABS` in `app.js`: „Basics“ und je Kyu einer. Bisher gibt es nur den 6. Kyu. Den nächsten Kyu erst einbauen, wenn der Nutzer den vorigen freigibt.
-- In einen Kyu-Reiter kommt nur, was die Prüfungsordnung für diesen Kyu wörtlich abprüft. Jede solche Karte hat `p` mit der Anforderung („10×“, „beide Seiten“ …), angezeigt als „Prüfung:“.
+- Unten zwei Reiter: „Basics“ und „Kyu“. Der Kyu wird oben in der Leiste gewählt (`KYU` in `app.js`). Ein Kyu wird wählbar, sobald es Karten mit seinem `t` gibt, die anderen stehen als „folgt“ da. Bisher gibt es nur den 6. Kyu. Den nächsten Kyu erst einbauen, wenn der Nutzer den vorigen freigibt.
+- In einen Kyu-Reiter kommt nur, was die Prüfungsordnung für diesen Kyu wörtlich abprüft. Jede solche Karte hat `p` mit der Anforderung („10×“, „beide Seiten“ …), angezeigt als „Prüfung:“, und `pk` als Kurzform für die Liste. Lange Namen bekommen `kn`/`ks` (kurzer Name, kurze Lautschrift) für Liste und Blätterleiste.
 - Alles, was man dafür braucht, aber nicht eigens geprüft wird (Begriffe, Haltung, Etikette, Hilfs-Fußarbeit), kommt unter „Basics“ (`t:"b"`, ohne `p`).
 - Kommt eine Übung in mehreren Kyu vor (z. B. Joge-buri im 6. Kyu ×10, im 5. Kyu ×20), bekommt jeder Kyu eine eigene Karte mit eigener Anforderung. Die Animation in `EX` wird wiederverwendet.
 - Für spätere Kyu schon notiert: „Japanisch zählen“ steht in der Ordnung beim 5. Kyu.
 
+## Bedienung
+
+- Zwei Ebenen: Liste (kompakte Zeilen, gruppiert nach `g`) und Übung. Tippen auf eine Zeile öffnet die Übung, die Animation läuft sofort, ohne extra Knopf.
+- In der Übung blättert man mit Wischen, mit den Knöpfen unten oder mit den Pfeiltasten durch alle Übungen des Bereichs. Die Android-Zurück-Taste führt zur Liste (`history.pushState`).
+- Kopfzeile ist nur eine schmale Leiste. Einstellungen hinter dem Zahnrad: „Langsam sprechen“, „Animation langsam“, Anzeige der aktiven Stimme, Quelle.
+- Es gibt keinen Abfrage-Modus mehr (auf Wunsch gestrichen) und keinen Knopf zur Wahl der Stimme.
+
 ## Getroffene Entscheidungen
 
 - Keine japanischen Schriftzeichen anzeigen. Sie bleiben in `D` (`k`, `y`), weil die japanische Sprachausgabe die Kana liest.
-- Japanische Stimme bevorzugt. Fehlt sie auf dem Gerät, wird die deutsche Lautschrift vorgelesen.
+- Japanische Stimme ist immer Standard. Nur wenn das Gerät keine japanische Stimme hat, liest die App automatisch die deutsche Lautschrift. Der Nutzer kann das nicht umschalten.
 - Keine YouTube- oder Fremdvideos.
 - Animationen im 3D-Stil. Bevorzugte Ansicht: über die Schulter des Angreifers. Die zweite Ansicht ist per Knopf erreichbar.
 - Statt einer Schrittliste erscheint beim Treffer der Ausruf („Men!“, „Kote!“, „Dō!“, „Tsuki!“).

@@ -2,101 +2,109 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kendo Kyu</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f2a48">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ruhig, klar, wie ein Lernheft im Dojo
-   IDEA: Namenstafeln (Nafuda) an der Dojowand, eine Tafel pro Begriff
-   PICTURE: die Tafeln selbst, mit großem Kanji und Abspiel-Knopf
-   COLOUR and TYPE: Indigo wie Keikogi, Holz, Zinnober als Akzent; Zen Kaku Gothic + Shippori Mincho
-   LAYOUT: Titel, Filter, Tafelraster; auf dem Handy eine Spalte */
+/* Aufbau: schmale Leiste oben, Liste oder Übung in der Mitte, Reiter Basics | Kyu unten.
+   Farben: Indigo wie Keikogi, Holz, Zinnober als Akzent; Schrift Zen Kaku Gothic New */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4efe4,#121a2c);--ink:light-dark(#1b2338,#ece5d6);--soft:light-dark(#5d6478,#a9adbb);
---wood:light-dark(#fffaf0,#1c2740);--edge:light-dark(#dccfb4,#2f3b58);--indigo:light-dark(#1f2a48,#c9d3ee);
---red:light-dark(#b8361f,#ef7a5f);--chip:light-dark(#e7dcc6,#243151)}
+--wood:light-dark(#fffaf0,#1c2740);--edge:light-dark(#dccfb4,#2f3b58);--bar:#1f2a48;--onbar:#f4efe4;
+--red:light-dark(#b8361f,#ef7a5f);--chip:light-dark(#e7dcc6,#243151);--ok:light-dark(#2e7d4f,#7fd1a0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
-header{background:var(--indigo);color:var(--bg)}
-header .band{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
-h1 small{display:block;font-size:16px;font-weight:400;opacity:.8;margin-top:8px;line-height:1.4}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-button,input{font:inherit}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--edge);background:var(--chip);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:focus-visible,.play:focus-visible,.reveal:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts .chip{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 45%,transparent)}
-.opts .chip[aria-pressed=true]{background:var(--bg);color:var(--indigo)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
-.card{background:var(--wood);border:1px solid var(--edge);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;gap:14px;align-items:flex-start}
-.kanji{font-family:"Shippori Mincho",serif;font-size:30px;line-height:1.1;color:var(--indigo);writing-mode:horizontal-tb}
-.kana{color:var(--soft);font-size:14px}
-.name{font-size:21px;font-weight:700;line-height:1.2;margin:2px 0 0}
-.say{font-size:15px;color:var(--red);font-weight:500}
-.play{flex:none;margin-left:auto;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
-.play svg{width:22px;height:22px}
-.play.on{animation:pulse .9s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.play.on{animation:none}}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.app{height:100dvh;max-width:640px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+.view{flex:1;display:flex;flex-direction:column;min-height:0}
+.detail #listview,body:not(.detail) #detail{display:none}
+.bar{flex:none;min-height:56px;padding:env(safe-area-inset-top) 4px 0 16px;background:var(--bar);color:var(--onbar);display:flex;align-items:center;gap:4px}
+.bar h1{flex:1;margin:0;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.bar small{font-weight:400;opacity:.75;font-size:15px}
+#detail .bar{padding-left:4px}#detail .bar h1{font-size:17px}
+.ib{flex:none;width:48px;height:48px;border:0;background:transparent;color:inherit;display:grid;place-items:center;border-radius:50%}
+.ib svg{width:24px;height:24px}
+.kyusel{border:1px solid color-mix(in srgb,var(--onbar) 45%,transparent);background:transparent;color:var(--onbar);border-radius:18px;min-height:36px;padding:0 12px;font-size:15px}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#list{padding:4px 16px 16px}
+#list h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px;font-weight:700}
+.row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--wood);border:1px solid var(--edge);border-radius:12px;padding:10px 8px 10px 14px;margin-bottom:8px;min-height:64px}
+.row .t{flex:1;display:flex;flex-direction:column}
+.row .n{font-weight:700;font-size:18px;line-height:1.25}
+.row .s{color:var(--red);font-size:14px}
+.badge{font-size:14px;font-weight:700;background:var(--chip);border-radius:14px;padding:3px 10px;white-space:nowrap}
+.chev{flex:none;width:20px;height:20px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin:18px 2px 0}
+nav{flex:none;display:flex;background:var(--wood);border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:60px;border:0;background:transparent;font-size:16px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button::before{content:"";width:28px;height:4px;border-radius:2px}
+nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::before{background:var(--red)}
+.stage{flex:none;position:relative;background:#efe6d4;border-bottom:1px solid var(--edge)}
+.stage svg{display:block;width:100%;height:auto;max-height:46dvh}
+.camname{position:absolute;left:10px;top:10px;font-size:13px;color:#5d6478;background:rgba(255,250,240,.88);padding:2px 9px;border-radius:10px}
+.ov{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+.ov button{height:44px;min-width:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(27,35,56,.85);color:#fff;font-size:14px;display:grid;place-items:center}
+.ov svg{width:18px;height:18px}
+.dots{display:flex;gap:5px;justify-content:center;padding:10px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--edge)}.dots i.on{background:var(--red)}
+#dbody{padding:12px 16px 20px}
+.hd{display:flex;align-items:flex-start;gap:12px}
+.hd>div{flex:1}
+.dn{font-size:26px;font-weight:700;line-height:1.15;margin:0}
+.hd .s{color:var(--red);font-size:16px}
+.spk{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center}
+.spk svg{width:22px;height:22px}
+.spk.on{animation:pulse .9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.spk.on{animation:none}}
 @keyframes pulse{50%{transform:scale(.92)}}
-.lit{font-size:14px;color:var(--soft);font-style:italic}
-.desc{margin:0}
-.hidden .lit,.hidden .desc,.hidden .vid{display:none}
-.reveal{display:none;min-height:44px;border:1px dashed var(--edge);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
-.hidden .reveal{display:block}
-.tag{font-size:13px;color:var(--soft)}
-.vid{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--edge);padding-top:10px}
-.vid input{flex:1 1 180px;min-height:44px;font-size:16px;padding:0 10px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink)}
-.vid a{color:var(--red);font-weight:500}
-.show{min-height:44px;border:0;border-radius:8px;background:var(--indigo);color:var(--bg);cursor:pointer;font-weight:500}
-.show:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.hidden .show,.hidden .stage{display:none!important}
-.stage{display:none;background:var(--bg);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
-.stage.on{display:block}
-.stage svg{display:block;width:100%;height:auto}
-.vt{font-size:13px;color:var(--soft);padding:8px 10px 0}
-.steps{margin:0;padding:6px 12px 12px 34px;font-size:14px;line-height:1.45;color:var(--soft)}
-.steps li{padding:2px 4px;border-radius:4px}
-.steps li.now{color:var(--ink);font-weight:700;background:var(--chip)}
-.ctl{display:flex;gap:8px;padding:8px 10px 0}
-.ctl button{flex:1;min-height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--wood);color:var(--ink);cursor:pointer;font-size:15px}
-.ctl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.note{font-size:14px;color:var(--soft);max-width:70ch}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--edge);margin-bottom:16px}
-.tab{flex:0 1 auto;min-height:48px;padding:0 20px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:transparent;color:var(--soft);font-size:17px;font-weight:700;cursor:pointer}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
-.tab:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-.req{font-size:15px;background:var(--chip);border-left:3px solid var(--red);border-radius:4px;padding:6px 10px}
-.req b{font-weight:700}
-.warn{background:var(--chip);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:14px;display:none}
+.req{margin-top:14px;font-size:16px;background:var(--chip);border-left:3px solid var(--red);border-radius:4px;padding:8px 12px}
+.lit{margin-top:12px;color:var(--soft);font-style:italic;font-size:15px}
+.desc{margin:6px 0 0}
+.pager{flex:none;display:flex;border-top:1px solid var(--edge);background:var(--wood);padding-bottom:env(safe-area-inset-bottom)}
+.pager button{flex:1;min-height:60px;border:0;background:transparent;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:15px;text-align:left;line-height:1.25}
+.pager button:disabled{cursor:default}
+.pager #next{justify-content:flex-end;text-align:right;border-left:1px solid var(--edge)}
+.pager #prev .chev{transform:scaleX(-1)}
+.pager small{display:block;color:var(--soft);font-size:12px}
+#scrim{position:fixed;inset:0;background:rgba(10,14,25,.45);display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;max-height:85dvh;overflow:auto;background:var(--wood);border-radius:18px 18px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));display:none;outline:none}
+.sheet-on #scrim,.sheet-on #sheet{display:block}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--edge);margin:0 auto 14px}
+#sheet h3{margin:0 0 6px;font-size:20px}
+.opt{width:100%;display:flex;align-items:center;gap:12px;padding:14px 0;border:0;border-bottom:1px solid var(--edge);background:transparent;text-align:left}
+.opt .t{flex:1;font-size:17px}.opt small{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:2px}
+.opt.static{cursor:default}.opt.off{opacity:.5}
+.sw{flex:none;width:52px;height:32px;border-radius:16px;background:var(--edge);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
+[aria-checked=true] .sw{background:var(--red)}[aria-checked=true] .sw::after{left:23px}
+.ok{color:var(--ok);font-weight:700}
+.src{font-size:14px;color:var(--soft);margin:14px 0 0}.src a{color:var(--red)}
 </style>
 </head>
 <body>
-<header><div class="band">
-  <h1>Kendo Kyu<small>Prüfungsinhalte zum Anhören und Ansehen</small></h1>
-  <div class="opts">
-    <button class="chip" id="slow" aria-pressed="true">Langsam sprechen</button>
-    <button class="chip" id="quiz" aria-pressed="false">Abfrage-Modus</button>
-    <button class="chip" id="lang" aria-pressed="false">Stimme: Japanisch</button>
-  </div>
-</div></header>
-<main class="band">
-  <div class="warn" id="warn">Auf diesem Gerät gibt es keine japanische Stimme. Die App liest deshalb die deutsche Lautschrift vor. Das klingt nah am Original, aber nicht perfekt.</div>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Bereich"></div>
-  <div class="bar" id="filters"></div>
-  <div class="grid" id="grid"></div>
-  <p class="note" style="margin-top:28px">Die Stimme kommt von deinem Handy und klingt etwas maschinell, die Silben und Betonung stimmen aber.</p>
-  <p class="note">Prüfungsinhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf" style="color:var(--red)">Kyu-Prüfungsordnung des DKenB (2023)</a>. Unter „Basics“ steht, was nicht eigens geprüft wird, aber für die Prüfung nötig ist.</p>
-</main>
+<div class="app">
+ <section class="view" id="listview">
+  <header class="bar"><h1 id="title">Kendo</h1><button class="ib" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+  <main class="scroll" id="list"></main>
+  <nav aria-label="Bereich"><button data-area="b">Basics</button><button data-area="kyu">Kyu</button></nav>
+ </section>
+ <section class="view" id="detail">
+  <header class="bar"><button class="ib" id="back" aria-label="Zurück zur Liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h1 id="dtitle"></h1><button class="ib" id="gear2" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+  <div class="stage" id="stage"><svg viewBox="0 0 380 330" role="img" preserveAspectRatio="xMidYMid meet"></svg><span class="camname" id="camname"></span>
+   <div class="ov"><button id="pause" aria-label="Pause"></button><button id="cam" aria-label="Ansicht wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button><button id="speed">Langsam</button></div></div>
+  <main class="scroll" id="dmain"><div class="dots" id="dots"></div><div id="dbody"></div></main>
+  <div class="pager"><button id="prev"></button><button id="next"></button></div>
+ </section>
+</div>
+<div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" tabindex="-1"></div>
 <script src="anim3d.js"></script>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>

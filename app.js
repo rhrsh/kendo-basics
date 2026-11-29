@@ -1,14 +1,14 @@
 {
-// t: Reiter ("b" = Basics, "6" = 6. Kyu …), g: Abschnitt, a: Animation in EX, p: Anforderung laut DKenB-Prüfungsordnung (nur bei Kyu-Karten)
+// t: Bereich ("b" = Basics, "6" = 6. Kyu …), g: Abschnitt, a: Animation in EX, p: Anforderung laut DKenB-Prüfungsordnung (nur bei Kyu-Karten), pk: Kurzform von p für die Liste, kn/ks: kurzer Name und kurze Lautschrift für Liste und Blätterleiste
 const D=[
-{t:"6",g:"Fußarbeit",a:"ayumi",p:"1 Bahn vorwärts, im Kamae",k:"歩み足",y:"あゆみあし",n:"Ayumi-ashi",s:"a-ju-mi a-schi",l:"„gehender Schritt“",d:"Normales Gehen: Die Füße überholen sich abwechselnd. Sie gleiten dabei über den Boden (Suri-ashi), das Shinai bleibt in Chūdan-no-kamae."},
-{t:"6",g:"Fußarbeit",a:"okuri",p:"1 Bahn vorwärts und 1 Bahn rückwärts, im Kamae",k:"送り足",y:"おくりあし",n:"Okuri-ashi",s:"o-ku-ri a-schi",l:"„nachziehender Schritt“",d:"Die wichtigste Fußarbeit im Kendo. Rechter Fuß bleibt vorne: Vorwärts geht rechts zuerst und links zieht sofort nach, rückwärts geht links zuerst."},
-{t:"6",g:"Suburi",a:"joge",p:"10×",k:"上下振り",y:"じょうげぶり",n:"Joge-buri",s:"dschoo-ge bu-ri",l:"„Oben-unten-Schwung“",d:"Großer Bogen: Shinai weit über den Kopf nach hinten, dann gerade nach vorne unten bis etwa Kniehöhe."},
-{t:"6",g:"Suburi",a:"shomen",p:"10×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt etwa auf Augenhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
-{t:"6",g:"Suburi",a:"naname",p:"10×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Diagonale Schläge von oben links und oben rechts, dazu Hiraki-ashi zur Seite (siehe Basics)."},
-{t:"6",g:"Suburi",a:"sayu",p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
-{t:"6",g:"Bokuto",a:"form1",p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
-{t:"6",g:"Bokuto",a:"form2",p:"beide Seiten: als Kakarite und als Motodachi",k:"基本二 二・三段の技",y:"きほんに にさんだんのわざ",n:"Kihon 2: Ni-san-dan no waza",s:"ki-hon ni, ni-san-dan no wa-sa",l:"„Techniken in zwei oder drei Stufen“",d:"Form 2 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: die Kombination Kote–Men, zwei Schläge direkt hintereinander."},
+{t:"6",g:"Fußarbeit",a:"ayumi",pk:"1 Bahn",p:"1 Bahn vorwärts, im Kamae",k:"歩み足",y:"あゆみあし",n:"Ayumi-ashi",s:"a-ju-mi a-schi",l:"„gehender Schritt“",d:"Normales Gehen: Die Füße überholen sich abwechselnd. Sie gleiten dabei über den Boden (Suri-ashi), das Shinai bleibt in Chūdan-no-kamae."},
+{t:"6",g:"Fußarbeit",a:"okuri",pk:"vor + zurück",p:"1 Bahn vorwärts und 1 Bahn rückwärts, im Kamae",k:"送り足",y:"おくりあし",n:"Okuri-ashi",s:"o-ku-ri a-schi",l:"„nachziehender Schritt“",d:"Die wichtigste Fußarbeit im Kendo. Rechter Fuß bleibt vorne: Vorwärts geht rechts zuerst und links zieht sofort nach, rückwärts geht links zuerst."},
+{t:"6",g:"Suburi",a:"joge",pk:"10×",p:"10×",k:"上下振り",y:"じょうげぶり",n:"Joge-buri",s:"dschoo-ge bu-ri",l:"„Oben-unten-Schwung“",d:"Großer Bogen: Shinai weit über den Kopf nach hinten, dann gerade nach vorne unten bis etwa Kniehöhe."},
+{t:"6",g:"Suburi",a:"shomen",pk:"10×",p:"10×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt etwa auf Augenhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
+{t:"6",g:"Suburi",a:"naname",pk:"10×",p:"10×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Diagonale Schläge von oben links und oben rechts, dazu Hiraki-ashi zur Seite (siehe Basics)."},
+{t:"6",g:"Suburi",a:"sayu",pk:"10×",p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
+{t:"6",g:"Bokuto",a:"form1",pk:"beide Seiten",p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",kn:"Kihon 1",ks:"ki-hon i-tschi",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
+{t:"6",g:"Bokuto",a:"form2",pk:"beide Seiten",p:"beide Seiten: als Kakarite und als Motodachi",k:"基本二 二・三段の技",y:"きほんに にさんだんのわざ",kn:"Kihon 2",ks:"ki-hon ni",n:"Kihon 2: Ni-san-dan no waza",s:"ki-hon ni, ni-san-dan no wa-sa",l:"„Techniken in zwei oder drei Stufen“",d:"Form 2 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: die Kombination Kote–Men, zwei Schläge direkt hintereinander."},
 {t:"b",g:"Haltung",a:"kamae",k:"中段の構え",y:"ちゅうだんのかまえ",n:"Chūdan-no-kamae",s:"tschuu-dan no ka-ma-e",l:"„Haltung der mittleren Stufe“",d:"Die Grundhaltung im Kendo. Rechter Fuß vorne, linke Ferse leicht angehoben. Die linke Faust etwa eine Faust breit vor dem Bauchnabel, die Spitze zeigt auf die Kehle des Partners. Fußarbeit wird in der Prüfung in dieser Haltung gezeigt."},
 {t:"b",g:"Haltung",a:"rei",k:"礼",y:"れい",n:"Rei",s:"ree",l:"„Gruß, Verbeugung“",d:"Verbeugung als Zeichen von Respekt. Zum Partner etwa 15°, der Blick bleibt beim Partner. Zur Stirnseite des Dojo und zum Lehrer etwa 30°. Das Shinai hältst du dabei in der linken Hand, die Spitze schräg nach vorne unten (Sagetō). Jede Übung mit Partner beginnt und endet mit Rei."},
 {t:"b",g:"Haltung",a:"sonkyo",k:"蹲踞",y:"そんきょ",n:"Sonkyo",s:"son-kjo",l:"„Hocke“",d:"Aufrechte Hocke auf den Fußballen: Fersen hoch, Knie geöffnet, Rücken gerade, Shinai in Chūdan. Zu Beginn und am Ende einer Übung mit Partner."},
@@ -17,99 +17,134 @@ const D=[
 {t:"b",g:"Schlag",a:"kiken",k:"気剣体一致",y:"きけんたいいっち",n:"Ki-ken-tai-itchi",s:"ki-ken-tai it-tschi",l:"„Geist, Schwert und Körper als Einheit“",d:"Ein gültiger Schlag entsteht nur, wenn drei Dinge im selben Moment passieren: der Ruf (Ki), der Treffer mit dem Shinai (Ken) und der Körper, der mit dem rechten Fuß aufsetzt (Tai). Beim Suburi übst du das schon: Fuß und Schlag kommen zusammen an."},
 {t:"b",g:"Begriffe",a:"shomen",k:"素振り",y:"すぶり",n:"Suburi",s:"su-bu-ri",l:"„leeres Schwingen“",d:"Schläge in die Luft, ohne Partner. Damit übst du Schwung, Griff und das Zusammenspiel von Armen und Füßen."},
 {t:"b",g:"Begriffe",a:"form1",k:"木刀",y:"ぼくとう",n:"Bokuto",s:"bok-too",l:"„Holzschwert“",d:"Das Holzschwert, mit dem die Partnerformen geübt werden."},
-{t:"b",g:"Begriffe",a:"form1",k:"木刀による剣道基本技稽古法",y:"ぼくとうによるけんどうきほんわざけいこほう",n:"Bokuto ni yoru Kendo Kihon-waza Keiko-ho",s:"bok-too ni jo-ru ken-doo ki-hon wa-sa kee-ko hoo",l:"„Übungsmethode der Kendo-Grundtechniken mit dem Holzschwert“",d:"Neun Partnerformen mit dem Bokuto. Jede Form wird auf beiden Seiten gezeigt, also einmal als Kakarite und einmal als Motodachi. Im 6. Kyu werden Form 1 und 2 geprüft."},
+{t:"b",g:"Begriffe",a:"form1",k:"木刀による剣道基本技稽古法",y:"ぼくとうによるけんどうきほんわざけいこほう",kn:"Bokuto ni yoru …",ks:"bok-too ni jo-ru …",n:"Bokuto ni yoru Kendo Kihon-waza Keiko-ho",s:"bok-too ni jo-ru ken-doo ki-hon wa-sa kee-ko hoo",l:"„Übungsmethode der Kendo-Grundtechniken mit dem Holzschwert“",d:"Neun Partnerformen mit dem Bokuto. Jede Form wird auf beiden Seiten gezeigt, also einmal als Kakarite und einmal als Motodachi. Im 6. Kyu werden Form 1 und 2 geprüft."},
 {t:"b",g:"Begriffe",a:"form1k",k:"掛かり手",y:"かかりて",n:"Kakarite",s:"ka-ka-ri-te",l:"„der Angreifende“",d:"Die Person, die die Technik ausführt und schlägt."},
 {t:"b",g:"Begriffe",a:"form1m",k:"元立ち",y:"もとだち",n:"Motodachi",s:"mo-to-da-tschi",l:"„der Empfangende“",d:"Die Person, die die Öffnung zeigt und den Schlag annimmt."}
 ];
-// Reiter in der Reihenfolge der Anzeige. Weitere Kyu kommen hier dazu.
-const TABS=[["b","Basics"],["6","6. Kyu"]];
+// Kyu-Auswahl. Ein Kyu ist wählbar, sobald es Karten mit diesem t gibt.
+const KYU=[["6","6. Kyu"],["5","5. Kyu"],["4","4. Kyu"],["3","3. Kyu"],["2","2. Kyu"],["1","1. Kyu"]];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let tab=TABS.some(t=>t[0]===store.get("tab"))?store.get("tab"):"6",cur="Alle",quiz=false,slow=true,voice=null,deVoice=null,useDe=false;
-const grid=document.getElementById("grid"),filters=document.getElementById("filters"),tabs=document.getElementById("tabs");
-const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-function safeUrl(u){return /^https:\/\//i.test(u)?u:""}
-function render(){
-  stop();
-  tabs.innerHTML=TABS.map(([id,name])=>`<button role="tab" class="tab" data-t="${id}" aria-selected="${id===tab}">${esc(name)}</button>`).join("");
-  const groups=["Alle",...new Set(D.filter(x=>x.t===tab).map(x=>x.g))];
-  if(!groups.includes(cur))cur="Alle";
-  filters.innerHTML=groups.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===cur}">${esc(g)}</button>`).join("");
-  grid.innerHTML=D.map((x,i)=>({x,i})).filter(o=>o.x.t===tab&&(cur==="Alle"||o.x.g===cur)).map(({x,i})=>{
-    return `<article class="card${quiz?" hidden":""}" id="c${i}">
-      <div class="top"><div>
-        <p class="name">${esc(x.n)}</p>
-        <div class="say">${esc(x.s)}</div>
-      </div>
-      <button class="play" data-i="${i}" aria-label="${esc(x.n)} anhören">${icon}</button></div>
-      ${x.p?`<div class="req"><b>Prüfung:</b> ${esc(x.p)}</div>`:""}
-      <div class="lit">${esc(x.l)}</div>
-      <p class="desc">${esc(x.d)}</p>
-      <button class="show" data-a="${i}">Bewegung zeigen</button>
-      <div class="stage" id="s${i}"></div>
-      <button class="reveal" data-r="${i}">Bedeutung zeigen</button>
-      <div class="tag">${esc(x.g)}</div>
-    </article>`}).join("");
+const $=id=>document.getElementById(id);
+const avail=k=>D.some(x=>x.t===k);
+let area=store.get("area")==="b"?"b":"kyu",kyu=avail(store.get("kyu"))?store.get("kyu"):"6";
+let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0";
+let voice=null,deVoice=null,voicesKnown=false,cur=-1;
+const key=()=>area==="b"?"b":kyu;
+const items=()=>D.map((x,i)=>({x,i})).filter(o=>o.x.t===key());
+const ICON={
+ spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>'};
+
+// ---------- Liste ----------
+function renderList(){
+ $("title").innerHTML=area==="b"?'Kendo <small>Basics</small>':`Kendo <button class="kyusel" id="kyusel" aria-haspopup="dialog">${esc(KYU.find(k=>k[0]===kyu)[1])} <span aria-hidden="true">▾</span></button>`;
+ document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area?"page":"false"));
+ const its=items(),gs=[...new Set(its.map(o=>o.x.g))];
+ $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2>`+its.filter(o=>o.x.g===g).map(({x,i})=>
+  `<button class="row" data-open="${i}"><span class="t"><span class="n">${esc(x.kn||x.n)}</span><span class="s">${esc(x.ks||x.s)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")).join("")
+  +`<p class="note">${area==="b"?"Hier steht, was nicht eigens geprüft wird, aber für die Prüfung nötig ist.":"Nur was die Prüfungsordnung für diesen Kyu verlangt. Grundlagen stehen unter „Basics“."}</p>`;
 }
-function pickVoice(){
-  if(!("speechSynthesis" in window))return;
-  const vs=speechSynthesis.getVoices();
-  voice=vs.find(v=>/^ja/i.test(v.lang))||null;
-  deVoice=vs.find(v=>/^de/i.test(v.lang))||null;
-  if(vs.length&&!voice)useDe=true;
-  document.getElementById("warn").style.display=(vs.length&&!voice)?"block":"none";
-  updLang();
+
+// ---------- Übung ----------
+function open(i,mode){
+ cur=i;const x=D[i],its=items(),pos=its.findIndex(o=>o.i===i),sec=its.filter(o=>o.x.g===x.g),sp=sec.findIndex(o=>o.i===i);
+ const prev=its[pos-1],next=its[pos+1];
+ $("dtitle").innerHTML=`${esc(x.g)} <small>${sp+1} von ${sec.length}</small>`;
+ $("dots").innerHTML=sec.map((o,k)=>`<i class="${k===sp?"on":""}"></i>`).join("");
+ $("dbody").innerHTML=`<div class="hd"><div><h2 class="dn">${esc(x.n)}</h2><div class="s">${esc(x.s)}</div></div>
+  <button class="spk" id="spk" aria-label="${esc(x.n)} anhören">${ICON.spk}</button></div>
+  ${x.p?`<div class="req"><b>Prüfung:</b> ${esc(x.p)}</div>`:""}
+  <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>`;
+ $("prev").innerHTML=prev?`${ICON.chev}<span><small>zurück</small>${esc(prev.x.kn||prev.x.n)}</span>`:"";
+ $("next").innerHTML=next?`<span><small>weiter</small>${esc(next.x.kn||next.x.n)}</span>${ICON.chev}`:"";
+ $("prev").disabled=!prev;$("next").disabled=!next;
+ $("prev").dataset.go=prev?prev.i:"";$("next").dataset.go=next?next.i:"";
+ document.body.classList.add("detail");
+ $("dmain").scrollTop=0;
+ if(mode==="push")history.pushState({d:i},"");else if(mode==="replace")history.replaceState({d:i},"");
+ play(i);
 }
-function updLang(){
-  const b=document.getElementById("lang");
-  b.textContent=useDe?"Stimme: Deutsch (Lautschrift)":"Stimme: Japanisch";
-  b.setAttribute("aria-pressed",useDe);
-}
-const deText=s=>s.replace(/-/g,"");
-function speak(i,btn){
-  if(!("speechSynthesis" in window)){document.getElementById("warn").style.display="block";return}
-  try{
-    speechSynthesis.cancel();
-    const de=useDe||!voice;
-    const u=new SpeechSynthesisUtterance(de?deText(D[i].s):D[i].y);
-    if(de){u.lang="de-DE";if(deVoice)u.voice=deVoice}else{u.lang="ja-JP";u.voice=voice}
-    u.rate=slow?(de?0.7:0.6):0.95;
-    document.querySelectorAll(".play.on").forEach(b=>b.classList.remove("on"));
-    btn.classList.add("on");
-    u.onend=u.onerror=()=>btn.classList.remove("on");
-    speechSynthesis.speak(u);
-  }catch(e){btn.classList.remove("on")}
-}
-document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;cur="Alle";store.set("tab",tab);render();return}
-  const f=e.target.closest("[data-g]");if(f){cur=f.dataset.g;render();return}
-  const p=e.target.closest(".play");if(p){speak(+p.dataset.i,p);return}
-  const a=e.target.closest("[data-a]");if(a){const i=+a.dataset.a;if(act&&act.i===i)stop();else play(i);return}
-  const r=e.target.closest("[data-r]");if(r){document.getElementById("c"+r.dataset.r).classList.remove("hidden");return}
-});
-const qb=document.getElementById("quiz"),sb=document.getElementById("slow");
-qb.addEventListener("click",()=>{quiz=!quiz;qb.setAttribute("aria-pressed",quiz);render()});
-sb.addEventListener("click",()=>{slow=!slow;sb.setAttribute("aria-pressed",slow)});
-document.getElementById("lang").addEventListener("click",()=>{
-  if(!voice&&useDe){document.getElementById("warn").style.display="block";return}
-  useDe=!useDe;updLang();
-});
-let act=null,speed=0.45;
+function close(){stop();cur=-1;document.body.classList.remove("detail")}
+function go(dir){const its=items(),pos=its.findIndex(o=>o.i===cur),t=its[pos+dir];if(t)open(t.i,"replace")}
+
+// ---------- Animation ----------
+let act=null;
+function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
+ const svg=$("stage").querySelector("svg");svg.setAttribute("aria-label","Animation: "+D[i].n);
+ act={ex,ci:0,svg,t:0,last:performance.now(),paused:false};
+ $("camname").textContent=ex.cams[0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
+ act.raf=requestAnimationFrame(tick)}
 function tick(now){if(!act)return;
-  if(!act.paused)act.t+=(now-act.last)*speed;act.last=now;
-  try{const r=poseAt(act.ex.fr,act.t);act.svg.innerHTML=scene(act.ex,act.ci,r.p,r.kw)}catch(e){console.error(e);stop();return}
-  act.raf=requestAnimationFrame(tick)}
-function play(i){stop();const st=document.getElementById("s"+i),b=document.querySelector(`[data-a="${i}"]`);if(!st)return;const ex=EX[D[i].a];
-  st.innerHTML=`<div class="vt"></div><svg viewBox="0 0 380 330" role="img" aria-label="Animation: ${esc(D[i].n)}"></svg>
-    <div class="ctl"><button data-ctl="pause">Pause</button><button data-ctl="cam">Ansicht wechseln</button><button data-ctl="speed">${speed<0.5?"Langsam":"Normal"}</button></div>`;
-  st.classList.add("on");if(b)b.textContent="Stoppen";
-  act={i,ex,ci:0,st,b,svg:st.querySelector("svg"),vt:st.querySelector(".vt"),t:0,last:performance.now(),paused:false,lc:null};
-  act.vt.textContent="Ansicht: "+ex.cams[0][0];act.raf=requestAnimationFrame(tick)}
-document.addEventListener("click",e=>{const c=e.target.closest("[data-ctl]");if(!c||!act)return;
-  if(c.dataset.ctl==="pause"){act.paused=!act.paused;c.textContent=act.paused?"Weiter":"Pause"}
-  else if(c.dataset.ctl==="cam"){act.ci=(act.ci+1)%act.ex.cams.length;act.vt.textContent="Ansicht: "+act.ex.cams[act.ci][0]}
-  else{speed=speed<0.5?0.8:0.45;c.textContent=speed<0.5?"Langsam":"Normal"}});
-function stop(){if(!act)return;cancelAnimationFrame(act.raf);act.st.classList.remove("on");act.st.innerHTML="";if(act.b)act.b.textContent="Bewegung zeigen";act=null}
+ if(!act.paused)act.t+=(now-act.last)*(slowAnim?.45:.8);act.last=now;
+ try{const r=poseAt(act.ex.fr,act.t);act.svg.innerHTML=scene(act.ex,act.ci,r.p,r.kw)}catch(e){console.error(e);stop();return}
+ act.raf=requestAnimationFrame(tick)}
+function stop(){if(act){cancelAnimationFrame(act.raf);act=null}}
+
+// ---------- Sprache ----------
+// Japanisch ist immer Standard. Nur wenn das Gerät keine japanische Stimme hat, wird die deutsche Lautschrift gelesen.
+function pickVoice(){const vs=speechSynthesis.getVoices();if(!vs.length)return;voicesKnown=true;
+ voice=vs.find(v=>/^ja/i.test(v.lang))||null;deVoice=vs.find(v=>/^de/i.test(v.lang))||null}
+function speak(i,btn){
+ if(!("speechSynthesis" in window))return;
+ try{speechSynthesis.cancel();
+  const de=voicesKnown&&!voice,u=new SpeechSynthesisUtterance(de?D[i].s.replace(/-/g,""):D[i].y);
+  if(de){u.lang="de-DE";if(deVoice)u.voice=deVoice}else{u.lang="ja-JP";if(voice)u.voice=voice}
+  u.rate=slowSpeak?(de?.7:.6):.95;
+  btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");
+  speechSynthesis.speak(u)}catch(e){btn.classList.remove("on")}}
+
+// ---------- Fenster von unten ----------
+function sheet(html){$("sheet").innerHTML='<div class="grab"></div>'+html;document.body.classList.add("sheet-on");$("sheet").focus()}
+function unsheet(){document.body.classList.remove("sheet-on")}
+const sw=(id,on,t,sub)=>`<button class="opt" role="switch" aria-checked="${on}" data-sw="${id}"><span class="t">${t}<small>${sub}</small></span><span class="sw" aria-hidden="true"></span></button>`;
+function settings(){
+ const vt=!("speechSynthesis" in window)?"Dieses Gerät hat keine Sprachausgabe."
+  :!voicesKnown?"<b>Japanisch</b>":voice?'<b class="ok">Japanisch</b> – auf diesem Gerät vorhanden.'
+  :"<b>Deutsch (Lautschrift)</b> – auf diesem Gerät fehlt die japanische Stimme. Du kannst sie in den Android-Einstellungen unter „Text-in-Sprache“ als Sprachdaten nachinstallieren.";
+ sheet(`<h3 id="sh">Einstellungen</h3>
+  ${sw("slowSpeak",slowSpeak,"Langsam sprechen","Silben deutlicher, zum Nachsprechen")}
+  ${sw("slowAnim",slowAnim,"Animation langsam","Gilt für alle Übungen")}
+  <div class="opt static"><span class="t">Stimme<small>${vt}</small></span></div>
+  <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>.</p>`)}
+function kyuSheet(){
+ sheet(`<h3 id="sh">Kyu wählen</h3>`+KYU.map(([k,name])=>avail(k)
+  ?`<button class="opt" data-kyu="${k}" aria-current="${k===kyu}"><span class="t">${esc(name)}</span>${k===kyu?'<span class="ok">✓</span>':""}</button>`
+  :`<div class="opt static off"><span class="t">${esc(name)}<small>folgt</small></span></div>`).join(""))}
+
+// ---------- Ereignisse ----------
+document.addEventListener("click",e=>{
+ const q=s=>e.target.closest(s);let b;
+ if(b=q("[data-open]"))return open(+b.dataset.open,"push");
+ if(b=q("[data-area]")){area=b.dataset.area;store.set("area",area);if(cur>=0)history.back();renderList();$("list").scrollTop=0;return}
+ if(q("#kyusel"))return kyuSheet();
+ if(b=q("[data-kyu]")){kyu=b.dataset.kyu;store.set("kyu",kyu);unsheet();renderList();return}
+ if(q("#gear")||q("#gear2"))return settings();
+ if(b=q("[data-sw]")){const k=b.dataset.sw,v=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",v);store.set(k,v?"1":"0");
+  if(k==="slowSpeak")slowSpeak=v;else{slowAnim=v;$("speed").textContent=v?"Langsam":"Normal"}return}
+ if(q("#scrim"))return unsheet();
+ if(q("#back"))return history.back();
+ if(b=q("#prev,#next")){if(b.dataset.go!=="")open(+b.dataset.go,"replace");return}
+ if(b=q("#spk"))return speak(cur,b);
+ if(!act)return;
+ if(b=q("#pause")){act.paused=!act.paused;b.innerHTML=act.paused?ICON.play:ICON.pause;b.setAttribute("aria-label",act.paused?"Weiter":"Pause");return}
+ if(q("#cam")){act.ci=(act.ci+1)%act.ex.cams.length;$("camname").textContent=act.ex.cams[act.ci][0];return}
+ if(q("#speed")){slowAnim=!slowAnim;store.set("slowAnim",slowAnim?"1":"0");$("speed").textContent=slowAnim?"Langsam":"Normal";return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("sheet-on"))unsheet();else if(cur>=0)history.back()}
+ if(cur>=0&&!document.body.classList.contains("sheet-on")){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)}});
+// Android-Zurück: schließt erst das Fenster, dann die Übung
+addEventListener("popstate",e=>{unsheet();const d=e.state&&e.state.d;if(d!=null&&D[d])open(d);else close()});
+// Wischen links/rechts in der Übung
+let tx=null,ty=0;
+$("detail").addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+$("detail").addEventListener("touchend",e=>{if(tx==null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+ if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(dx<0?1:-1)});
+$("speed").textContent=slowAnim?"Langsam":"Normal";
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-render();
+history.replaceState({},"");
+renderList();
 }

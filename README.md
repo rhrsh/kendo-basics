@@ -1,8 +1,8 @@
 # Kendo Basics – 6. Kyu
 
-Lern-App für die Kendo-Kyu-Prüfungen. Jede Übung hat eine Karte mit Name, deutscher Lautschrift, Erklärung, Sprachausgabe und einer animierten 3D-Figur.
+Lern-App für die Kendo-Kyu-Prüfungen. Eine kompakte Liste zeigt, was geprüft wird. Tippen öffnet die Übung mit animierter 3D-Figur, Erklärung und japanischer Aussprache. Durch die Übungen blättert man per Wischen.
 
-Inhalte nach der [Kyu-Prüfungsordnung des DKenB (2023)](https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf). Die App hat Reiter:
+Inhalte nach der [Kyu-Prüfungsordnung des DKenB (2023)](https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf). Unten gibt es die Reiter „Basics“ und „Kyu“, den Kyu wählt man oben:
 
 - **6. Kyu**: nur was geprüft wird, mit der Anforderung auf der Karte
   - Fußarbeit: Ayumi-ashi, Okuri-ashi
@@ -38,7 +38,7 @@ Nach Änderungen an App-Dateien in `sw.js` die Version `V` hochzählen.
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Seite und Styles |
-| `app.js` | Karten-Daten (`D`), Reiter (`TABS`), Filter, Abfrage-Modus, Sprachausgabe, Animations-Player |
+| `app.js` | Karten-Daten (`D`), Kyu-Liste (`KYU`), Liste, Übungsansicht mit Blättern, Einstellungen, Sprachausgabe, Animations-Player |
 | `anim3d.js` | 3D-Engine: Figuren, Kamera, Posen und Ablauf jeder Übung (`EX`) |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Installierbare App: Name, Icon, Offline-Cache |
 | `tools/render-sheets.js` | Rendert Standbilder aller Keyframes zur Kontrolle |
