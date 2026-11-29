@@ -71,6 +71,9 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .cmds li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}
 .cmds li>span{flex:1}.cmds .s{color:var(--red);font-size:14px}.cmds small{display:block;color:var(--soft);font-size:14px}
 .noanim .stage{display:none}
+.pill{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--edge);background:var(--chip);font-size:14px;font-weight:700}
+.pill.on,.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cvsel{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}.cvsel span{width:100%;color:var(--soft)}
 .lit{margin-top:12px;color:var(--soft);font-style:italic;font-size:15px}
 .desc{margin:6px 0 0}
 .pager{flex:none;display:flex;border-top:1px solid var(--edge);background:var(--wood);padding-bottom:env(safe-area-inset-bottom)}

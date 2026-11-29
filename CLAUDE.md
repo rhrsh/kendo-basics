@@ -34,6 +34,8 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Bei Übungen mit Ziel ruft man das Ziel (Kiai). Steht in `r` ({t, y, s}) und erscheint in der Übung als „Rufen:“ mit eigenem Lautsprecher. Die Animation spricht den Ruf beim Schlag mit.
 - Schläge sind in `seq` über das Feld `ausruf` markiert: das Wort („Men!“) oder `"#"` für einen Schlag ohne eigenes Wort (dort setzt die App die Zahl ein). `poseAt` liefert `seg`, damit die App den Schlag erkennt.
 - Mitsprechen in der Animation lässt sich in den Einstellungen abschalten („Ruf in der Animation“).
+- Zählen klingt im Dojo einsilbig: Der letzte Vokal wird verschluckt (Vokal-Entstimmung: „ichi“ → „itsch“, „roku“ → „rok“), kurze Zahlen gedehnt („nii“, „goo“). `COUNT` in `app.js` hat beide Varianten (Lehrbuch und Kurz). Welche die App nutzt, steht in `countVar` (Standard: kurz).
+- Vorläufig: Basics-Karte „Zählen: Aussprache testen“ (`test:1`) zum Vergleich auf dem Gerät. Wenn der Nutzer entschieden hat, die Karte und die nicht gewählte Variante entfernen.
 - Basics, Abschnitt „Sprache“: Kiai, Zählen bis zehn, Onegaishimasu, Arigatō gozaimashita, Kommandos (`cm`, Karte ohne Animation).
 - Offen: Ob im Verein bei Sayu-Men „Men“ oder „Hidari-men/Migi-men“ gerufen wird, ist nicht geklärt. Bei Suburi wird derzeit gezählt statt gerufen.
 

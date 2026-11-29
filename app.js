@@ -16,7 +16,8 @@ const D=[
 {t:"b",g:"Fußarbeit",a:"hiraki",k:"開き足",y:"ひらきあし",n:"Hiraki-ashi",s:"hi-ra-ki a-schi",l:"„öffnender Schritt“",d:"Schräg zur Seite ausweichen, der andere Fuß zieht nach, sodass du wieder zum Partner zeigst. Gehört zum Naname-buri."},
 {t:"b",g:"Schlag",a:"kiken",k:"気剣体一致",y:"きけんたいいっち",n:"Ki-ken-tai-itchi",s:"ki-ken-tai it-tschi",l:"„Geist, Schwert und Körper als Einheit“",d:"Ein gültiger Schlag entsteht nur, wenn drei Dinge im selben Moment passieren: der Ruf (Ki), der Treffer mit dem Shinai (Ken) und der Körper, der mit dem rechten Fuß aufsetzt (Tai). Beim Suburi übst du das schon: Fuß und Schlag kommen zusammen an."},
 {t:"b",g:"Sprache",a:"kiken",k:"気合",y:"きあい",n:"Kiai",s:"ki-ai",l:"„gesammelte Kraft“",d:"Der laute Ruf beim Schlag. Du rufst das Ziel, das du triffst: „Men!“, „Kote!“, „Dō!“ oder „Tsuki!“. Ohne Kiai gilt ein Treffer nicht, er gehört zu Ki-ken-tai-itchi. In den Bokuto-Formen ruft Kakarite, Motodachi bleibt still."},
-{t:"b",g:"Sprache",a:"joge",z:1,k:"一から十",y:"いち、に、さん、し、ご、ろく、しち、はち、く、じゅう",n:"Zählen bis zehn",ks:"i-tschi, ni, san … dschuu",s:"i-tschi, ni, san, schi, go, ro-ku, schi-tschi, ha-tschi, ku, dschuu",l:"„eins bis zehn“",d:"Beim Suburi zählst du jeden Schlag laut mit. Bei 20 Wiederholungen zählst du zweimal bis zehn. Im Kendo sagt man „shi“ für vier und „ku“ für neun. Im 5. Kyu wird das Zählen geprüft."},
+{t:"b",g:"Sprache",a:"joge",z:1,k:"一から十",y:"いち、に、さん、し、ご、ろく、しち、はち、く、じゅう",n:"Zählen bis zehn",ks:"itsch, nii, san … dschuu",s:"itsch, nii, san, schii, goo, rok, schitsch, hatsch, kuu, dschuu",l:"„eins bis zehn“",d:"Beim Suburi zählst du jeden Schlag laut mit. Bei 20 Wiederholungen zählst du zweimal bis zehn. Im Kendo sagt man „shi“ für vier und „ku“ für neun. Beim Zählen ist jede Zahl eine Silbe: Der letzte Vokal wird verschluckt („ichi“ klingt wie „itsch“, „roku“ wie „rok“), kurze Zahlen werden gedehnt („nii“, „goo“). Im 5. Kyu wird das Zählen geprüft."},
+{t:"b",g:"Sprache",test:1,k:"数え方",y:"かぞえかた",n:"Zählen: Aussprache testen",kn:"Aussprache testen",s:"ka-so-e-ka-ta",l:"„Welche Aussprache klingt wie im Dojo?“",d:"Vergleiche die Lehrbuch-Aussprache mit der kurzen Dojo-Aussprache, bei der der letzte Vokal verschluckt wird. Wähle oben, welche die App beim Mitzählen verwendet. Diese Karte ist nur zum Testen und kommt später wieder weg."},
 {t:"b",g:"Sprache",a:"rei",k:"お願いします",y:"おねがいします",n:"Onegaishimasu",s:"o-ne-gai-schi-mas",l:"„Bitte (übe mit mir)“",d:"Sagst du beim Rei vor einer Übung mit Partner, vor dem Training zum Lehrer und vor der Prüfung."},
 {t:"b",g:"Sprache",a:"rei",k:"有難うございました",y:"ありがとうございました",n:"Arigatō gozaimashita",s:"a-ri-ga-too go-sai-ma-schi-ta",l:"„Vielen Dank“",d:"Sagst du beim Rei nach einer Übung mit Partner und am Ende des Trainings."},
 {t:"b",g:"Sprache",k:"号令",y:"ごうれい",n:"Kommandos",s:"goo-ree",l:"„Gōrei – Kommandos im Dojo“",d:"Diese Kommandos hörst du im Training und in der Prüfung. Du musst sie verstehen, sagen musst du sie nicht.",cm:[
@@ -34,7 +35,12 @@ const D=[
 {t:"b",g:"Begriffe",a:"form1k",k:"掛かり手",y:"かかりて",n:"Kakarite",s:"ka-ka-ri-te",l:"„der Angreifende“",d:"Die Person, die die Technik ausführt und schlägt."},
 {t:"b",g:"Begriffe",a:"form1m",k:"元立ち",y:"もとだち",n:"Motodachi",s:"mo-to-da-tschi",l:"„der Empfangende“",d:"Die Person, die die Öffnung zeigt und den Schlag annimmt."}
 ];
-const COUNT=[["Ichi","いち","i-tschi"],["Ni","に","ni"],["San","さん","san"],["Shi","し","schi"],["Go","ご","go"],["Roku","ろく","ro-ku"],["Shichi","しち","schi-tschi"],["Hachi","はち","ha-tschi"],["Ku","く","ku"],["Jū","じゅう","dschuu"]];
+// Zählen: [Anzeige, Lehrbuch-Kana, Lehrbuch-Lautschrift, Dojo-Kana, Dojo-Lautschrift].
+// Dojo-Variante: letzter Vokal verschluckt (Entstimmung), einsilbige Zahlen gedehnt, jede Zahl eine Silbe.
+const COUNT=[["Ichi","いち","i-tschi","いちっ","itsch"],["Ni","に","ni","にー","nii"],["San","さん","san","さん","san"],["Shi","し","schi","しー","schii"],["Go","ご","go","ごー","goo"],
+ ["Roku","ろく","ro-ku","ろくっ","rok"],["Shichi","しち","schi-tschi","しちっ","schitsch"],["Hachi","はち","ha-tschi","はちっ","hatsch"],["Ku","く","ku","くー","kuu"],["Jū","じゅう","dschuu","じゅう","dschuu"]];
+const cnt=(k,v)=>(v||countVar)==="a"?[COUNT[k][1],COUNT[k][2]]:[COUNT[k][3],COUNT[k][4]];
+const cntAll=v=>[COUNT.map((c,k)=>cnt(k,v)[0]).join("、"),COUNT.map((c,k)=>cnt(k,v)[1]).join(", ")];
 const KIAI={"Men!":["めん","men"],"Kote!":["こて","ko-te"],"Dō!":["どう","doo"],"Tsuki!":["つき","tsu-ki"]};
 // Kyu-Auswahl. Ein Kyu ist wählbar, sobald es Karten mit diesem t gibt.
 const KYU=[["6","6. Kyu"],["5","5. Kyu"],["4","4. Kyu"],["3","3. Kyu"],["2","2. Kyu"],["1","1. Kyu"]];
@@ -43,7 +49,7 @@ const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},s
 const $=id=>document.getElementById(id);
 const avail=k=>D.some(x=>x.t===k);
 let area=store.get("area")==="b"?"b":"kyu",kyu=avail(store.get("kyu"))?store.get("kyu"):"6";
-let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")!=="0";
+let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")!=="0",countVar=store.get("countVar")==="a"?"a":"b";
 let voice=null,deVoice=null,voicesKnown=false,cur=-1;
 const key=()=>area==="b"?"b":kyu;
 const items=()=>D.map((x,i)=>({x,i})).filter(o=>o.x.t===key());
@@ -75,6 +81,9 @@ function open(i,mode){
   ${x.z&&x.t!=="b"?`<div class="call"><span><b>Rufen:</b> bei jedem Schlag laut mitzählen, ichi bis jū. Bei 20× zweimal bis zehn.</span><button class="spk sm" data-say="z" aria-label="Zählen anhören">${ICON.spk}</button></div>`:""}
   ${x.r?`<div class="call"><span><b>Rufen:</b> ${esc(x.r.t)}</span><button class="spk sm" data-say="r" aria-label="Ruf anhören">${ICON.spk}</button></div>`:""}
   <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>
+  ${x.test?`<div class="cvsel"><span>In der App verwenden:</span><button class="pill" data-cv="a" aria-pressed="${countVar==="a"}">Lehrbuch</button><button class="pill" data-cv="b" aria-pressed="${countVar==="b"}">Kurz (Dojo)</button></div>
+   <ul class="cmds"><li><span><b>Alle zehn</b><small>als Folge</small></span><button class="pill" data-say="ta">Lehrbuch</button><button class="pill" data-say="tb">Kurz</button></li>
+   ${COUNT.map((c,k)=>`<li><span><b>${k+1}</b> ${esc(c[0])}<small>Lehrbuch: ${esc(c[2])} · Kurz: ${esc(c[4])}</small></span><button class="pill" data-say="ta${k}">Lehrbuch</button><button class="pill" data-say="tb${k}">Kurz</button></li>`).join("")}</ul>`:""}
   ${x.cm?`<ul class="cmds">${x.cm.map((c,k)=>`<li><span><b>${esc(c[0])}</b> <span class="s">${esc(c[2])}</span><small>${esc(c[3])}</small></span><button class="spk sm" data-say="c${k}" aria-label="${esc(c[0])} anhören">${ICON.spk}</button></li>`).join("")}</ul>`:""}`;
  document.body.classList.toggle("noanim",!EX[x.a]);
  $("prev").innerHTML=prev?`${ICON.chev}<span><small>zurück</small>${esc(prev.x.kn||prev.x.n)}</span>`:"";
@@ -104,7 +113,7 @@ function tick(now){if(!act)return;
  act.raf=requestAnimationFrame(tick)}
 function stop(){if(act){cancelAnimationFrame(act.raf);act=null}}
 // Beim Schlag: Zahl (bei Übungen mit z) oder Kiai mitsprechen und anzeigen
-function hit(ki){if(act.z){act.n=act.n%10+1;const c=COUNT[act.n-1];act.word=c[0]+"!";if(callAnim)say(c[1],c[2],1)}
+function hit(ki){if(act.z){act.n=act.n%10+1;act.word=COUNT[act.n-1][0]+"!";if(callAnim)say(...cnt(act.n-1),1)}
  else if(KIAI[ki]&&callAnim)say(KIAI[ki][0],KIAI[ki][1],1.1)}
 
 // ---------- Sprache ----------
@@ -120,9 +129,10 @@ function say(jp,de,rate,btn){
   u.rate=rate||(slowSpeak?(useDe?.7:.6):.95);
   if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on")}
   speechSynthesis.speak(u)}catch(e){if(btn)btn.classList.remove("on")}}
-function speak(i,btn){say(D[i].y,D[i].s,0,btn)}
+function speak(i,btn){if(D[i].z&&D[i].t==="b")return say(...cntAll(),0,btn);say(D[i].y,D[i].s,0,btn)}
 function sayPart(w,btn){const x=D[cur];
- if(w==="z")say(COUNT.map(c=>c[1]).join("、"),COUNT.map(c=>c[2]).join(", "),0,btn);
+ if(w==="z")say(...cntAll(),0,btn);
+ else if(w[0]==="t"){const v=w[1];if(w.length===2)say(...cntAll(v),0,btn);else say(...cnt(+w.slice(2),v),0,btn)}
  else if(w==="r")say(x.r.y,x.r.s,0,btn);
  else{const c=x.cm[+w.slice(1)];say(c[1],c[2],0,btn)}}
 
@@ -160,6 +170,7 @@ document.addEventListener("click",e=>{
  if(b=q("#prev,#next")){if(b.dataset.go!=="")open(+b.dataset.go,"replace");return}
  if(b=q("#spk"))return speak(cur,b);
  if(b=q("[data-say]"))return sayPart(b.dataset.say,b);
+ if(b=q("[data-cv]")){countVar=b.dataset.cv;store.set("countVar",countVar);document.querySelectorAll("[data-cv]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cv===countVar));return}
  if(!act)return;
  if(b=q("#pause")){act.paused=!act.paused;b.innerHTML=act.paused?ICON.play:ICON.pause;b.setAttribute("aria-label",act.paused?"Weiter":"Pause");return}
  if(q("#cam")){act.ci=(act.ci+1)%act.ex.cams.length;$("camname").textContent=act.ex.cams[act.ci][0];return}
