@@ -213,6 +213,17 @@ EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}
  [300,{k:{...kM,rh:0}},"Men! Schlag, Ruf und Aufstampfen (Fumikomi) gleichzeitig","Men!"],
  [260,{k:{lf:kM.lf+.3,f:0}},"Linker Fuß zieht sofort nach"],[700,{},"Zanshin"],
  [1100,{k:{...B,kv:0}},"Zurück in Chūdan-no-kamae"]])};
+// Kiai: der freie Kampfschrei. Typisch beim Aufstehen aus Sonkyo, vor dem ersten Angriff (kein Schlag, kein Ziel)
+const OPK={x:0,z:2.65,yaw:Math.PI};
+EX.kiai={figs:[SOLO[0],{key:"m",place:OPK,col:CL.op,armor:true,weapon:"shinai"}],
+ cams:[["Über die Schulter",C(v3(1.8,2.0,-1.9),v3(0,1.0,1.3),320)],["Von der Seite",C(v3(3.4,1.4,1.32),v3(0,.95,1.32),320)]],
+ fr:seq({k:{...B,...SON},m:{...B,...SON}},[
+ [900,{},"Beide in Sonkyo"],
+ [1200,{k:{...B},m:{...B}},"Aufstehen in Chūdan-no-kamae"],[450,{},""],
+ [380,{k:{lz:.37,bend:.06,kv:1}},"Kiai: lauter Kampfschrei aus dem Bauch","Yaaa!"],
+ [1400,{},"Schrei halten, Spannung nach vorne"],
+ [500,{k:{lz:.32,bend:0,kv:0}},""],[600,{},""],
+ [1200,{k:{...B,...SON},m:{...B,...SON}},"Zurück in Sonkyo"]])};
 const CAMCACHE=new Map();
 function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));return CAMCACHE.get(c)}
 function scene(ex,ci,p,kw){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
