@@ -20,6 +20,12 @@ python3 -m http.server 8000
 
 Geht auch direkt mit GitHub Pages (Branch `main`, Ordner `/`).
 
+## Als App aufs Handy
+
+Die Seite ist eine installierbare Web-App (PWA) und läuft nach dem ersten Laden auch offline. Auf Android in Chrome die Pages-Adresse öffnen, dann Menü (⋮) → „Zum Startbildschirm hinzufügen“ → „Installieren“.
+
+Nach Änderungen an App-Dateien in `sw.js` die Version `V` hochzählen.
+
 ## Aufbau
 
 | Datei | Inhalt |
@@ -27,6 +33,7 @@ Geht auch direkt mit GitHub Pages (Branch `main`, Ordner `/`).
 | `index.html` | Seite und Styles |
 | `app.js` | Karten-Daten (`D`), Filter, Abfrage-Modus, Sprachausgabe, Animations-Player |
 | `anim3d.js` | 3D-Engine: Figuren, Kamera, Posen und Ablauf jeder Übung (`EX`) |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Installierbare App: Name, Icon, Offline-Cache |
 | `tools/render-sheets.js` | Rendert Standbilder aller Keyframes zur Kontrolle |
 
 ## Standbilder prüfen
