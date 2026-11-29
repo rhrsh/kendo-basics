@@ -7,7 +7,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Statische Seite ohne Build und ohne Abhängigkeiten. `index.html` lädt `anim3d.js`, danach `app.js` (klassische Scripts, kein ES-Modul).
 - `anim3d.js` definiert globale Konstanten (`EX`, `scene`, `poseAt`, …). `app.js` läuft in einem `{ }`-Block und darf keine gleichnamigen Top-Level-Namen anlegen.
 - Am Ende von `anim3d.js` steht ein `module.exports`-Guard, damit `tools/render-sheets.js` die Engine in Node laden kann.
-- PWA: `manifest.webmanifest`, `sw.js` (Netz zuerst, Cache als Rückfall), Icons in `icons/` (Quelle `icon.svg`). Bei neuen Dateien die Liste `FILES` in `sw.js` ergänzen und `V` hochzählen.
+- PWA: `manifest.webmanifest`, `sw.js` (Netz zuerst, Cache als Rückfall), Icons in `icons/`: Quelle `icon.svg` (Shinai vor roter Sonne, realistisch mit Verläufen, vom Nutzer gewählt), daraus `icon-192/512/180.png`; `icon-maskable.svg` ist dasselbe Motiv auf 86 % verkleinert für die runde Android-Maske (`icon-maskable-512.png`). PNGs mit `rsvg-convert` erzeugen. Bei neuen Dateien die Liste `FILES` in `sw.js` ergänzen und `V` hochzählen.
 
 ## Animations-Engine (`anim3d.js`)
 
