@@ -1,5 +1,5 @@
 // Offline-Cache. Bei Änderungen an App-Dateien V hochzählen.
-const V="kendo-v15";
+const V="kendo-v16";
 const FILES=["./","index.html","app.js","anim3d.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon.svg",
  ...Array.from({length:10},(_,i)=>[`audio/count-${i+1}-kurz.mp3`,`audio/count-${i+1}-lang.mp3`]).flat()];
 // GitHub Pages erlaubt Browsern 10 Minuten Zwischenspeicher (max-age=600). Deshalb eigene Dateien immer
