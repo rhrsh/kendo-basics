@@ -77,8 +77,8 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .cvsel{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}.cvsel span{width:100%;color:var(--soft)}
 .lit{margin-top:12px;color:var(--soft);font-style:italic;font-size:15px}
 .desc{margin:6px 0 0}
-.pager{flex:none;display:flex;border-top:1px solid var(--edge);background:var(--wood);padding-bottom:env(safe-area-inset-bottom)}
-.pager button{flex:1;min-height:60px;border:0;background:transparent;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:15px;text-align:left;line-height:1.25}
+.pager{flex:none;display:flex;border-top:1px solid var(--edge);background:var(--bg)}
+.pager button{flex:1;min-height:52px;border:0;background:transparent;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:15px;text-align:left;line-height:1.25}
 .pager button:disabled{cursor:default}
 .pager #next{justify-content:flex-end;text-align:right;border-left:1px solid var(--edge)}
 .pager #prev .chev{transform:scaleX(-1)}
@@ -103,7 +103,6 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
  <section class="view" id="listview">
   <header class="bar"><h1 id="title">Kendo</h1><button class="ib" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
   <main class="scroll" id="list"></main>
-  <nav aria-label="Bereich"><button data-area="b">Basics</button><button data-area="kyu">Kyu</button></nav>
  </section>
  <section class="view" id="detail">
   <header class="bar"><button class="ib" id="back" aria-label="Zurück zur Liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><h1 id="dtitle"></h1><button class="ib" id="gear2" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
@@ -112,6 +111,7 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
   <main class="scroll" id="dmain"><div id="dbody"></div></main>
   <div class="pager"><button id="prev"></button><button id="next"></button></div>
  </section>
+ <nav aria-label="Bereich"><button data-area="b">Basics</button><button data-area="kyu">Kyu</button></nav>
 </div>
 <div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" tabindex="-1"></div>
 <script src="anim3d.js"></script>
