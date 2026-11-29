@@ -69,6 +69,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 - Nach Änderungen an Posen oder Kameras: `node tools/render-sheets.js <übung>` ausführen und die Bilder in `sheets/` ansehen. Treffer, Überdeckungen und Bildausschnitt kontrollieren.
 - Die Standbilder zeigen nur Schlüsselposen. Fehler entstehen oft dazwischen, weil `lerp` die Schwertrichtung linear interpoliert: Liegen zwei Richtungen weit auseinander (z. B. Spitze hinten → Spitze vorne unten), schwingt das Shinai unten durch den Körper. Dann eine Zwischenpose über dem Kopf einfügen (siehe `JMID` bei Joge-buri).
+- Endpunkte der Schläge gegen die Beschreibung prüfen (Spitzenhöhe über `figure(...).tip`): Joge-buri endet auf Kniehöhe (~0,45 m), Shomen-Suburi auf Kopfhöhe des gedachten Gegners (~1,6 m), Chūdan-Spitze auf Kehlenhöhe (~1,4 m).
 - `node tools/check-clipping.js` prüft alle Übungen alle 10 ms darauf, ob die Klinge Kopf oder Rumpf der eigenen Figur schneidet. Muss „fertig“ ohne Treffer ausgeben.
 
 ## Veröffentlichen

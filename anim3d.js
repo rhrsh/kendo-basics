@@ -109,15 +109,16 @@ EX.hiraki={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von vorn
  [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"],
  [500,{lfx:-.36,lf:.12},"Linker Fuß schräg nach links vorne"],[400,{rfx:-.12,rf:.42,yaw:.5},"Rechter zieht nach, Körper dreht zur Mitte"],[500,{},""],
  [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"]])};
-const SHO={lx:0,ly:1.36,lz:.45,dx:0,dy:.06,dz:1};
+// Spitze endet auf Kopfhöhe des gedachten Gegners (~1,6 m)
+const SHO={lx:0,ly:1.4,lz:.45,dx:0,dy:.17,dz:1};
 EX.shomen={figs:SOLO,cams:[["Schräg von hinten",camBack],["Von der Seite",camSide]],fr:solo([
  [1000,UP,"Ausholen: Hände über die Stirn, Shinai etwa 45° nach hinten"],
- [380,{...SHO,rf:.45,kv:1},"Men! Rechter Fuß gleitet vor, Arme strecken sich","Men!"],[160,{dy:.02},"Handgelenke stoppen den Schlag auf Kopfhöhe"],
+ [380,{...SHO,rf:.45,kv:1},"Men! Rechter Fuß gleitet vor, Arme strecken sich","Men!"],[160,{dy:.13},"Handgelenke stoppen den Schlag auf Kopfhöhe"],
  [280,{lf:.1},"Linker Fuß zieht sofort nach"],[550,{},"Kurz halten"],
  [1000,{...UP,lf:-.2,kv:0},"Ausholen, linker Fuß gleitet zurück"],
- [380,{...SHO,rf:.15,kv:1},"Men! Rechter Fuß folgt zurück","Men!"],[160,{dy:.02},"Handgelenke stoppen den Schlag"],[550,{},"Kurz halten"],
+ [380,{...SHO,rf:.15,kv:1},"Men! Rechter Fuß folgt zurück","Men!"],[160,{dy:.13},"Handgelenke stoppen den Schlag"],[550,{},"Kurz halten"],
  [1000,{...KH,kv:0},"Zurück in Chudan-Kamae"]])};
-const JUP={lx:0,ly:1.76,lz:-.02,dx:0,dy:-.55,dz:-.83},JDN={lx:0,ly:.92,lz:.5,dx:0,dy:-.6,dz:.8};
+const JUP={lx:0,ly:1.76,lz:-.02,dx:0,dy:-.55,dz:-.83},JDN={lx:0,ly:.92,lz:.5,dx:0,dy:-.4,dz:.92}; // Spitze endet auf Kniehöhe (~0,45 m)
 // Zwischenpose: Spitze kommt über den Kopf nach vorne. Ohne sie würde die Interpolation das Shinai unten durch den Körper schwingen.
 const JMID={lx:0,ly:1.78,lz:.2,dx:0,dy:.8,dz:.6};
 EX.joge={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack]],fr:solo([
