@@ -89,7 +89,7 @@ function open(i,mode){
  $("dbody").innerHTML=`<div class="hd"><div><h2 class="dn">${esc(x.n)}</h2><div class="s">${esc(x.s)}</div></div>
   <button class="spk" id="spk" aria-label="${esc(x.n)} anhören">${ICON.spk}</button></div>
   ${x.p?`<div class="req"><b>Prüfung:</b> ${esc(x.p)}</div>`:""}
-  ${x.z&&x.t!=="b"?`<div class="call"><span><b>Rufen:</b> bei jedem Schlag laut mitzählen, ichi bis jū. Bei 20× zweimal bis zehn.</span><button class="spk sm" data-say="z" aria-label="Zählen anhören">${ICON.spk}</button></div>`:""}
+  ${x.z&&x.t!=="b"?`<div class="call"><span><b>Rufen:</b> bei jedem Schlag laut mitzählen, ichi bis jū.${/20/.test(x.p||"")?" Bei 20× zweimal bis zehn.":""}</span><button class="spk sm" data-say="z" aria-label="Zählen anhören">${ICON.spk}</button></div>`:""}
   ${x.r?`<div class="call"><span><b>Rufen:</b> ${esc(x.r.t)}</span><button class="spk sm" data-say="r" aria-label="Ruf anhören">${ICON.spk}</button></div>`:""}
   <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>
   ${x.test?`<div class="cvsel"><span>In der App verwenden:</span>${VARS.map(([v,t])=>`<button class="pill" data-cv="${v}" aria-pressed="${countVar===v}">${t}</button>`).join("")}</div>
@@ -160,6 +160,7 @@ function settings(){
   ${sw("slowAnim",slowAnim,"Animation langsam","Gilt für alle Übungen")}
   ${sw("callAnim",callAnim,"Ruf in der Animation","Kiai und Zählen beim Schlag mitsprechen")}
   <div class="opt static"><span class="t">Stimme<small>${vt}</small></span></div>
+  <div class="opt static"><span class="t">Zählen<small>${countVar==="a"?"Mit der Stimme des Handys (Lehrbuch-Aussprache).":"Mit Aufnahmen ("+(countVar==="k"?"Kokoro":"Open JTalk")+"), einsilbig wie im Dojo. Die Handy-Stimme wird dafür nicht verwendet."}</small></span></div>
   <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>. Zähl-Aufnahmen erzeugt mit <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache 2.0) sowie mit Open JTalk und der Stimme „nitech_jp_atr503_m001“ (Nagoya Institute of Technology, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>`)}
 function kyuSheet(){
  sheet(`<h3 id="sh">Kyu wählen</h3>`+KYU.map(([k,name])=>avail(k)

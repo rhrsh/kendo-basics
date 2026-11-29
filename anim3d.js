@@ -100,9 +100,10 @@ const EX={};
 EX.okuri={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von der Seite",camSide]],fr:solo([
  [450,{rf:.45},"Rechter Fuß gleitet vor"],[300,{lf:.1},"Linker zieht sofort nach"],[500,{},"Grundstellung"],
  [450,{lf:-.2},"Linker Fuß gleitet zurück"],[300,{rf:.15},"Rechter zieht nach"],[600,{},"Grundstellung"]])};
+// Geprüft wird nur vorwärts: zwei Schritte, kurz halten, dann Schnitt zurück an den Start (kein Rückwärtsgehen)
 EX.ayumi={prints:true,figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camFeet]],fr:solo([
- [650,{lf:.45,lh:0,rh:1},"Linker Fuß geht am rechten vorbei"],[650,{rf:.8,rh:0,lh:1},"Rechter geht vorbei"],[500,{},""],
- [650,{rf:.15,rh:1,lh:0},"Rechter geht zurück"],[650,{lf:-.2,lh:1,rh:0},"Linker geht zurück"],[600,{},"Grundstellung"]])};
+ [650,{lf:.45,lh:0,rh:1},"Linker Fuß geht am rechten vorbei"],[650,{rf:.8,rh:0,lh:1},"Rechter geht vorbei, wieder Kamae"],[900,{},"Halten"],
+ [1,{rf:.15,lf:-.2,rh:0,lh:1},"Zurück an den Start"],[500,{},"Grundstellung"]])};
 EX.hiraki={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von vorne",camFrontS]],fr:solo([
  [500,{rfx:.42,rf:.42},"Rechter Fuß schräg nach rechts vorne"],[400,{lfx:.24,lf:.1,yaw:-.5},"Linker zieht nach, Körper dreht zur Mitte"],[500,{},""],
  [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"],
