@@ -1,6 +1,6 @@
 // Offline-Cache. Bei Änderungen an App-Dateien V hochzählen.
-const V="kendo-v29";
-const FILES=["./","index.html","app.js","anim3d.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon.svg",
+const V="kendo-v30";
+const FILES=["./","index.html","app.js","anim3d.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","icons/icon-maskable-512.png",
  ...Array.from({length:10},(_,i)=>`audio/count-${i+1}-k.mp3`)];
 // GitHub Pages erlaubt Browsern 10 Minuten Zwischenspeicher (max-age=600). Deshalb eigene Dateien immer
 // beim Server nachfragen ("reload" beim Installieren, "no-cache" beim Laden). Unverändert kommt nur eine kurze 304-Antwort.
