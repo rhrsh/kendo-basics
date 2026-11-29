@@ -1,7 +1,7 @@
 // Offline-Cache. Bei Änderungen an App-Dateien V hochzählen.
-const V="kendo-v17";
+const V="kendo-v18";
 const FILES=["./","index.html","app.js","anim3d.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/icon.svg",
- ...Array.from({length:10},(_,i)=>["m","n","w"].map(v=>`audio/count-${i+1}-${v}.mp3`)).flat()];
+ ...Array.from({length:10},(_,i)=>`audio/count-${i+1}-m.mp3`)];
 // GitHub Pages erlaubt Browsern 10 Minuten Zwischenspeicher (max-age=600). Deshalb eigene Dateien immer
 // beim Server nachfragen ("reload" beim Installieren, "no-cache" beim Laden). Unverändert kommt nur eine kurze 304-Antwort.
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});

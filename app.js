@@ -17,7 +17,7 @@ const D=[
 {t:"b",g:"Schlag",a:"kiken",k:"気剣体一致",y:"きけんたいいっち",n:"Ki-ken-tai-itchi",s:"ki-ken-tai it-tschi",l:"„Geist, Schwert und Körper als Einheit“",d:"Ein gültiger Schlag entsteht nur, wenn drei Dinge im selben Moment passieren: der Ruf (Ki), der Treffer mit dem Shinai (Ken) und der Körper, der mit dem rechten Fuß aufsetzt (Tai). Beim Suburi übst du das schon: Fuß und Schlag kommen zusammen an."},
 {t:"b",g:"Sprache",a:"kiken",k:"気合",y:"きあい",n:"Kiai",s:"ki-ai",l:"„gesammelte Kraft“",d:"Der laute Ruf beim Schlag. Du rufst das Ziel, das du triffst: „Men!“, „Kote!“, „Dō!“ oder „Tsuki!“. Ohne Kiai gilt ein Treffer nicht, er gehört zu Ki-ken-tai-itchi. In den Bokuto-Formen ruft Kakarite, Motodachi bleibt still."},
 {t:"b",g:"Sprache",a:"joge",z:1,k:"一から十",y:"いち、に、さん、し、ご、ろく、しち、はち、く、じゅう",n:"Zählen bis zehn",ks:"itsch, nii, san … dschuu",s:"itsch, nii, san, schii, goo, rok, tschi, hatsch, kuu, dschuu",l:"„eins bis zehn“",d:"Beim Suburi zählst du jeden Schlag laut mit. Bei 20 Wiederholungen zählst du zweimal bis zehn. Im Kendo sagt man „shi“ für vier und „ku“ für neun. Beim Zählen ist jede Zahl eine Silbe: Der letzte Vokal wird verschluckt („ichi“ klingt wie „itsch“, „roku“ wie „rok“), kurze Zahlen werden gedehnt („nii“, „goo“). Im 5. Kyu wird das Zählen geprüft."},
-{t:"b",g:"Sprache",test:1,k:"数え方",y:"かぞえかた",n:"Zählen: Aussprache testen",kn:"Aussprache testen",s:"ka-so-e-ka-ta",l:"„Welche Aussprache klingt wie im Dojo?“",d:"Die Handy-Stimme spricht immer die Lehrbuchform. Die Aufnahmen sprechen wie im Dojo, mit verschlucktem letzten Vokal. Es gibt drei Stimmen: Frau, Frau kräftig und Mann. Wähle oben, was die App beim Mitzählen verwendet. Diese Karte ist nur zum Testen und kommt später wieder weg."},
+{t:"b",g:"Sprache",test:1,k:"数え方",y:"かぞえかた",n:"Zählen: Aussprache testen",kn:"Aussprache testen",s:"ka-so-e-ka-ta",l:"„Welche Aussprache klingt wie im Dojo?“",d:"Die Handy-Stimme spricht immer die Lehrbuchform. Die Aufnahmen sprechen wie im Dojo, mit verschlucktem letzten Vokal. Wähle oben, was die App beim Mitzählen verwendet. Diese Karte ist nur zum Testen und kommt später wieder weg."},
 {t:"b",g:"Sprache",a:"rei",k:"お願いします",y:"おねがいします",n:"Onegaishimasu",s:"o-ne-gai-schi-mas",l:"„Bitte (übe mit mir)“",d:"Sagst du beim Rei vor einer Übung mit Partner, vor dem Training zum Lehrer und vor der Prüfung."},
 {t:"b",g:"Sprache",a:"rei",k:"有難うございました",y:"ありがとうございました",n:"Arigatō gozaimashita",s:"a-ri-ga-too go-sai-ma-schi-ta",l:"„Vielen Dank“",d:"Sagst du beim Rei nach einer Übung mit Partner und am Ende des Trainings."},
 {t:"b",g:"Sprache",k:"号令",y:"ごうれい",n:"Kommandos",s:"goo-ree",l:"„Gōrei – Kommandos im Dojo“",d:"Diese Kommandos hörst du im Training und in der Prüfung. Du musst sie verstehen, sagen musst du sie nicht.",cm:[
@@ -42,7 +42,7 @@ const D=[
 const COUNT=[["Ichi","いち","i-tschi","itsch"],["Ni","に","ni","nii"],["San","さん","san","san"],["Shi","し","schi","schii"],["Go","ご","go","goo"],
  ["Roku","ろく","ro-ku","rok"],["Shichi","しち","schi-tschi","tschi"],["Hachi","はち","ha-tschi","hatsch"],["Ku","く","ku","kuu"],["Jū","じゅう","dschuu","dschuu"]];
 // [Kürzel, Name in der Auswahl, Name im Knopf]
-const VARS=[["n","Frau","Frau"],["w","Frau kräftig","Kräftig"],["m","Mann","Mann"],["a","Handy-Stimme","Handy"]];
+const VARS=[["m","Aufnahme","Aufnahme"],["a","Handy-Stimme","Handy"]];
 const AUD={};const aud=(k,v)=>AUD[v+k]||(AUD[v+k]=new Audio(`audio/count-${k+1}-${v}.mp3`));
 let seqTimer=null;
 function countOne(k,v,btn){v=v||countVar;clearTimeout(seqTimer);
@@ -60,7 +60,7 @@ const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},s
 const $=id=>document.getElementById(id);
 const avail=k=>D.some(x=>x.t===k);
 let area=store.get("area")==="b"?"b":"kyu",kyu=avail(store.get("kyu"))?store.get("kyu"):"6";
-let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")!=="0",countVar=["a","m","n","w"].includes(store.get("countVar"))?store.get("countVar"):"n";
+let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")!=="0",countVar=store.get("countVar")==="a"?"a":"m";
 let voice=null,deVoice=null,voicesKnown=false,cur=-1;
 const key=()=>area==="b"?"b":kyu;
 const items=()=>D.map((x,i)=>({x,i})).filter(o=>o.x.t===key());
@@ -160,7 +160,7 @@ function settings(){
   ${sw("slowAnim",slowAnim,"Animation langsam","Gilt für alle Übungen")}
   ${sw("callAnim",callAnim,"Ruf in der Animation","Kiai und Zählen beim Schlag mitsprechen")}
   <div class="opt static"><span class="t">Stimme<small>${vt}</small></span></div>
-  <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>. Zähl-Aufnahmen erzeugt mit Open JTalk und den Stimmen „tohoku-f01“ (Tohoku University, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) und „nitech_jp_atr503_m001“ (Nagoya Institute of Technology, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>`)}
+  <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>. Zähl-Aufnahmen erzeugt mit Open JTalk und der Stimme „nitech_jp_atr503_m001“ (Nagoya Institute of Technology, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>`)}
 function kyuSheet(){
  sheet(`<h3 id="sh">Kyu wählen</h3>`+KYU.map(([k,name])=>avail(k)
   ?`<button class="opt" data-kyu="${k}" aria-current="${k===kyu}"><span class="t">${esc(name)}</span>${k===kyu?'<span class="ok">✓</span>':""}</button>`
