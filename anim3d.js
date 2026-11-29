@@ -74,9 +74,18 @@ const ease=(t,w0,w1)=>w0&&w1?t:w1?t*t:w0?1-(1-t)*(1-t):Ez(t);
 // Schwertrichtung per Winkel mischen statt als Vektor: gleichmäßiges Drehen, gleicher Weg
 function slerpDir(a,b,t){const A=V.norm(v3(a.dx,a.dy,a.dz)),B=V.norm(v3(b.dx,b.dy,b.dz)),c=Math.max(-1,Math.min(1,V.dot(A,B)));
  if(c>.9995)return null;const g=Math.acos(c),s=Math.sin(g),r=V.add(V.mul(A,Math.sin((1-t)*g)/s),V.mul(B,Math.sin(t*g)/s));return{dx:r.x,dy:r.y,dz:r.z}}
-function mix(a,b,e){const q=lerp(a,b,e);for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d)}return q}
+// Bewegen sich beide Füße, tritt der Fuß in Bewegungsrichtung zuerst (0–65 % der Zeit), der andere folgt (35–100 %).
+// So schreitet die Figur, statt zu gleiten. Am Ende stehen beide Füße wie vorher am Ziel, Treffpunkte bleiben gleich.
+const RF=["rf","rfx","rh"],LF=["lf","lfx","lh"];
+function stepFeet(q,a,b,u){
+ const mr=Math.hypot(b.rf-a.rf,b.rfx-a.rfx),ml=Math.hypot(b.lf-a.lf,b.lfx-a.lfx);if(mr<.03||ml<.03)return;
+ const mz=(b.rf+b.lf)-(a.rf+a.lf),mx=(b.rfx+b.lfx)-(a.rfx+a.lfx);if(Math.hypot(mz,mx)<.04)return;
+ const rLead=mz*(a.rf-a.lf)+mx*(a.rfx-a.lfx)>=0,eL=Ez(Math.min(1,u/.65)),eT=Ez(Math.max(0,(u-.35)/.65));
+ for(const f of rLead?RF:LF)q[f]=lerp(a[f],b[f],eL);for(const f of rLead?LF:RF)q[f]=lerp(a[f],b[f],eT)}
+function mix(a,b,u,w0,w1){const e=ease(u,w0,w1),q=lerp(a,b,e);
+ for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);stepFeet(q[k],a[k],b[k],u)}return q}
 function poseAt(fr,t){const tot=fr.reduce((s,f)=>s+f.d,0);let tm=t%tot,ci=1,kw="";
- for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:mix(fr[i-1].p,fr[i].p,ease(tm/fr[i].d,fr[i-1].w,fr[i].w)),c:ci,kw};tm-=fr[i].d}
+ for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w),c:ci,kw};tm-=fr[i].d}
  return{p:fr[fr.length-1].p,c:ci,kw}}
 const ME={x:0,z:0,yaw:0};
 const UP={lx:0,ly:1.78,lz:.08,dx:0,dy:.72,dz:-.69};
@@ -115,7 +124,7 @@ EX.joge={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack
  [280,{lf:.1},"Linker zieht nach"],[300,{},""],
  [250,{...JMID,lf:-.05},"Shinai steigt vorne nach oben","",1],[450,{...JUP,lf:-.2},"Weit ausholen, linker Fuß zurück"],[320,{...JMID,rf:.3},"Spitze über den Kopf nach vorne","",1],[180,{...JDN,rf:.15},"Bogen nach unten, rechter Fuß folgt zurück"],[450,{},""],
  [1000,KH,"Chudan-Kamae"]])};
-EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.5),v3(0,1.0,.4),300)],["Schräg von hinten",C(v3(-1.6,2.5,-2.0),v3(0,.9,.5),300)]],fr:solo([
+EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.5),v3(0,1.0,.4),300)],["Schräg von hinten",C(v3(-1.5,2.6,-1.7),v3(.05,.8,.45),290)]],fr:solo([
  [900,UP,"Ausholen"],[340,{lx:.05,ly:1.6,lz:.25,dx:.6,dy:.65,dz:.45},"Shinai kippt zur Seite","",1],
  [420,{lx:-.08,ly:1.0,lz:.42,dx:-.5,dy:-.35,dz:.8,rfx:.36,rf:.4,lfx:.16,lf:.05},"Diagonal durch die Mitte nach unten, Schritt schräg vor (Hiraki-ashi)"],[500,{},""],
  [900,{...UP,rfx:.1,rf:.15,lfx:-.1,lf:-.2},"Zurück und ausholen"],[340,{lx:-.05,ly:1.6,lz:.25,dx:-.6,dy:.65,dz:.45},"Shinai kippt zur anderen Seite","",1],
