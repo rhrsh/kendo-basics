@@ -100,11 +100,13 @@ EX.shomen={figs:SOLO,cams:[["Schräg von hinten",camBack],["Von der Seite",camSi
  [1000,{...UP,lf:-.2,kv:0},"Ausholen, linker Fuß gleitet zurück"],
  [380,{...SHO,rf:.15,kv:1},"Men! Rechter Fuß folgt zurück","Men!"],[160,{dy:.02},"Handgelenke stoppen den Schlag"],[550,{},"Kurz halten"],
  [1000,{...KH,kv:0},"Zurück in Chudan-Kamae"]])};
-const JUP={lx:0,ly:1.8,lz:-.05,dx:0,dy:.15,dz:-.99},JDN={lx:0,ly:.92,lz:.5,dx:0,dy:-.6,dz:.8};
+const JUP={lx:0,ly:1.76,lz:-.02,dx:0,dy:-.55,dz:-.83},JDN={lx:0,ly:.92,lz:.5,dx:0,dy:-.6,dz:.8};
+// Zwischenpose: Spitze kommt über den Kopf nach vorne. Ohne sie würde die Interpolation das Shinai unten durch den Körper schwingen.
+const JMID={lx:0,ly:1.78,lz:.2,dx:0,dy:.8,dz:.6};
 EX.joge={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack]],fr:solo([
- [1100,JUP,"Weit ausholen, bis die Spitze fast den Rücken berührt"],[480,{...JDN,rf:.45},"Großer Bogen nach vorne unten, bis Kniehöhe. Rechter Fuß vor"],
+ [500,JMID,"Shinai steigt vorne nach oben"],[600,JUP,"Weit ausholen, bis die Spitze fast den Rücken berührt"],[200,{...JMID,rf:.3},"Spitze kommt über den Kopf nach vorne"],[300,{...JDN,rf:.45},"Großer Bogen nach vorne unten, bis Kniehöhe. Rechter Fuß vor"],
  [280,{lf:.1},"Linker zieht nach"],[450,{},""],
- [1100,{...JUP,lf:-.2},"Weit ausholen, linker Fuß zurück"],[480,{...JDN,rf:.15},"Bogen nach unten, rechter Fuß folgt zurück"],[450,{},""],
+ [500,{...JMID,lf:-.05},"Shinai steigt vorne nach oben"],[600,{...JUP,lf:-.2},"Weit ausholen, linker Fuß zurück"],[200,{...JMID,rf:.3},"Spitze über den Kopf nach vorne"],[300,{...JDN,rf:.15},"Bogen nach unten, rechter Fuß folgt zurück"],[450,{},""],
  [1000,KH,"Chudan-Kamae"]])};
 EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.5),v3(0,1.0,.4),300)],["Schräg von hinten",C(v3(-1.6,2.5,-2.0),v3(0,.9,.5),300)]],fr:solo([
  [900,UP,"Ausholen"],[280,{lx:.05,ly:1.6,lz:.25,dx:.6,dy:.65,dz:.45},"Shinai kippt zur Seite"],
