@@ -64,6 +64,13 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 @media(prefers-reduced-motion:reduce){.spk.on{animation:none}}
 @keyframes pulse{50%{transform:scale(.92)}}
 .req{margin-top:14px;font-size:16px;background:var(--chip);border-left:3px solid var(--red);border-radius:4px;padding:8px 12px}
+.call{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:16px;border:1px solid var(--edge);border-radius:4px;padding:6px 6px 6px 12px}
+.call>span{flex:1}
+.spk.sm{width:40px;height:40px}.spk.sm svg{width:18px;height:18px}
+.cmds{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--edge)}
+.cmds li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}
+.cmds li>span{flex:1}.cmds .s{color:var(--red);font-size:14px}.cmds small{display:block;color:var(--soft);font-size:14px}
+.noanim .stage{display:none}
 .lit{margin-top:12px;color:var(--soft);font-style:italic;font-size:15px}
 .desc{margin:6px 0 0}
 .pager{flex:none;display:flex;border-top:1px solid var(--edge);background:var(--wood);padding-bottom:env(safe-area-inset-bottom)}

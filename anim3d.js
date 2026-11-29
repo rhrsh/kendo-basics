@@ -85,7 +85,7 @@ function stepFeet(q,a,b,u){
 function mix(a,b,u,w0,w1){const e=ease(u,w0,w1),q=lerp(a,b,e);
  for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);stepFeet(q[k],a[k],b[k],u)}return q}
 function poseAt(fr,t){const tot=fr.reduce((s,f)=>s+f.d,0);let tm=t%tot,ci=1,kw="";
- for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w),c:ci,kw};tm-=fr[i].d}
+ for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w),c:ci,kw,seg:i};tm-=fr[i].d}
  return{p:fr[fr.length-1].p,c:ci,kw}}
 const ME={x:0,z:0,yaw:0};
 const UP={lx:0,ly:1.78,lz:.08,dx:0,dy:.72,dz:-.69};
@@ -120,16 +120,16 @@ const JUP={lx:0,ly:1.76,lz:-.02,dx:0,dy:-.55,dz:-.83},JDN={lx:0,ly:.92,lz:.5,dx:
 // Zwischenpose: Spitze kommt über den Kopf nach vorne. Ohne sie würde die Interpolation das Shinai unten durch den Körper schwingen.
 const JMID={lx:0,ly:1.78,lz:.2,dx:0,dy:.8,dz:.6};
 EX.joge={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack]],fr:solo([
- [130,JMID,"Shinai steigt vorne nach oben","",1],[570,JUP,"Weit ausholen, bis die Spitze fast den Rücken berührt"],[320,{...JMID,rf:.3},"Spitze kommt über den Kopf nach vorne","",1],[180,{...JDN,rf:.45},"Großer Bogen nach vorne unten, bis Kniehöhe. Rechter Fuß vor"],
+ [130,JMID,"Shinai steigt vorne nach oben","",1],[570,JUP,"Weit ausholen, bis die Spitze fast den Rücken berührt"],[320,{...JMID,rf:.3},"Spitze kommt über den Kopf nach vorne","",1],[180,{...JDN,rf:.45,kv:1},"Großer Bogen nach vorne unten, bis Kniehöhe. Rechter Fuß vor","#"],
  [280,{lf:.1},"Linker zieht nach"],[300,{},""],
- [250,{...JMID,lf:-.05},"Shinai steigt vorne nach oben","",1],[450,{...JUP,lf:-.2},"Weit ausholen, linker Fuß zurück"],[320,{...JMID,rf:.3},"Spitze über den Kopf nach vorne","",1],[180,{...JDN,rf:.15},"Bogen nach unten, rechter Fuß folgt zurück"],[450,{},""],
- [1000,KH,"Chudan-Kamae"]])};
+ [250,{...JMID,lf:-.05,kv:0},"Shinai steigt vorne nach oben","",1],[450,{...JUP,lf:-.2},"Weit ausholen, linker Fuß zurück"],[320,{...JMID,rf:.3},"Spitze über den Kopf nach vorne","",1],[180,{...JDN,rf:.15,kv:1},"Bogen nach unten, rechter Fuß folgt zurück","#"],[450,{},""],
+ [1000,{...KH,kv:0},"Chudan-Kamae"]])};
 EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.5),v3(0,1.0,.4),300)],["Schräg von hinten",C(v3(-1.5,2.6,-1.7),v3(.05,.8,.45),290)]],fr:solo([
  [900,UP,"Ausholen"],[340,{lx:.05,ly:1.6,lz:.25,dx:.6,dy:.65,dz:.45},"Shinai kippt zur Seite","",1],
- [420,{lx:-.08,ly:1.0,lz:.42,dx:-.5,dy:-.35,dz:.8,rfx:.36,rf:.4,lfx:.16,lf:.05},"Diagonal durch die Mitte nach unten, Schritt schräg vor (Hiraki-ashi)"],[500,{},""],
- [900,{...UP,rfx:.1,rf:.15,lfx:-.1,lf:-.2},"Zurück und ausholen"],[340,{lx:-.05,ly:1.6,lz:.25,dx:-.6,dy:.65,dz:.45},"Shinai kippt zur anderen Seite","",1],
- [420,{lx:.08,ly:1.0,lz:.42,dx:.5,dy:-.35,dz:.8,lfx:-.36,lf:.1,rfx:-.12,rf:.4},"Diagonal zur anderen Seite, Schritt schräg vor"],[500,{},""],
- [900,{...KH,rfx:.1,rf:.15,lfx:-.1,lf:-.2},"Zurück in Kamae"]])};
+ [420,{lx:-.08,ly:1.0,lz:.42,dx:-.5,dy:-.35,dz:.8,rfx:.36,rf:.4,lfx:.16,lf:.05,kv:1},"Diagonal durch die Mitte nach unten, Schritt schräg vor (Hiraki-ashi)","#"],[500,{},""],
+ [900,{...UP,rfx:.1,rf:.15,lfx:-.1,lf:-.2,kv:0},"Zurück und ausholen"],[340,{lx:-.05,ly:1.6,lz:.25,dx:-.6,dy:.65,dz:.45},"Shinai kippt zur anderen Seite","",1],
+ [420,{lx:.08,ly:1.0,lz:.42,dx:.5,dy:-.35,dz:.8,lfx:-.36,lf:.1,rfx:-.12,rf:.4,kv:1},"Diagonal zur anderen Seite, Schritt schräg vor","#"],[500,{},""],
+ [900,{...KH,rfx:.1,rf:.15,lfx:-.1,lf:-.2,kv:0},"Zurück in Kamae"]])};
 // Sayu with partner
 const OPs={x:0,z:1.75,yaw:Math.PI};
 const OPP={...B,lx:.05,ly:.95,lz:.25,dx:.35,dy:-.55,dz:.75};
@@ -220,6 +220,6 @@ function scene(ex,ci,p,kw){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[
  const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
  for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
   const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#b8361f":"#3d3d3a"}" stroke="#efe6d4" stroke-width="3" paint-order="stroke">${o.label}</text>`}
- if(kw&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
+ if(kw&&kw!=="#"&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
  return s}
 if(typeof module!=="undefined")module.exports={EX,scene};

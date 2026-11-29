@@ -1,26 +1,41 @@
 {
-// t: Bereich ("b" = Basics, "6" = 6. Kyu …), g: Abschnitt, a: Animation in EX, p: Anforderung laut DKenB-Prüfungsordnung (nur bei Kyu-Karten), pk: Kurzform von p für die Liste, kn/ks: kurzer Name und kurze Lautschrift für Liste und Blätterleiste
+// t: Bereich ("b" = Basics, "6" = 6. Kyu …), g: Abschnitt, a: Animation in EX, p: Anforderung laut DKenB-Prüfungsordnung (nur bei Kyu-Karten), pk: Kurzform von p für die Liste, z: Übung wird laut mitgezählt, r: was man ruft ({t,y,s}), cm: Liste von Kommandos [name, kana, lautschrift, bedeutung], kn/ks: kurzer Name und kurze Lautschrift für Liste und Blätterleiste
 const D=[
 {t:"6",g:"Fußarbeit",a:"ayumi",pk:"1 Bahn",p:"1 Bahn vorwärts, im Kamae",k:"歩み足",y:"あゆみあし",n:"Ayumi-ashi",s:"a-ju-mi a-schi",l:"„gehender Schritt“",d:"Normales Gehen: Die Füße überholen sich abwechselnd. Sie gleiten dabei über den Boden (Suri-ashi), das Shinai bleibt in Chūdan-no-kamae."},
 {t:"6",g:"Fußarbeit",a:"okuri",pk:"vor + zurück",p:"1 Bahn vorwärts und 1 Bahn rückwärts, im Kamae",k:"送り足",y:"おくりあし",n:"Okuri-ashi",s:"o-ku-ri a-schi",l:"„nachziehender Schritt“",d:"Die wichtigste Fußarbeit im Kendo. Rechter Fuß bleibt vorne: Vorwärts geht rechts zuerst und links zieht sofort nach, rückwärts geht links zuerst."},
-{t:"6",g:"Suburi",a:"joge",pk:"10×",p:"10×",k:"上下振り",y:"じょうげぶり",n:"Joge-buri",s:"dschoo-ge bu-ri",l:"„Oben-unten-Schwung“",d:"Großer Bogen: Shinai weit über den Kopf nach hinten, dann gerade nach vorne unten bis etwa Kniehöhe."},
-{t:"6",g:"Suburi",a:"shomen",pk:"10×",p:"10×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt etwa auf Augenhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
-{t:"6",g:"Suburi",a:"naname",pk:"10×",p:"10×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Diagonale Schläge von oben links und oben rechts, dazu Hiraki-ashi zur Seite (siehe Basics)."},
-{t:"6",g:"Suburi",a:"sayu",pk:"10×",p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
-{t:"6",g:"Bokuto",a:"form1",pk:"beide Seiten",p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",kn:"Kihon 1",ks:"ki-hon i-tschi",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
-{t:"6",g:"Bokuto",a:"form2",pk:"beide Seiten",p:"beide Seiten: als Kakarite und als Motodachi",k:"基本二 二・三段の技",y:"きほんに にさんだんのわざ",kn:"Kihon 2",ks:"ki-hon ni",n:"Kihon 2: Ni-san-dan no waza",s:"ki-hon ni, ni-san-dan no wa-sa",l:"„Techniken in zwei oder drei Stufen“",d:"Form 2 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: die Kombination Kote–Men, zwei Schläge direkt hintereinander."},
+{t:"6",g:"Suburi",a:"joge",pk:"10×",z:1,p:"10×",k:"上下振り",y:"じょうげぶり",n:"Joge-buri",s:"dschoo-ge bu-ri",l:"„Oben-unten-Schwung“",d:"Großer Bogen: Shinai weit über den Kopf nach hinten, dann gerade nach vorne unten bis etwa Kniehöhe."},
+{t:"6",g:"Suburi",a:"shomen",pk:"10×",z:1,p:"10×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt etwa auf Augenhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
+{t:"6",g:"Suburi",a:"naname",pk:"10×",z:1,p:"10×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Diagonale Schläge von oben links und oben rechts, dazu Hiraki-ashi zur Seite (siehe Basics)."},
+{t:"6",g:"Suburi",a:"sayu",pk:"10×",z:1,p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
+{t:"6",g:"Bokuto",a:"form1",pk:"beide Seiten",r:{t:"Men! – Kote! – Dō! – Tsuki! (als Kakarite)",y:"めん、こて、どう、つき",s:"men, ko-te, doo, tsu-ki"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",kn:"Kihon 1",ks:"ki-hon i-tschi",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
+{t:"6",g:"Bokuto",a:"form2",pk:"beide Seiten",r:{t:"Kote! – Men! (als Kakarite)",y:"こて、めん",s:"ko-te, men"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本二 二・三段の技",y:"きほんに にさんだんのわざ",kn:"Kihon 2",ks:"ki-hon ni",n:"Kihon 2: Ni-san-dan no waza",s:"ki-hon ni, ni-san-dan no wa-sa",l:"„Techniken in zwei oder drei Stufen“",d:"Form 2 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: die Kombination Kote–Men, zwei Schläge direkt hintereinander."},
 {t:"b",g:"Haltung",a:"kamae",k:"中段の構え",y:"ちゅうだんのかまえ",n:"Chūdan-no-kamae",s:"tschuu-dan no ka-ma-e",l:"„Haltung der mittleren Stufe“",d:"Die Grundhaltung im Kendo. Rechter Fuß vorne, linke Ferse leicht angehoben. Die linke Faust etwa eine Faust breit vor dem Bauchnabel, die Spitze zeigt auf die Kehle des Partners. Fußarbeit wird in der Prüfung in dieser Haltung gezeigt."},
 {t:"b",g:"Haltung",a:"rei",k:"礼",y:"れい",n:"Rei",s:"ree",l:"„Gruß, Verbeugung“",d:"Verbeugung als Zeichen von Respekt. Zum Partner etwa 15°, der Blick bleibt beim Partner. Zur Stirnseite des Dojo und zum Lehrer etwa 30°. Das Shinai hältst du dabei in der linken Hand, die Spitze schräg nach vorne unten (Sagetō). Jede Übung mit Partner beginnt und endet mit Rei."},
 {t:"b",g:"Haltung",a:"sonkyo",k:"蹲踞",y:"そんきょ",n:"Sonkyo",s:"son-kjo",l:"„Hocke“",d:"Aufrechte Hocke auf den Fußballen: Fersen hoch, Knie geöffnet, Rücken gerade, Shinai in Chūdan. Zu Beginn und am Ende einer Übung mit Partner."},
 {t:"b",g:"Fußarbeit",a:"suri",k:"すり足",y:"すりあし",n:"Suri-ashi",s:"su-ri a-schi",l:"„schleifender Fuß“",d:"Die Füße gleiten flach über den Boden, statt gehoben zu werden. Das Gewicht liegt auf den Ballen, die linke Ferse ist leicht angehoben. Grundlage für Ayumi-ashi und Okuri-ashi."},
 {t:"b",g:"Fußarbeit",a:"hiraki",k:"開き足",y:"ひらきあし",n:"Hiraki-ashi",s:"hi-ra-ki a-schi",l:"„öffnender Schritt“",d:"Schräg zur Seite ausweichen, der andere Fuß zieht nach, sodass du wieder zum Partner zeigst. Gehört zum Naname-buri."},
 {t:"b",g:"Schlag",a:"kiken",k:"気剣体一致",y:"きけんたいいっち",n:"Ki-ken-tai-itchi",s:"ki-ken-tai it-tschi",l:"„Geist, Schwert und Körper als Einheit“",d:"Ein gültiger Schlag entsteht nur, wenn drei Dinge im selben Moment passieren: der Ruf (Ki), der Treffer mit dem Shinai (Ken) und der Körper, der mit dem rechten Fuß aufsetzt (Tai). Beim Suburi übst du das schon: Fuß und Schlag kommen zusammen an."},
+{t:"b",g:"Sprache",a:"kiken",k:"気合",y:"きあい",n:"Kiai",s:"ki-ai",l:"„gesammelte Kraft“",d:"Der laute Ruf beim Schlag. Du rufst das Ziel, das du triffst: „Men!“, „Kote!“, „Dō!“ oder „Tsuki!“. Ohne Kiai gilt ein Treffer nicht, er gehört zu Ki-ken-tai-itchi. In den Bokuto-Formen ruft Kakarite, Motodachi bleibt still."},
+{t:"b",g:"Sprache",a:"joge",z:1,k:"一から十",y:"いち、に、さん、し、ご、ろく、しち、はち、く、じゅう",n:"Zählen bis zehn",ks:"i-tschi, ni, san … dschuu",s:"i-tschi, ni, san, schi, go, ro-ku, schi-tschi, ha-tschi, ku, dschuu",l:"„eins bis zehn“",d:"Beim Suburi zählst du jeden Schlag laut mit. Bei 20 Wiederholungen zählst du zweimal bis zehn. Im Kendo sagt man „shi“ für vier und „ku“ für neun. Im 5. Kyu wird das Zählen geprüft."},
+{t:"b",g:"Sprache",a:"rei",k:"お願いします",y:"おねがいします",n:"Onegaishimasu",s:"o-ne-gai-schi-mas",l:"„Bitte (übe mit mir)“",d:"Sagst du beim Rei vor einer Übung mit Partner, vor dem Training zum Lehrer und vor der Prüfung."},
+{t:"b",g:"Sprache",a:"rei",k:"有難うございました",y:"ありがとうございました",n:"Arigatō gozaimashita",s:"a-ri-ga-too go-sai-ma-schi-ta",l:"„Vielen Dank“",d:"Sagst du beim Rei nach einer Übung mit Partner und am Ende des Trainings."},
+{t:"b",g:"Sprache",k:"号令",y:"ごうれい",n:"Kommandos",s:"goo-ree",l:"„Gōrei – Kommandos im Dojo“",d:"Diese Kommandos hörst du im Training und in der Prüfung. Du musst sie verstehen, sagen musst du sie nicht.",cm:[
+ ["Seiza","せいざ","see-sa","Hinknien, auf den Fersen sitzen"],
+ ["Mokusō","もくそう","mo-ku-soo","Augen schließen, ruhig atmen, sammeln"],
+ ["Mokusō yame","もくそう やめ","mo-ku-soo ja-me","Ende der Sammlung, Augen öffnen"],
+ ["Shōmen ni rei","しょうめんにれい","schoo-men ni ree","Verbeugung zur Stirnseite des Dojo"],
+ ["Sensei ni rei","せんせいにれい","sen-see ni ree","Verbeugung zum Lehrer"],
+ ["Otagai ni rei","おたがいにれい","o-ta-gai ni ree","Verbeugung zueinander"],
+ ["Hajime","はじめ","ha-dschi-me","Anfangen"],
+ ["Yame","やめ","ja-me","Aufhören"]]},
 {t:"b",g:"Begriffe",a:"shomen",k:"素振り",y:"すぶり",n:"Suburi",s:"su-bu-ri",l:"„leeres Schwingen“",d:"Schläge in die Luft, ohne Partner. Damit übst du Schwung, Griff und das Zusammenspiel von Armen und Füßen."},
 {t:"b",g:"Begriffe",a:"form1",k:"木刀",y:"ぼくとう",n:"Bokuto",s:"bok-too",l:"„Holzschwert“",d:"Das Holzschwert, mit dem die Partnerformen geübt werden."},
 {t:"b",g:"Begriffe",a:"form1",k:"木刀による剣道基本技稽古法",y:"ぼくとうによるけんどうきほんわざけいこほう",kn:"Bokuto ni yoru …",ks:"bok-too ni jo-ru …",n:"Bokuto ni yoru Kendo Kihon-waza Keiko-ho",s:"bok-too ni jo-ru ken-doo ki-hon wa-sa kee-ko hoo",l:"„Übungsmethode der Kendo-Grundtechniken mit dem Holzschwert“",d:"Neun Partnerformen mit dem Bokuto. Jede Form wird auf beiden Seiten gezeigt, also einmal als Kakarite und einmal als Motodachi. Im 6. Kyu werden Form 1 und 2 geprüft."},
 {t:"b",g:"Begriffe",a:"form1k",k:"掛かり手",y:"かかりて",n:"Kakarite",s:"ka-ka-ri-te",l:"„der Angreifende“",d:"Die Person, die die Technik ausführt und schlägt."},
 {t:"b",g:"Begriffe",a:"form1m",k:"元立ち",y:"もとだち",n:"Motodachi",s:"mo-to-da-tschi",l:"„der Empfangende“",d:"Die Person, die die Öffnung zeigt und den Schlag annimmt."}
 ];
+const COUNT=[["Ichi","いち","i-tschi"],["Ni","に","ni"],["San","さん","san"],["Shi","し","schi"],["Go","ご","go"],["Roku","ろく","ro-ku"],["Shichi","しち","schi-tschi"],["Hachi","はち","ha-tschi"],["Ku","く","ku"],["Jū","じゅう","dschuu"]];
+const KIAI={"Men!":["めん","men"],"Kote!":["こて","ko-te"],"Dō!":["どう","doo"],"Tsuki!":["つき","tsu-ki"]};
 // Kyu-Auswahl. Ein Kyu ist wählbar, sobald es Karten mit diesem t gibt.
 const KYU=[["6","6. Kyu"],["5","5. Kyu"],["4","4. Kyu"],["3","3. Kyu"],["2","2. Kyu"],["1","1. Kyu"]];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -28,7 +43,7 @@ const store={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},s
 const $=id=>document.getElementById(id);
 const avail=k=>D.some(x=>x.t===k);
 let area=store.get("area")==="b"?"b":"kyu",kyu=avail(store.get("kyu"))?store.get("kyu"):"6";
-let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0";
+let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")!=="0";
 let voice=null,deVoice=null,voicesKnown=false,cur=-1;
 const key=()=>area==="b"?"b":kyu;
 const items=()=>D.map((x,i)=>({x,i})).filter(o=>o.x.t===key());
@@ -57,7 +72,11 @@ function open(i,mode){
  $("dbody").innerHTML=`<div class="hd"><div><h2 class="dn">${esc(x.n)}</h2><div class="s">${esc(x.s)}</div></div>
   <button class="spk" id="spk" aria-label="${esc(x.n)} anhören">${ICON.spk}</button></div>
   ${x.p?`<div class="req"><b>Prüfung:</b> ${esc(x.p)}</div>`:""}
-  <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>`;
+  ${x.z&&x.t!=="b"?`<div class="call"><span><b>Rufen:</b> bei jedem Schlag laut mitzählen, ichi bis jū. Bei 20× zweimal bis zehn.</span><button class="spk sm" data-say="z" aria-label="Zählen anhören">${ICON.spk}</button></div>`:""}
+  ${x.r?`<div class="call"><span><b>Rufen:</b> ${esc(x.r.t)}</span><button class="spk sm" data-say="r" aria-label="Ruf anhören">${ICON.spk}</button></div>`:""}
+  <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>
+  ${x.cm?`<ul class="cmds">${x.cm.map((c,k)=>`<li><span><b>${esc(c[0])}</b> <span class="s">${esc(c[2])}</span><small>${esc(c[3])}</small></span><button class="spk sm" data-say="c${k}" aria-label="${esc(c[0])} anhören">${ICON.spk}</button></li>`).join("")}</ul>`:""}`;
+ document.body.classList.toggle("noanim",!EX[x.a]);
  $("prev").innerHTML=prev?`${ICON.chev}<span><small>zurück</small>${esc(prev.x.kn||prev.x.n)}</span>`:"";
  $("next").innerHTML=next?`<span><small>weiter</small>${esc(next.x.kn||next.x.n)}</span>${ICON.chev}`:"";
  $("prev").disabled=!prev;$("next").disabled=!next;
@@ -74,27 +93,38 @@ function go(dir){const its=items(),pos=its.findIndex(o=>o.i===cur),t=its[pos+dir
 let act=null;
 function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
  const svg=$("stage").querySelector("svg");svg.setAttribute("aria-label","Animation: "+D[i].n);
- act={ex,ci:0,svg,t:0,last:performance.now(),paused:false};
+ act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,n:0,word:"",seg:0};
  $("camname").textContent=ex.cams[0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
  act.raf=requestAnimationFrame(tick)}
 function tick(now){if(!act)return;
  if(!act.paused)act.t+=(now-act.last)*(slowAnim?.45:.8);act.last=now;
- try{const r=poseAt(act.ex.fr,act.t);act.svg.innerHTML=scene(act.ex,act.ci,r.p,r.kw)}catch(e){console.error(e);stop();return}
+ try{const r=poseAt(act.ex.fr,act.t);
+  if(r.seg!==act.seg){act.seg=r.seg;const ki=act.ex.fr[r.seg].ki;if(ki&&!act.paused)hit(ki)}
+  act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?act.word:r.kw)}catch(e){console.error(e);stop();return}
  act.raf=requestAnimationFrame(tick)}
 function stop(){if(act){cancelAnimationFrame(act.raf);act=null}}
+// Beim Schlag: Zahl (bei Übungen mit z) oder Kiai mitsprechen und anzeigen
+function hit(ki){if(act.z){act.n=act.n%10+1;const c=COUNT[act.n-1];act.word=c[0]+"!";if(callAnim)say(c[1],c[2],1)}
+ else if(KIAI[ki]&&callAnim)say(KIAI[ki][0],KIAI[ki][1],1.1)}
 
 // ---------- Sprache ----------
 // Japanisch ist immer Standard. Nur wenn das Gerät keine japanische Stimme hat, wird die deutsche Lautschrift gelesen.
 function pickVoice(){const vs=speechSynthesis.getVoices();if(!vs.length)return;voicesKnown=true;
  voice=vs.find(v=>/^ja/i.test(v.lang))||null;deVoice=vs.find(v=>/^de/i.test(v.lang))||null}
-function speak(i,btn){
+// jp: Kana für die japanische Stimme, de: Lautschrift als Ersatz, rate: Tempo (sonst nach „Langsam sprechen“)
+function say(jp,de,rate,btn){
  if(!("speechSynthesis" in window))return;
  try{speechSynthesis.cancel();
-  const de=voicesKnown&&!voice,u=new SpeechSynthesisUtterance(de?D[i].s.replace(/-/g,""):D[i].y);
-  if(de){u.lang="de-DE";if(deVoice)u.voice=deVoice}else{u.lang="ja-JP";if(voice)u.voice=voice}
-  u.rate=slowSpeak?(de?.7:.6):.95;
-  btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on");
-  speechSynthesis.speak(u)}catch(e){btn.classList.remove("on")}}
+  const useDe=voicesKnown&&!voice,u=new SpeechSynthesisUtterance(useDe?de.replace(/-/g,""):jp);
+  if(useDe){u.lang="de-DE";if(deVoice)u.voice=deVoice}else{u.lang="ja-JP";if(voice)u.voice=voice}
+  u.rate=rate||(slowSpeak?(useDe?.7:.6):.95);
+  if(btn){btn.classList.add("on");u.onend=u.onerror=()=>btn.classList.remove("on")}
+  speechSynthesis.speak(u)}catch(e){if(btn)btn.classList.remove("on")}}
+function speak(i,btn){say(D[i].y,D[i].s,0,btn)}
+function sayPart(w,btn){const x=D[cur];
+ if(w==="z")say(COUNT.map(c=>c[1]).join("、"),COUNT.map(c=>c[2]).join(", "),0,btn);
+ else if(w==="r")say(x.r.y,x.r.s,0,btn);
+ else{const c=x.cm[+w.slice(1)];say(c[1],c[2],0,btn)}}
 
 // ---------- Fenster von unten ----------
 function sheet(html){$("sheet").innerHTML='<div class="grab"></div>'+html;document.body.classList.add("sheet-on");$("sheet").focus()}
@@ -107,6 +137,7 @@ function settings(){
  sheet(`<h3 id="sh">Einstellungen</h3>
   ${sw("slowSpeak",slowSpeak,"Langsam sprechen","Silben deutlicher, zum Nachsprechen")}
   ${sw("slowAnim",slowAnim,"Animation langsam","Gilt für alle Übungen")}
+  ${sw("callAnim",callAnim,"Ruf in der Animation","Kiai und Zählen beim Schlag mitsprechen")}
   <div class="opt static"><span class="t">Stimme<small>${vt}</small></span></div>
   <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>.</p>`)}
 function kyuSheet(){
@@ -123,11 +154,12 @@ document.addEventListener("click",e=>{
  if(b=q("[data-kyu]")){kyu=b.dataset.kyu;store.set("kyu",kyu);unsheet();renderList();return}
  if(q("#gear")||q("#gear2"))return settings();
  if(b=q("[data-sw]")){const k=b.dataset.sw,v=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",v);store.set(k,v?"1":"0");
-  if(k==="slowSpeak")slowSpeak=v;else slowAnim=v;return}
+  if(k==="slowSpeak")slowSpeak=v;else if(k==="callAnim")callAnim=v;else slowAnim=v;return}
  if(q("#scrim"))return unsheet();
  if(q("#back"))return history.back();
  if(b=q("#prev,#next")){if(b.dataset.go!=="")open(+b.dataset.go,"replace");return}
  if(b=q("#spk"))return speak(cur,b);
+ if(b=q("[data-say]"))return sayPart(b.dataset.say,b);
  if(!act)return;
  if(b=q("#pause")){act.paused=!act.paused;b.innerHTML=act.paused?ICON.play:ICON.pause;b.setAttribute("aria-label",act.paused?"Weiter":"Pause");return}
  if(q("#cam")){act.ci=(act.ci+1)%act.ex.cams.length;$("camname").textContent=act.ex.cams[act.ci][0];return}

@@ -26,7 +26,16 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - In einen Kyu-Reiter kommt nur, was die Prüfungsordnung für diesen Kyu wörtlich abprüft. Jede solche Karte hat `p` mit der Anforderung („10×“, „beide Seiten“ …), angezeigt als „Prüfung:“, und `pk` als Kurzform für die Liste. Lange Namen bekommen `kn`/`ks` (kurzer Name, kurze Lautschrift) für Liste und Blätterleiste.
 - Alles, was man dafür braucht, aber nicht eigens geprüft wird (Begriffe, Haltung, Etikette, Hilfs-Fußarbeit), kommt unter „Basics“ (`t:"b"`, ohne `p`).
 - Kommt eine Übung in mehreren Kyu vor (z. B. Joge-buri im 6. Kyu ×10, im 5. Kyu ×20), bekommt jeder Kyu eine eigene Karte mit eigener Anforderung. Die Animation in `EX` wird wiederverwendet.
-- Für spätere Kyu schon notiert: „Japanisch zählen“ steht in der Ordnung beim 5. Kyu.
+- Für spätere Kyu schon notiert: „Japanisch zählen“ steht in der Ordnung beim 5. Kyu. Die Basics-Karte „Zählen bis zehn“ gibt es schon, im 5. Kyu kommt eine eigene Prüfungskarte dazu.
+
+## Laut sprechen
+
+- Was man laut sagt, wird mitgeübt. Bei Übungen mit 10× oder 20× zählt man laut mit (`z:1`), bei 20× zweimal bis zehn. Die Animation spricht bei jedem Schlag die nächste Zahl und zeigt sie an.
+- Bei Übungen mit Ziel ruft man das Ziel (Kiai). Steht in `r` ({t, y, s}) und erscheint in der Übung als „Rufen:“ mit eigenem Lautsprecher. Die Animation spricht den Ruf beim Schlag mit.
+- Schläge sind in `seq` über das Feld `ausruf` markiert: das Wort („Men!“) oder `"#"` für einen Schlag ohne eigenes Wort (dort setzt die App die Zahl ein). `poseAt` liefert `seg`, damit die App den Schlag erkennt.
+- Mitsprechen in der Animation lässt sich in den Einstellungen abschalten („Ruf in der Animation“).
+- Basics, Abschnitt „Sprache“: Kiai, Zählen bis zehn, Onegaishimasu, Arigatō gozaimashita, Kommandos (`cm`, Karte ohne Animation).
+- Offen: Ob im Verein bei Sayu-Men „Men“ oder „Hidari-men/Migi-men“ gerufen wird, ist nicht geklärt. Bei Suburi wird derzeit gezählt statt gerufen.
 
 ## Bedienung
 
