@@ -36,9 +36,9 @@ const D=[
 {t:"b",g:"Begriffe",a:"form1m",k:"元立ち",y:"もとだち",n:"Motodachi",s:"mo-to-da-tschi",l:"„der Empfangende“",d:"Die Person, die die Öffnung zeigt und den Schlag annimmt."}
 ];
 // Zählen: [Anzeige, Kana, Lautschrift Lehrbuch, Lautschrift Kurz].
-// Varianten (countVar): "a" = Handy-Stimme, "l" = Aufnahme lang, "k" = Aufnahme kurz (Standard).
+// Varianten (countVar): "k" = Aufnahme Kokoro (Standard), "m" = Aufnahme Open JTalk, "a" = Handy-Stimme.
 // Die Handy-Stimme spricht immer die Lehrbuchform, Schreibweisen wie „いちっ“ ändern daran nichts.
-// Die Aufnahmen in audio/ erzeugt tools/make-count-audio.py mit Open JTalk, bei „k“ ist der letzte Vokal abgeschnitten.
+// Die Aufnahmen audio/count-<n>-k.mp3 und -m.mp3 sprechen die Kurzform (Endvokal verschluckt), siehe tools/make-count-audio*.py.
 const COUNT=[["Ichi","いち","i-tschi","itsch"],["Ni","に","ni","nii"],["San","さん","san","san"],["Shi","し","schi","schii"],["Go","ご","go","goo"],
  ["Roku","ろく","ro-ku","rok"],["Shichi","しち","schi-tschi","tschi"],["Hachi","はち","ha-tschi","hatsch"],["Ku","く","ku","kuu"],["Jū","じゅう","dschuu","dschuu"]];
 // [Kürzel, Name in der Auswahl, Name im Knopf]
