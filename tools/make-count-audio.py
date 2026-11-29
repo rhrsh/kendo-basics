@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Erzeugt die Zähl-Aufnahmen in audio/ mit Open JTalk (freie japanische Sprachsynthese).
 
-Kurz-Variante: Bei ichi, roku, shichi, hachi wird der letzte Vokal abgeschnitten (wie die
+Kurz-Variante: Bei ichi, roku, hachi wird der letzte Vokal abgeschnitten (wie die
 Entstimmung im Dojo: „itsch“, „rok“). Einsilbige Zahlen werden gedehnt („nii“, „goo“).
+Sieben spricht der Verein „tschi“ (ohne „shi“), deshalb nur „チ“.
 Lang-Variante: unverändert zum Vergleich.
 
 Braucht: apt-get install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001 ffmpeg
@@ -13,7 +14,7 @@ DIC = "/var/lib/mecab/dic/open-jtalk/naist-jdic"
 VOICE = "/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice"
 # (Datei, Lehrbuch-Text, Kurz-Text, letzten Vokal abschneiden)
 NUMS = [("1","イチ","イチ",True),("2","ニ","ニー",False),("3","サン","サン",False),("4","シ","シイ",False),("5","ゴ","ゴー",False),
-        ("6","ロク","ロク",True),("7","シチ","シチ",True),("8","ハチ","ハチ",True),("9","ク","クー",False),("10","ジュウ","ジュウ",False)]
+        ("6","ロク","ロク",True),("7","シチ","チ",False),("8","ハチ","ハチ",True),("9","ク","クー",False),("10","ジュウ","ジュウ",False)]
 OUT = os.path.join(os.path.dirname(__file__), "..", "audio")
 
 def synth(text, wav):
