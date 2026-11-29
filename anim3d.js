@@ -200,7 +200,8 @@ function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));retur
 function scene(ex,ci,p,kw){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
  for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp},prims);
  let s=floor(cam)+fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join("")+renderPrims(cam,prims);
- const fk=p.k.f;if(fk>.05){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
+ // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
+ const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
  for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
   const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#b8361f":"#3d3d3a"}" stroke="#efe6d4" stroke-width="3" paint-order="stroke">${o.label}</text>`}
  if(kw&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
