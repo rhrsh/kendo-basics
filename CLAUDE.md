@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Lern-App für die Kendo-Prüfung zum 6. Kyu. Zielgruppe: Kendo-Anfänger, Nutzung vor allem auf dem Handy. Alle Texte in der App sind Deutsch.
+Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor allem auf dem Handy. Alle Texte in der App sind Deutsch.
 
 ## Architektur
 
@@ -13,10 +13,19 @@ Lern-App für die Kendo-Prüfung zum 6. Kyu. Zielgruppe: Kendo-Anfänger, Nutzun
 
 - Eigene kleine 3D-Engine, die SVG ausgibt: Kapseln (`seg`) und Kugeln (`ball`), perspektivische Kamera, Sortierung nach Tiefe (Maleralgorithmus), IK mit zwei Gelenken für Arme und Beine.
 - Weltkoordinaten in Metern: x = rechte Seite der Figur, y = oben, z = nach vorne. Die Figur ist etwa 1,7 m groß. Der Angreifer (`k`) steht bei z = 0 und blickt nach +z, der Partner (`m`) steht gegenüber mit `yaw: Math.PI`.
-- Posenfelder (`BASE`): `rf`/`lf` Fuß-z, `rfx`/`lfx` Fuß-x, `rh`/`lh` Fersenhebung, `lx/ly/lz` linke Hand relativ zur Hüfte, `dx/dy/dz` Richtung des Shinai, `yaw` Körperdrehung, `f` Trefferblitz, `kv` Sichtbarkeit des Ausrufs.
+- Posenfelder (`BASE`): `rf`/`lf` Fuß-z, `rfx`/`lfx` Fuß-x, `rh`/`lh` Fersenhebung, `lx/ly/lz` linke Hand relativ zur Hüfte, `dx/dy/dz` Richtung des Shinai, `yaw` Körperdrehung, `f` Trefferblitz, `kv` Sichtbarkeit des Ausrufs, `sq` Hocke in Metern (Hüfte sinkt, Knie öffnen sich), `bend` Vorneigen des Oberkörpers in Radiant, `oh` rechte Hand lässt los (Sagetō). Neue Felder immer in `BASE` eintragen, sonst interpoliert `lerp` sie nicht.
 - Abläufe entstehen mit `seq(base, [[dauer_ms, patch, beschriftung, ausruf], …])`. `aim(ziel, hand, länge)` berechnet Schritt und Schwertrichtung so, dass die Spitze das Ziel trifft. Damit landen Men, Kote, Dō und Tsuki auf dem Partner.
-- Jede Übung in `EX` hat `figs`, `cams` (Name + Kamera; die erste ist der Standard) und `fr`. Die Zuordnung Karte → Übung steht in `AN` in `app.js`.
+- Jede Übung in `EX` hat `figs`, `cams` (Name + Kamera; die erste ist der Standard) und `fr`. Welche Karte welche Übung zeigt, steht im Feld `a` der Karte in `D`.
 - Die Beschriftungen in `seq` werden nicht mehr angezeigt (auf Wunsch entfernt), dienen aber als Doku und tauchen in den Standbildern auf.
+
+## Inhalte und Reiter
+
+- Quelle ist die Kyu-Prüfungsordnung des DKenB (2023): https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf
+- Reiter stehen in `TABS` in `app.js`: „Basics“ und je Kyu einer. Bisher gibt es nur den 6. Kyu. Den nächsten Kyu erst einbauen, wenn der Nutzer den vorigen freigibt.
+- In einen Kyu-Reiter kommt nur, was die Prüfungsordnung für diesen Kyu wörtlich abprüft. Jede solche Karte hat `p` mit der Anforderung („10×“, „beide Seiten“ …), angezeigt als „Prüfung:“.
+- Alles, was man dafür braucht, aber nicht eigens geprüft wird (Begriffe, Haltung, Etikette, Hilfs-Fußarbeit), kommt unter „Basics“ (`t:"b"`, ohne `p`).
+- Kommt eine Übung in mehreren Kyu vor (z. B. Joge-buri im 6. Kyu ×10, im 5. Kyu ×20), bekommt jeder Kyu eine eigene Karte mit eigener Anforderung. Die Animation in `EX` wird wiederverwendet.
+- Für spätere Kyu schon notiert: „Japanisch zählen“ steht in der Ordnung beim 5. Kyu.
 
 ## Getroffene Entscheidungen
 

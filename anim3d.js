@@ -10,7 +10,7 @@ function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/
  return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
 const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
  kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
-const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0};
+const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0};
 function toW(place,p,q){const yaw=place.yaw+(p.yaw||0),cs=Math.cos(yaw),sn=Math.sin(yaw);return v3(place.x+q.x*cs+q.z*sn,q.y,place.z-q.x*sn+q.z*cs)}
 function figure(p,o,prims){
  const W=q=>toW(o.place,p,q),col=o.col;
@@ -20,30 +20,36 @@ function figure(p,o,prims){
  const foot=(x,z,h)=>seg(v3(x,.04+.07*h,z-.08),v3(x,.035,z+.15),.05,CL.skin);
  foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
  if(o.prints&&o.fp){for(const [x,z,c] of [[p.rfx,p.rf,"#c0392b"],[p.lfx,p.lf,"#2b4a9a"]])o.fp.push({pts:[v3(x-.07,0,z-.11),v3(x+.07,0,z-.11),v3(x+.07,0,z+.2),v3(x-.07,0,z+.2)].map(W),c})}
- seg(v3(bx+.09,.95,bz),v3(p.rfx+.02,.27,p.rf),.13,col.hak,.15);
- seg(v3(bx-.09,.95,bz),v3(p.lfx-.02,.27,p.lf),.13,col.hak,.15);
- seg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);
- seg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.08,col.gi);
+ // sq: Hüfte senkt sich (Hocke), bend: Oberkörper neigt sich um die Hüfte nach vorne
+ const sq=p.sq||0,hy=.95-sq,cb=Math.cos(p.bend||0),sb=Math.sin(p.bend||0);
+ const U=q=>{const dy=q.y-sq-hy,dz=q.z-bz;return v3(q.x,hy+dy*cb-dz*sb,bz+dz*cb+dy*sb)};
+ const useg=(a,b,r,c,r2)=>seg(U(a),U(b),r,c,r2),uball=(a,r,c)=>ball(U(a),r,c);
+ for(const [hx,fx,fz,sx] of [[.09,p.rfx+.02,p.rf,1],[-.09,p.lfx-.02,p.lf,-1]]){
+  const Hp=v3(bx+hx,hy,bz),A=v3(fx,.27,fz),ll=Math.max(V.len(V.sub(A,Hp))/2+.004,.37*Math.min(1,sq/.12)),K=ik3(Hp,A,ll,ll,v3(sx*(.3+2.5*sq),0,1));
+  seg(Hp,K,.13,col.hak,.14);seg(K,A,.14,col.hak,.15)}
+ useg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);
+ useg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.08,col.gi);
  const H=v3(bx,1.6,bz+.02);
  if(o.armor){
-  seg(v3(bx,1.12,bz+.09),v3(bx,1.32,bz+.1),.15,col.do);
-  ball(H,.13,col.men);ball(v3(bx,1.58,bz+.1),.09,CL.grill);
-  seg(v3(bx+.15,1.55,bz),v3(bx+.2,1.38,bz+.02),.055,col.men);seg(v3(bx-.15,1.55,bz),v3(bx-.2,1.38,bz+.02),.055,col.men);
-  ball(v3(bx,1.62,bz-.12),.025,CL.himo);seg(v3(bx,1.62,bz-.13),v3(bx+.03,1.4,bz-.17),.012,CL.himo);seg(v3(bx,1.62,bz-.13),v3(bx-.04,1.41,bz-.16),.012,CL.himo);
+  useg(v3(bx,1.12,bz+.09),v3(bx,1.32,bz+.1),.15,col.do);
+  uball(H,.13,col.men);uball(v3(bx,1.58,bz+.1),.09,CL.grill);
+  useg(v3(bx+.15,1.55,bz),v3(bx+.2,1.38,bz+.02),.055,col.men);useg(v3(bx-.15,1.55,bz),v3(bx-.2,1.38,bz+.02),.055,col.men);
+  uball(v3(bx,1.62,bz-.12),.025,CL.himo);useg(v3(bx,1.62,bz-.13),v3(bx+.03,1.4,bz-.17),.012,CL.himo);useg(v3(bx,1.62,bz-.13),v3(bx-.04,1.41,bz-.16),.012,CL.himo);
  }else{
-  seg(v3(bx,1.44,bz+.01),v3(bx,1.52,bz+.01),.05,CL.skin);
-  ball(H,.105,CL.skin);ball(v3(bx,1.64,bz-.015),.1,CL.hair);
+  useg(v3(bx,1.44,bz+.01),v3(bx,1.52,bz+.01),.05,CL.skin);
+  uball(H,.105,CL.skin);uball(v3(bx,1.64,bz-.015),.1,CL.hair);
  }
- const d=V.norm(v3(p.dx,p.dy,p.dz)),L=v3(bx+p.lx,p.ly,bz+p.lz),at=t=>V.add(L,V.mul(d,t)),R=at(.24);
+ // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand
+ const d=V.norm(v3(p.dx,p.dy,p.dz)),L=v3(bx+p.lx,p.ly-sq,bz+p.lz),at=t=>V.add(L,V.mul(d,t)),R=lerp(at(.24),U(v3(bx+.24,.8,bz+.04)),p.oh||0);
  if(o.weapon==="bokuto"){seg(at(-.03),at(.27),.017,CL.bok);ball(at(.28),.03,CL.tsuba);seg(at(.29),at(1.02),.016,CL.bok,.012);}
  else{seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(1.03),at(1.15),.016,CL.tsuka);}
- for(const [S,Hd,sx] of [[v3(bx-.19,1.42,bz),L,-1],[v3(bx+.19,1.42,bz),R,1]]){
+ for(const [S,Hd,sx] of [[U(v3(bx-.19,1.42,bz)),L,-1],[U(v3(bx+.19,1.42,bz)),R,1]]){
   const E=ik3(S,Hd,.32,.32,v3(sx,-1,-.2));
   seg(S,E,.055,col.gi);
   if(o.armor){seg(E,Hd,.05,CL.kote);ball(V.add(E,V.mul(V.sub(Hd,E),.35)),.06,CL.cuff);ball(Hd,.052,CL.kote)}
   else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),Hd,.035,CL.skin);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);ball(Hd,.042,CL.skin)}
  }
- return{tip:W(at(o.weapon==="bokuto"?1.02:1.15)),R:W(R),head:W(v3(bx,1.85,bz))};
+ return{tip:W(at(o.weapon==="bokuto"?1.02:1.15)),R:W(R),head:W(U(v3(bx,1.85,bz)))};
 }
 function renderPrims(cam,prims){
  const it=prims.map(q=>{if(q.t==="b"){const P=cam(q.a);return{z:P.z,s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(q.r*P.s)}" fill="${q.c}"/>`}}
@@ -154,6 +160,39 @@ const camDuoB=C(v3(1.7,2.1,-2.1),v3(0,1.0,1.2),330),camDuoS=C(v3(3.6,1.6,1.15),v
 EX.form1={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM1};
 EX.form2={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM2};
 EX.form1k={...EX.form1,hl:"k"};EX.form1m={...EX.form1,hl:"m"};
+// ---------- Basics ----------
+// Chūdan-no-kamae: aus gesenkter Spitze in die Mittelhaltung, dann Okuri-ashi, die Haltung bleibt
+EX.kamae={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack]],fr:solo([
+ [700,{lx:0,ly:.88,lz:.3,dx:0,dy:-.45,dz:.89},"Spitze gesenkt"],
+ [1100,KH,"Spitze steigt auf Kehlenhöhe des Partners: Chūdan-no-kamae"],[1200,{},"Linke Faust eine Faust breit vor dem Bauchnabel"],
+ [450,{rf:.45},"Okuri-ashi vor, die Haltung bleibt"],[300,{lf:.1},""],[600,{},""],
+ [450,{lf:-.2},"Okuri-ashi zurück"],[300,{rf:.15},""],[900,{},"Chūdan-no-kamae"]])};
+// Rei: beide stehen in Sagetō, verbeugen sich etwa 15° und richten sich wieder auf
+const SAGE={lx:-.12,ly:.9,lz:.05,dx:0,dy:-.42,dz:.91,oh:1};
+const OPR={x:0,z:2.7,yaw:Math.PI};
+EX.rei={figs:[SOLO[0],{key:"m",place:OPR,col:CL.op,armor:true,weapon:"shinai"}],
+ cams:[["Von der Seite",C(v3(3.1,1.45,1.35),v3(0,1.0,1.35),340)],["Über die Schulter",C(v3(1.7,2.1,-2.1),v3(0,1.0,1.35),300)]],
+ fr:seq({k:{...B,...SAGE},m:{...B,...SAGE}},[
+ [900,{},"Beide stehen aufrecht, Shinai in der linken Hand (Sagetō)"],
+ [800,{k:{bend:.27},m:{bend:.27}},"Verbeugung etwa 15°, Blick bleibt beim Partner"],[700,{},"Kurz halten"],
+ [800,{k:{bend:0},m:{bend:0}},"Aufrichten"],[1200,{},""]])};
+// Sonkyo: aus Chūdan in die Hocke auf den Fußballen, Knie öffnen sich, Oberkörper bleibt aufrecht
+const SON={sq:.46,rh:1,lh:1,rf:.12,lf:-.06,rfx:.13,lfx:-.13,lz:.28,dy:.3,dz:.95};
+EX.sonkyo={figs:SOLO,cams:[["Von der Seite",camSide],["Von vorne",camFrontS]],fr:solo([
+ [800,{},"Chūdan-no-kamae"],[1400,SON,"In die Hocke: Fersen hoch, Knie öffnen sich, Rücken bleibt gerade"],
+ [1400,{},"Sonkyo halten, Spitze zeigt weiter auf den Partner"],
+ [1300,{...B},"Aufstehen in Chūdan-no-kamae"],[700,{},""]])};
+// Suri-ashi: gleitende Füße, linke Ferse leicht angehoben (Ansicht von der Seite)
+EX.suri={...EX.okuri,cams:[EX.okuri.cams[1],EX.okuri.cams[0]]};
+// Ki-ken-tai-itchi: Ruf, Schlag und Aufstampfen des rechten Fußes im selben Moment
+const kM=aim(v3(0,1.72,1.7),{lx:0,ly:1.32,lz:.45},1.15,{f:1,kv:1});
+EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}],
+ cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Von der Seite",C(v3(3.4,1.5,.9),v3(0,1.0,.9),330)]],
+ fr:seq({k:B,m:OPP},[
+ [1000,{k:UP},"Ausholen"],
+ [300,{k:{...kM,rh:0}},"Men! Schlag, Ruf und Aufstampfen (Fumikomi) gleichzeitig","Men!"],
+ [260,{k:{lf:kM.lf+.3,f:0}},"Linker Fuß zieht sofort nach"],[700,{},"Zanshin"],
+ [1100,{k:{...B,kv:0}},"Zurück in Chūdan-no-kamae"]])};
 const CAMCACHE=new Map();
 function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));return CAMCACHE.get(c)}
 function scene(ex,ci,p,kw){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
