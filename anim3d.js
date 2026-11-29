@@ -1,0 +1,167 @@
+const n=v=>v.toFixed(1);
+const V={add:(a,b)=>({x:a.x+b.x,y:a.y+b.y,z:a.z+b.z}),sub:(a,b)=>({x:a.x-b.x,y:a.y-b.y,z:a.z-b.z}),mul:(a,s)=>({x:a.x*s,y:a.y*s,z:a.z*s}),
+ dot:(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,cross:(a,b)=>({x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x}),len:a=>Math.hypot(a.x,a.y,a.z)};
+V.norm=a=>V.mul(a,1/(V.len(a)||1));
+const v3=(x,y,z)=>({x,y,z});
+function camera(eye,target,focal){const f=V.norm(V.sub(target,eye)),r=V.norm(V.cross(v3(0,1,0),f)),u=V.cross(f,r);
+ const c=p=>{const d=V.sub(p,eye),z=Math.max(V.dot(d,f),.05);return{x:190+focal*V.dot(d,r)/z,y:165-focal*V.dot(d,u)/z,z,s:focal/z}};c.far=v3(eye.x+f.x*80,0,eye.z+f.z*80);return c}
+function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/L);L=Math.min(L,a+b-.001);
+ const al=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(a*a-al*al,0));let p=V.sub(pole,V.mul(ax,V.dot(pole,ax)));p=V.norm(p);
+ return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
+const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
+ kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
+const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0};
+function toW(place,p,q){const yaw=place.yaw+(p.yaw||0),cs=Math.cos(yaw),sn=Math.sin(yaw);return v3(place.x+q.x*cs+q.z*sn,q.y,place.z-q.x*sn+q.z*cs)}
+function figure(p,o,prims){
+ const W=q=>toW(o.place,p,q),col=o.col;
+ const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2;
+ const seg=(a,b,r,c,r2)=>prims.push({t:"s",a:W(a),b:W(b),r,r2:r2??r,c});
+ const ball=(a,r,c)=>prims.push({t:"b",a:W(a),r,c});
+ const foot=(x,z,h)=>seg(v3(x,.04+.07*h,z-.08),v3(x,.035,z+.15),.05,CL.skin);
+ foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
+ if(o.prints&&o.fp){for(const [x,z,c] of [[p.rfx,p.rf,"#c0392b"],[p.lfx,p.lf,"#2b4a9a"]])o.fp.push({pts:[v3(x-.07,0,z-.11),v3(x+.07,0,z-.11),v3(x+.07,0,z+.2),v3(x-.07,0,z+.2)].map(W),c})}
+ seg(v3(bx+.09,.95,bz),v3(p.rfx+.02,.27,p.rf),.13,col.hak,.15);
+ seg(v3(bx-.09,.95,bz),v3(p.lfx-.02,.27,p.lf),.13,col.hak,.15);
+ seg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);
+ seg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.08,col.gi);
+ const H=v3(bx,1.6,bz+.02);
+ if(o.armor){
+  seg(v3(bx,1.12,bz+.09),v3(bx,1.32,bz+.1),.15,col.do);
+  ball(H,.13,col.men);ball(v3(bx,1.58,bz+.1),.09,CL.grill);
+  seg(v3(bx+.15,1.55,bz),v3(bx+.2,1.38,bz+.02),.055,col.men);seg(v3(bx-.15,1.55,bz),v3(bx-.2,1.38,bz+.02),.055,col.men);
+  ball(v3(bx,1.62,bz-.12),.025,CL.himo);seg(v3(bx,1.62,bz-.13),v3(bx+.03,1.4,bz-.17),.012,CL.himo);seg(v3(bx,1.62,bz-.13),v3(bx-.04,1.41,bz-.16),.012,CL.himo);
+ }else{
+  seg(v3(bx,1.44,bz+.01),v3(bx,1.52,bz+.01),.05,CL.skin);
+  ball(H,.105,CL.skin);ball(v3(bx,1.64,bz-.015),.1,CL.hair);
+ }
+ const d=V.norm(v3(p.dx,p.dy,p.dz)),L=v3(bx+p.lx,p.ly,bz+p.lz),at=t=>V.add(L,V.mul(d,t)),R=at(.24);
+ if(o.weapon==="bokuto"){seg(at(-.03),at(.27),.017,CL.bok);ball(at(.28),.03,CL.tsuba);seg(at(.29),at(1.02),.016,CL.bok,.012);}
+ else{seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(1.03),at(1.15),.016,CL.tsuka);}
+ for(const [S,Hd,sx] of [[v3(bx-.19,1.42,bz),L,-1],[v3(bx+.19,1.42,bz),R,1]]){
+  const E=ik3(S,Hd,.32,.32,v3(sx,-1,-.2));
+  seg(S,E,.055,col.gi);
+  if(o.armor){seg(E,Hd,.05,CL.kote);ball(V.add(E,V.mul(V.sub(Hd,E),.35)),.06,CL.cuff);ball(Hd,.052,CL.kote)}
+  else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),Hd,.035,CL.skin);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);ball(Hd,.042,CL.skin)}
+ }
+ return{tip:W(at(o.weapon==="bokuto"?1.02:1.15)),R:W(R),head:W(v3(bx,1.85,bz))};
+}
+function renderPrims(cam,prims){
+ const it=prims.map(q=>{if(q.t==="b"){const P=cam(q.a);return{z:P.z,s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(q.r*P.s)}" fill="${q.c}"/>`}}
+  const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2,r1=q.r*A.s,r2=q.r2*B.s;
+  if(Math.abs(r1-r2)<.6)return{z,s:`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${q.c}" stroke-width="${n(r1+r2)}" stroke-linecap="round"/>`};
+  const g=Math.atan2(B.y-A.y,B.x-A.x),nx=-Math.sin(g),ny=Math.cos(g);
+  return{z,s:`<path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" fill="${q.c}"/><circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" fill="${q.c}"/><circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" fill="${q.c}"/>`}});
+ it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
+function floor(cam){const ls=[];for(let x=-3;x<=3.01;x+=.5){const a=cam(v3(x,0,-2.5)),b=cam(v3(x,0,5));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-2.5;z<=5.01;z+=.5){const a=cam(v3(-3,0,z)),b=cam(v3(3,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
+ const hz=cam(cam.far).y;
+ return `<rect width="380" height="330" fill="#efe6d4"/><rect y="${n(Math.max(0,hz))}" width="380" height="330" fill="#e0cfac"/><path d="${ls.join("")}" stroke="#d2bd92" stroke-width="1"/>`}
+// helpers for poses
+function aim(T,hand,len,extra){const dx=T.x-hand.lx,dy=T.y-hand.ly,hz=Math.sqrt(Math.max(len*len-dx*dx-dy*dy,.01));
+ const s=T.z-hand.lz-hz;const d=V.norm(v3(dx,dy,hz));return{rf:.15+s,lf:-.2+s,...hand,dx:d.x,dy:d.y,dz:d.z,...(extra||{})}}
+function merge(a,b){if(typeof b!=="object"||b===null)return b;const o={...a};for(const k in b)o[k]=(typeof b[k]==="object"&&b[k]!==null)?merge(a[k]||{},b[k]):b[k];return o}
+function seq(base,steps){let c=base;const fr=[{d:0,p:base,c:""}];for(const [d,pt,cap,ki] of steps){c=merge(c,pt);fr.push({d,p:c,c:cap||"",ki:ki||""})}return fr}
+function lerp(a,b,t){if(typeof a==="number")return a+((b===undefined?a:b)-a)*t;const o={};for(const k in a)o[k]=lerp(a[k],b?b[k]:undefined,t);return o}
+const Ez=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+function poseAt(fr,t){const tot=fr.reduce((s,f)=>s+f.d,0);let tm=t%tot,ci=1,kw="";
+ for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:lerp(fr[i-1].p,fr[i].p,Ez(tm/fr[i].d)),c:ci,kw};tm-=fr[i].d}
+ return{p:fr[fr.length-1].p,c:ci,kw}}
+const ME={x:0,z:0,yaw:0};
+const UP={lx:0,ly:1.78,lz:.08,dx:0,dy:.72,dz:-.69};
+const KH={lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94};
+const C=(e,t,f)=>({e,t,f});
+// ---------- exercises ----------
+const SOLO=[{key:"k",place:ME,col:CL.me,armor:true,weapon:"shinai"}];
+const camSide=C(v3(2.5,1.5,.3),v3(0,.75,.35),330),camBack=C(v3(1.4,1.9,-2.1),v3(0,1.05,.6),330),camFeet=C(v3(1.4,2.7,-1.6),v3(0,.35,.45),360),camFrontS=C(v3(-1.3,1.7,3.0),v3(0,1.0,.4),330);
+const B=BASE;
+function solo(steps){return seq({k:B},steps.map(([d,pt,c,ki])=>[d,{k:pt},c,ki]))}
+const EX={};
+EX.okuri={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von der Seite",camSide]],fr:solo([
+ [450,{rf:.45},"Rechter Fuß gleitet vor"],[300,{lf:.1},"Linker zieht sofort nach"],[500,{},"Grundstellung"],
+ [450,{lf:-.2},"Linker Fuß gleitet zurück"],[300,{rf:.15},"Rechter zieht nach"],[600,{},"Grundstellung"]])};
+EX.ayumi={prints:true,figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camFeet]],fr:solo([
+ [650,{lf:.45,lh:0,rh:1},"Linker Fuß geht am rechten vorbei"],[650,{rf:.8,rh:0,lh:1},"Rechter geht vorbei"],[500,{},""],
+ [650,{rf:.15,rh:1,lh:0},"Rechter geht zurück"],[650,{lf:-.2,lh:1,rh:0},"Linker geht zurück"],[600,{},"Grundstellung"]])};
+EX.hiraki={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von vorne",camFrontS]],fr:solo([
+ [500,{rfx:.42,rf:.42},"Rechter Fuß schräg nach rechts vorne"],[400,{lfx:.24,lf:.1,yaw:-.5},"Linker zieht nach, Körper dreht zur Mitte"],[500,{},""],
+ [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"],
+ [500,{lfx:-.36,lf:.12},"Linker Fuß schräg nach links vorne"],[400,{rfx:-.12,rf:.42,yaw:.5},"Rechter zieht nach, Körper dreht zur Mitte"],[500,{},""],
+ [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"]])};
+const SHO={lx:0,ly:1.36,lz:.45,dx:0,dy:.06,dz:1};
+EX.shomen={figs:SOLO,cams:[["Schräg von hinten",camBack],["Von der Seite",camSide]],fr:solo([
+ [1000,UP,"Ausholen: Hände über die Stirn, Shinai etwa 45° nach hinten"],
+ [380,{...SHO,rf:.45,kv:1},"Men! Rechter Fuß gleitet vor, Arme strecken sich","Men!"],[160,{dy:.02},"Handgelenke stoppen den Schlag auf Kopfhöhe"],
+ [280,{lf:.1},"Linker Fuß zieht sofort nach"],[550,{},"Kurz halten"],
+ [1000,{...UP,lf:-.2,kv:0},"Ausholen, linker Fuß gleitet zurück"],
+ [380,{...SHO,rf:.15,kv:1},"Men! Rechter Fuß folgt zurück","Men!"],[160,{dy:.02},"Handgelenke stoppen den Schlag"],[550,{},"Kurz halten"],
+ [1000,{...KH,kv:0},"Zurück in Chudan-Kamae"]])};
+const JUP={lx:0,ly:1.8,lz:-.05,dx:0,dy:.15,dz:-.99},JDN={lx:0,ly:.92,lz:.5,dx:0,dy:-.6,dz:.8};
+EX.joge={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack]],fr:solo([
+ [1100,JUP,"Weit ausholen, bis die Spitze fast den Rücken berührt"],[480,{...JDN,rf:.45},"Großer Bogen nach vorne unten, bis Kniehöhe. Rechter Fuß vor"],
+ [280,{lf:.1},"Linker zieht nach"],[450,{},""],
+ [1100,{...JUP,lf:-.2},"Weit ausholen, linker Fuß zurück"],[480,{...JDN,rf:.15},"Bogen nach unten, rechter Fuß folgt zurück"],[450,{},""],
+ [1000,KH,"Chudan-Kamae"]])};
+EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.5),v3(0,1.0,.4),300)],["Schräg von hinten",C(v3(-1.6,2.5,-2.0),v3(0,.9,.5),300)]],fr:solo([
+ [900,UP,"Ausholen"],[280,{lx:.05,ly:1.6,lz:.25,dx:.6,dy:.65,dz:.45},"Shinai kippt zur Seite"],
+ [480,{lx:-.08,ly:1.0,lz:.42,dx:-.5,dy:-.35,dz:.8,rfx:.36,rf:.4,lfx:.16,lf:.05},"Diagonal durch die Mitte nach unten, Schritt schräg vor (Hiraki-ashi)"],[500,{},""],
+ [900,{...UP,rfx:.1,rf:.15,lfx:-.1,lf:-.2},"Zurück und ausholen"],[280,{lx:-.05,ly:1.6,lz:.25,dx:-.6,dy:.65,dz:.45},"Shinai kippt zur anderen Seite"],
+ [480,{lx:.08,ly:1.0,lz:.42,dx:.5,dy:-.35,dz:.8,lfx:-.36,lf:.1,rfx:-.12,rf:.4},"Diagonal zur anderen Seite, Schritt schräg vor"],[500,{},""],
+ [900,{...KH,rfx:.1,rf:.15,lfx:-.1,lf:-.2},"Zurück in Kamae"]])};
+// Sayu with partner
+const OPs={x:0,z:1.75,yaw:Math.PI};
+const OPP={...B,lx:.05,ly:.95,lz:.25,dx:.35,dy:-.55,dz:.75};
+const HL={lx:0,ly:1.3,lz:.42};
+const sA=aim(v3(.11,1.63,1.69),HL,1.15,{f:1,kv:1}),sB=aim(v3(-.11,1.63,1.69),HL,1.15,{f:1,kv:1});
+EX.sayu={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}],cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Hinter dem Partner",C(v3(-1.85,2.05,3.5),v3(0,1.15,.85),330)]],
+ fr:seq({k:B,m:OPP},[
+ [1000,{k:UP},"Ausholen: Shinai gerade über den Kopf"],
+ [260,{k:{lx:.02,ly:1.62,lz:.3,dx:.62,dy:.62,dz:.48}},"Hände drehen, Shinai kippt etwa 45° zur Seite"],
+ [280,{k:sA},"Treffer schräg von oben auf die Kopfseite, rechter Fuß vor","Men!"],
+ [260,{k:{lf:sA.lf+.3,lz:.27,f:0}},"Linker Fuß zieht nach"],[500,{},"Kurz halten"],
+ [950,{k:{...UP,rf:.15,lf:-.2,kv:0}},"Zurückgleiten und gerade nach oben ausholen"],
+ [260,{k:{lx:-.02,ly:1.62,lz:.3,dx:-.62,dy:.62,dz:.48}},"Shinai kippt zur anderen Seite"],
+ [280,{k:sB},"Treffer auf die andere Kopfseite, rechter Fuß vor","Men!"],
+ [260,{k:{lf:sB.lf+.3,lz:.27,f:0}},"Linker Fuß zieht nach"],[500,{},"Kurz halten"],
+ [1100,{k:{...B}},"Zurück in Chudan-Kamae"]])};
+// Bokuto forms
+const MP={x:0,z:2.3,yaw:Math.PI};
+const FIGB=[{key:"k",place:ME,col:CL.me,armor:false,weapon:"bokuto",label:"Kakarite"},{key:"m",place:MP,col:CL.op,armor:false,weapon:"bokuto",label:"Motodachi"}];
+function mWorld(mp,q){return toW(MP,mp,q)}
+function mR(mp){const pr=[];return figure(mp,FIGB[1],pr).R}
+const M0={...B};
+const mMen={dx:.32,dy:.12,dz:.94},mKote={dx:-.2,dy:.62,dz:.76},mDo={...UP},mTsuki={dx:.28,dy:.02,dz:.96};
+const BL=.97;
+const kMen=aim(mWorld(M0,v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
+const kKote=(()=>{const r=mR({...M0,...mKote});return aim(v3(r.x,r.y+.02,r.z+.05),{lx:0,ly:1.2,lz:.45},BL,{f:1,kv:1})})();
+const kDo=aim(mWorld({...M0,...mDo},v3(.21,1.12,.07)),{lx:-.04,ly:1.15,lz:.42},BL,{f:1,kv:1});
+const kTsuki=aim(mWorld({...M0,...mTsuki},v3(0,1.45,.1)),{lx:0,ly:1.2,lz:.55},BL+.02,{f:1,kv:1});
+const back={k:{...B},m:{...M0}};
+const tech=(open,openCap,raise,hit,cap,ki)=>[
+ [550,{m:open},openCap],...(raise?[[500,{k:raise},"Kakarite holt aus"]]:[]),
+ [380,{k:hit},cap,ki],[650,{k:{f:0}},"Zanshin: Spitze bleibt auf dem Partner"],[750,back,"Zurück in Kamae"]];
+const FORM1=seq({k:B,m:M0},[
+ ...tech(mMen,"Motodachi öffnet Men: Spitze leicht nach rechts",{lx:0,ly:1.72,lz:.12,dx:0,dy:.8,dz:-.6},kMen,"Men! Großer Schritt vor, Schlag auf den Kopf","Men!"),
+ ...tech(mKote,"Motodachi öffnet Kote: Spitze leicht hoch",{lx:0,ly:1.45,lz:.25,dx:0,dy:.95,dz:-.1},kKote,"Kote! Schlag auf das rechte Handgelenk","Kote!"),
+ ...tech(mDo,"Motodachi hebt die Hände: Do ist offen",UP,kDo,"Do! Schräg auf die rechte Körperseite","Dō!"),
+ ...tech(mTsuki,"Motodachi senkt die Spitze leicht",null,kTsuki,"Tsuki! Stoß zur Kehle, ohne auszuholen","Tsuki!")]);
+const mBack={rf:0,lf:-.35,dx:.32,dy:.12,dz:.94};
+const kMen2=aim(mWorld({...M0,...mBack},v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
+const FORM2=seq({k:B,m:M0},[
+ [550,{m:mKote},"Motodachi öffnet Kote"],[450,{k:{lx:0,ly:1.45,lz:.25,dx:0,dy:.95,dz:-.1}},"Kakarite holt aus"],
+ [380,{k:kKote},"Kote!","Kote!"],
+ [500,{m:mBack,k:{lx:0,ly:1.72,lz:.12,dx:0,dy:.8,dz:-.6,f:0,kv:0}},"Motodachi weicht zurück und öffnet Men, Kakarite holt sofort aus"],
+ [380,{k:kMen2},"Men! Kakarite setzt nach","Men!"],[650,{k:{f:0}},"Zanshin"],[900,back,"Zurück in Kamae"]]);
+const camDuoB=C(v3(1.7,2.1,-2.1),v3(0,1.0,1.2),330),camDuoS=C(v3(3.6,1.6,1.15),v3(0,1.0,1.15),330);
+EX.form1={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM1};
+EX.form2={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM2};
+EX.form1k={...EX.form1,hl:"k"};EX.form1m={...EX.form1,hl:"m"};
+const CAMCACHE=new Map();
+function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));return CAMCACHE.get(c)}
+function scene(ex,ci,p,kw){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
+ for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp},prims);
+ let s=floor(cam)+fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join("")+renderPrims(cam,prims);
+ const fk=p.k.f;if(fk>.05){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
+ for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
+  const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#b8361f":"#3d3d3a"}" stroke="#efe6d4" stroke-width="3" paint-order="stroke">${o.label}</text>`}
+ if(kw&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
+ return s}
+if(typeof module!=="undefined")module.exports={EX,scene};
