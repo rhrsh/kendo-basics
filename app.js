@@ -54,7 +54,6 @@ function open(i,mode){
  cur=i;const x=D[i],its=items(),pos=its.findIndex(o=>o.i===i),sec=its.filter(o=>o.x.g===x.g),sp=sec.findIndex(o=>o.i===i);
  const prev=its[pos-1],next=its[pos+1];
  $("dtitle").innerHTML=`${esc(x.g)} <small>${sp+1} von ${sec.length}</small>`;
- $("dots").innerHTML=sec.map((o,k)=>`<i class="${k===sp?"on":""}"></i>`).join("");
  $("dbody").innerHTML=`<div class="hd"><div><h2 class="dn">${esc(x.n)}</h2><div class="s">${esc(x.s)}</div></div>
   <button class="spk" id="spk" aria-label="${esc(x.n)} anhören">${ICON.spk}</button></div>
   ${x.p?`<div class="req"><b>Prüfung:</b> ${esc(x.p)}</div>`:""}
