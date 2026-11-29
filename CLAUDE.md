@@ -35,3 +35,7 @@ Lern-App für die Kendo-Prüfung zum 6. Kyu. Zielgruppe: Kendo-Anfänger, Nutzun
 ## Prüfen
 
 Nach Änderungen an Posen oder Kameras: `node tools/render-sheets.js <übung>` ausführen und die Bilder in `sheets/` ansehen. Treffer, Überdeckungen und Bildausschnitt kontrollieren.
+
+## Veröffentlichen
+
+Die App läuft über GitHub Pages vom Branch `main`. Der Nutzer will nicht selbst mergen: Nach jeder fertigen Änderung einen Pull Request nach `main` erstellen und ihn direkt selbst mergen (Squash). Bei geänderten App-Dateien vorher `V` in `sw.js` hochzählen.
