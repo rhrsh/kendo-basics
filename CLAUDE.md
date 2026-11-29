@@ -43,6 +43,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 - Zwei Ebenen: Liste (kompakte Zeilen, gruppiert nach `g`) und Übung. Tippen auf eine Zeile öffnet die Übung, die Animation läuft sofort, ohne extra Knopf.
 - In der Übung blättert man mit Wischen, mit den Knöpfen unten oder mit den Pfeiltasten durch alle Übungen des Bereichs. Die Android-Zurück-Taste führt zur Liste (`history.pushState`).
+- Die Reiter Basics und Kyu stehen immer unten, auch in der Übung (auf Wunsch). Die Blätterleiste sitzt in der Übung direkt darüber. Ein Tipp auf einen Reiter in der Übung führt zur Liste dieses Bereichs.
 - Kopfzeile ist nur eine schmale Leiste. Einstellungen hinter dem Zahnrad: „Langsam sprechen“, „Animation langsam“, Anzeige der aktiven Stimme, Quelle.
 - Es gibt keinen Abfrage-Modus mehr (auf Wunsch gestrichen) und keinen Knopf zur Wahl der Stimme.
 
