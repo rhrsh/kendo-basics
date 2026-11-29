@@ -57,4 +57,4 @@ Die Bilder landen in `sheets/` (nicht im Repo).
 
 ## Lizenzen
 
-Die Zähl-Aufnahmen in `audio/` sind mit [Open JTalk](https://open-jtalk.sourceforge.net/) und der HTS-Stimme „nitech_jp_atr503_m001“ des Nagoya Institute of Technology erzeugt ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
+Die Zähl-Aufnahmen in `audio/` sind mit [Open JTalk](https://open-jtalk.sourceforge.net/) erzeugt, mit den HTS-Stimmen „[tohoku-f01](https://github.com/icn-lab/htsvoice-tohoku-f01)“ des Intelligent Communication Network Laboratory der Tohoku University ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) und „nitech_jp_atr503_m001“ des Nagoya Institute of Technology ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
