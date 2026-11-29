@@ -4,7 +4,7 @@ const D=[
 {t:"6",g:"Fußarbeit",a:"ayumi",pk:"1 Bahn",p:"1 Bahn vorwärts, im Kamae",k:"歩み足",y:"あゆみあし",n:"Ayumi-ashi",s:"a-ju-mi a-schi",l:"„gehender Schritt“",d:"Normales Gehen: Die Füße überholen sich abwechselnd. Sie gleiten dabei über den Boden (Suri-ashi), das Shinai bleibt in Chūdan-no-kamae."},
 {t:"6",g:"Fußarbeit",a:"okuri",pk:"vor + zurück",p:"1 Bahn vorwärts und 1 Bahn rückwärts, im Kamae",k:"送り足",y:"おくりあし",n:"Okuri-ashi",s:"o-ku-ri a-schi",l:"„nachziehender Schritt“",d:"Die wichtigste Fußarbeit im Kendo. Rechter Fuß bleibt vorne: Vorwärts geht rechts zuerst und links zieht sofort nach, rückwärts geht links zuerst."},
 {t:"6",g:"Suburi",a:"joge",pk:"10×",z:1,p:"10×",k:"上下振り",y:"じょうげぶり",n:"Joge-buri",s:"dschoo-ge bu-ri",l:"„Oben-unten-Schwung“",d:"Großer Bogen: Shinai weit über den Kopf nach hinten, dann gerade nach vorne unten bis etwa Kniehöhe."},
-{t:"6",g:"Suburi",a:"shomen",pk:"10×",z:1,p:"10×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt etwa auf Augenhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
+{t:"6",g:"Suburi",a:"shomen",pk:"10×",z:1,p:"10×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt auf Kopfhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
 {t:"6",g:"Suburi",a:"naname",pk:"10×",z:1,p:"10×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Diagonale Schläge von oben links und oben rechts, dazu Hiraki-ashi zur Seite (siehe Basics)."},
 {t:"6",g:"Suburi",a:"sayu",pk:"10×",z:1,p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
 {t:"6",g:"Bokuto",a:"form1",pk:"beide Seiten",r:{t:"Men! – Kote! – Dō! – Tsuki! (als Kakarite)",y:"めん、こて、どう、つき",s:"men, ko-te, doo, tsu-ki"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",kn:"Kihon 1",ks:"ki-hon i-tschi",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
@@ -86,10 +86,10 @@ function open(i,mode){
  $("dtitle").innerHTML=`${esc(x.g)} <small>${sp+1} von ${sec.length}</small>`;
  $("dbody").innerHTML=`<div class="hd"><div><h2 class="dn">${esc(x.n)}</h2><div class="s">${esc(x.s)}</div></div>
   <button class="spk" id="spk" aria-label="${esc(x.n)} anhören">${ICON.spk}</button></div>
+  <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>
   ${x.p?`<div class="req"><b>Prüfung:</b> ${esc(x.p)}</div>`:""}
   ${x.z&&x.t!=="b"?`<div class="call"><span><b>Rufen:</b> bei jedem Schlag laut mitzählen, ichi bis jū.${/20/.test(x.p||"")?" Bei 20× zweimal bis zehn.":""} Zum Mithören in der Animation „Zählen“ einschalten.</span></div>`:""}
   ${x.r?`<div class="call"><span><b>Rufen:</b> ${esc(x.r.t)}</span>${EX[x.a]&&EX[x.a].fr.some(f=>f.ki)&&!x.r.own?"":`<button class="spk sm" data-say="r" aria-label="Ruf anhören">${ICON.spk}</button>`}</div>`:""}
-  <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>
   ${x.cm?`<ul class="cmds">${x.cm.map((c,k)=>`<li><span><b>${esc(c[0])}</b> <span class="s">${esc(c[2])}</span><small>${esc(c[3])}</small></span><button class="spk sm" data-say="c${k}" aria-label="${esc(c[0])} anhören">${ICON.spk}</button></li>`).join("")}</ul>`:""}`;
  document.body.classList.toggle("noanim",!EX[x.a]);
  $("prev").innerHTML=prev?`${ICON.chev}<span><small>zurück</small>${esc(prev.x.kn||prev.x.n)}</span>`:"";
