@@ -5,22 +5,16 @@ Kurzform wie im Dojo: Bei ichi, roku, hachi wird der letzte Vokal anhand der Lau
 abgeschnitten („itsch“, „rok“, „hatsch“). Einsilbige Zahlen werden gedehnt („nii“, „goo“).
 Sieben spricht der Verein „tschi“ (ohne „shi“), deshalb nur „チ“.
 
-Stimmen (Datei audio/count-<zahl>-<kürzel>.mp3):
-  m  nitech_jp_atr503_m001 (männlich, CC BY 3.0), Paket hts-voice-nitech-jp-atr503-m001
-  n  tohoku-f01-neutral (weiblich, CC BY 4.0)
-  w  tohoku-f01-angry   (weiblich, kräftig, CC BY 4.0)
-Die Tohoku-Stimmen: git clone https://github.com/icn-lab/htsvoice-tohoku-f01 und den Ordner
-in TOHOKU angeben (Standard: ./htsvoice-tohoku-f01).
+Stimme (Datei audio/count-<zahl>-m.mp3): nitech_jp_atr503_m001 (männlich, CC BY 3.0),
+Paket hts-voice-nitech-jp-atr503-m001. Die weibliche Stimme tohoku-f01 (neutral, angry) wurde
+getestet und klang schlechter, siehe CLAUDE.md.
 
 Braucht: apt-get install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001 ffmpeg
-Aufruf: TOHOKU=/pfad/htsvoice-tohoku-f01 python3 tools/make-count-audio.py
+Aufruf: python3 tools/make-count-audio.py
 """
 import os, re, subprocess, tempfile, wave, struct
 DIC = "/var/lib/mecab/dic/open-jtalk/naist-jdic"
-TOHOKU = os.environ.get("TOHOKU", "htsvoice-tohoku-f01")
-VOICES = {"m": "/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice",
-          "n": os.path.join(TOHOKU, "tohoku-f01-neutral.htsvoice"),
-          "w": os.path.join(TOHOKU, "tohoku-f01-angry.htsvoice")}
+VOICES = {"m": "/usr/share/hts-voice/nitech-jp-atr503-m001/nitech_jp_atr503_m001.htsvoice"}
 # (Datei, Lehrbuch-Text, Kurz-Text, letzten Vokal abschneiden)
 NUMS = [("1","イチ","イチ",True),("2","ニ","ニー",False),("3","サン","サン",False),("4","シ","シイ",False),("5","ゴ","ゴー",False),
         ("6","ロク","ロク",True),("7","シチ","チ",False),("8","ハチ","ハチ",True),("9","ク","クー",False),("10","ジュウ","ジュウ",False)]
