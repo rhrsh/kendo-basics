@@ -23,7 +23,8 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.app{height:100dvh;max-width:640px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+/* Höhe über position:fixed statt 100dvh: In der installierten App auf Android meldet 100dvh teils die Höhe inklusive Statusleiste, dann rutscht die untere Leiste aus dem Bild */
+.app{position:fixed;top:0;bottom:0;left:0;right:0;max-width:640px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
 .view{flex:1;display:flex;flex-direction:column;min-height:0}
 .detail #listview,body:not(.detail) #detail{display:none}
 .bar{flex:none;min-height:56px;padding:env(safe-area-inset-top) 4px 0 16px;background:var(--bar);color:var(--onbar);display:flex;align-items:center;gap:4px}
