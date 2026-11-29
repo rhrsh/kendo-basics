@@ -109,7 +109,7 @@ let act=null;
 function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
  const svg=$("stage").querySelector("svg");svg.setAttribute("aria-label","Animation: "+D[i].n);
  const ends=[];ex.fr.reduce((s,f)=>(ends.push(s+f.d),s+f.d),0);
- act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
+ act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,showCount:!!D[i].z&&D[i].t==="b",n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
  const hasHit=ex.fr.some(f=>f.ki);$("call").hidden=!hasHit;updCall();
  $("camname").textContent=ex.cams[0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
  act.raf=requestAnimationFrame(tick)}
@@ -121,7 +121,8 @@ function tick(now){if(!act)return;
   const tm=act.t%act.tot,sp=slowAnim?.45:.8;let i=act.ends.findIndex(e=>tm<e);if(i<0)i=act.ends.length-1;
   const ki=act.ex.fr[i].ki,key=Math.floor(act.t/act.tot)*1000+i;
   if(ki&&act.fired!==key&&!act.paused&&(act.ends[i]-tm)/sp<=(act.z&&countVar==="k"?80:200)){act.fired=key;hit(ki)}
-  act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?act.word:r.kw)}catch(e){console.error(e);stop();return}
+  // Zahlwörter nur auf der Karte „Zählen bis zehn“ anzeigen, bei gezählten Übungen sonst gar kein Wort im Bild
+  act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?(act.showCount?act.word:""):r.kw)}catch(e){console.error(e);stop();return}
  act.raf=requestAnimationFrame(tick)}
 function stop(){if(act){cancelAnimationFrame(act.raf);act=null}}
 // Knopf in der Animation: Zählen (bei Übungen mit z) bzw. Ruf beim Schlag („Men!“ …) mitsprechen, standardmäßig aus, gilt für alle Übungen
