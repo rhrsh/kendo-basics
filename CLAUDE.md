@@ -68,4 +68,4 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 ## Veröffentlichen
 
-Die App läuft über GitHub Pages vom Branch `main`. Der Nutzer will nicht selbst mergen: Nach jeder fertigen Änderung einen Pull Request nach `main` erstellen und ihn direkt selbst mergen (Squash). Bei geänderten App-Dateien vorher `V` in `sw.js` hochzählen. Nur dann merkt die installierte App das Update: Sie prüft beim Zurückholen in den Vordergrund `sw.js` und lädt sich neu, wenn sich die Datei geändert hat.
+Die App läuft über GitHub Pages vom Branch `main`. Der Nutzer will nicht selbst mergen: Nach jeder fertigen Änderung einen Pull Request nach `main` erstellen und ihn direkt selbst mergen (Squash). Bei geänderten App-Dateien vorher `V` in `sw.js` hochzählen. Nur dann merkt die installierte App das Update: Sie prüft beim Zurückholen in den Vordergrund `sw.js` und lädt sich neu, wenn sich die Datei geändert hat. GitHub Pages schickt `max-age=600`. Der Service Worker fragt eigene Dateien deshalb immer mit `no-cache` beim Server nach, sonst käme bis zu 10 Minuten lang der alte Stand aus dem Browser-Zwischenspeicher.
