@@ -223,5 +223,7 @@ if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 // Nach einem Neuladen (z. B. durch ein Update) die offene Übung wiederherstellen
 const st=history.state;
 renderList();
+// Hinweis, wenn sich die App gerade wegen eines Updates neu geladen hat (gesetzt in index.html)
+try{if(sessionStorage.getItem("updated")){sessionStorage.removeItem("updated");const t=$("toast");t.textContent="Neue Version geladen";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),3500)}}catch(e){}
 if(st&&st.d!=null&&D[st.d]&&D[st.d].t===key())open(st.d);else if(!st)history.replaceState({},"");
 }

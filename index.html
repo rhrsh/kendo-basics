@@ -14,9 +14,9 @@
 /* Aufbau: schmale Leiste oben, Liste oder Übung in der Mitte, Reiter Basics | Kyu unten.
    Farben: Indigo wie Keikogi, Holz, Zinnober als Akzent; Schrift Zen Kaku Gothic New */
 :root{color-scheme:light dark;
---bg:light-dark(#f4efe4,#121a2c);--ink:light-dark(#1b2338,#ece5d6);--soft:light-dark(#5d6478,#a9adbb);
+--bg:light-dark(#f4efe4,#121a2c);--ink:light-dark(#1b2338,#ece5d6);--soft:light-dark(#525869,#a9adbb);
 --wood:light-dark(#fffaf0,#1c2740);--edge:light-dark(#dccfb4,#2f3b58);--bar:#1f2a48;--onbar:#f4efe4;
---red:light-dark(#b8361f,#ef7a5f);--stagebg:light-dark(#efe6d4,#2a3045);--chip:light-dark(#e7dcc6,#243151);--ok:light-dark(#2e7d4f,#7fd1a0)}
+--red:light-dark(#b8361f,#ef7a5f);--onred:light-dark(#fff,#1b2338);--stagebg:light-dark(#efe6d4,#2a3045);--chip:light-dark(#e7dcc6,#243151);--ok:light-dark(#2e7d4f,#7fd1a0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 #detail .bar{padding-left:4px}#detail .bar h1{font-size:17px}
 .ib{flex:none;width:48px;height:48px;border:0;background:transparent;color:inherit;display:grid;place-items:center;border-radius:50%}
 .ib svg{width:24px;height:24px}
-.kyusel{border:1px solid color-mix(in srgb,var(--onbar) 45%,transparent);background:transparent;color:var(--onbar);border-radius:18px;min-height:36px;padding:0 12px;font-size:15px}
+.kyusel{border:1px solid color-mix(in srgb,var(--onbar) 45%,transparent);background:transparent;color:var(--onbar);border-radius:22px;min-height:44px;padding:0 14px;font-size:15px}
 .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
 #list{padding:4px 16px 16px}
 #list h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px;font-weight:700}
@@ -53,17 +53,19 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .stage svg{display:block;width:100%;height:auto;max-height:46dvh}
 .camname{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctl{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--wood);border-bottom:1px solid var(--edge)}
-.ctl button{height:40px;min-width:40px;padding:0 12px;border-radius:20px;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:14px;font-weight:500;display:flex;gap:6px;align-items:center;justify-content:center}
+.ctl button{height:44px;min-width:44px;padding:0 12px;border-radius:20px;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:14px;font-weight:500;display:flex;gap:6px;align-items:center;justify-content:center}
 .ctl svg{width:18px;height:18px}
-.ctl #call[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.ctl #call[hidden]{display:none}
+.ctl #call[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onred)}.ctl #call[hidden]{display:none}
 .noanim .ctl{display:none}
+#toast{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 #dbody{padding:16px 16px 20px}
 .hd{display:flex;align-items:center;gap:12px}
 .hd>div{flex:1}
 .dn{font-size:26px;font-weight:700;line-height:1.15;margin:0}
 .hd .s{color:var(--soft);font-size:14px;margin-top:2px}
 .spk{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--red);background:transparent;color:var(--red);display:grid;place-items:center}
-.spk.on{background:var(--red);color:#fff}
+.spk.on{background:var(--red);color:var(--onred)}
 .spk svg{width:22px;height:22px}
 .spk.on{animation:pulse .9s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.spk.on{animation:none}}
@@ -71,13 +73,13 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .exam{margin-top:14px;border-radius:12px;background:var(--chip);padding:10px 14px}
 .exam h3{margin:0 0 4px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);font-weight:700}
 .exam .er{display:flex;gap:10px;align-items:center;padding:4px 0}.exam .er>b{flex:none;width:64px}.exam .er>span{flex:1}
-.spk.sm{width:38px;height:38px}.spk.sm svg{width:18px;height:18px}
+.spk.sm{width:44px;height:44px}.spk.sm svg{width:18px;height:18px}
 .cmds{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--edge)}
 .cmds li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}
 .cmds li>span{flex:1}.cmds .s{color:var(--soft);font-size:14px}.cmds small{display:block;color:var(--soft);font-size:14px}
 .noanim .stage{display:none}
-.pill{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--edge);background:var(--chip);font-size:14px;font-weight:700}
-.pill.on,.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pill{flex:none;min-height:44px;padding:0 12px;border-radius:20px;border:1px solid var(--edge);background:var(--chip);font-size:14px;font-weight:700}
+.pill.on,.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onred)}
 .lit{margin-top:12px;color:var(--soft);font-style:italic;font-size:15px}
 .desc{margin:6px 0 0}
 .pager{flex:none;display:flex;border-top:1px solid var(--edge);background:var(--bg)}
@@ -117,13 +119,14 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
  <nav aria-label="Bereich"><button data-area="b">Basics</button><button data-area="kyu">Kyu</button></nav>
 </div>
 <div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" tabindex="-1"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="anim3d.js"></script>
 <script src="app.js"></script>
 <script>
 // Updates: Kommt die App in den Vordergrund, fragt sie nach einer neuen sw.js. Übernimmt ein neuer Service Worker, lädt die Seite neu.
 if("serviceWorker" in navigator)addEventListener("load",()=>{
  const had=!!navigator.serviceWorker.controller;let done=false;
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;try{sessionStorage.setItem("updated","1")}catch(e){}location.reload()}});
  navigator.serviceWorker.register("sw.js").then(reg=>{
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})})}).catch(()=>{});
 });
