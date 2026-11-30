@@ -61,6 +61,9 @@ let area=store.get("area")==="b"?"b":"kyu",kyu=avail(store.get("kyu"))?store.get
 let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")==="1",countVar=store.get("countVar")==="a"?"a":"k";
 let voice=null,deVoice=null,voicesKnown=false,cur=-1;
 const key=()=>area==="b"?"b":kyu;
+const darkMQ=matchMedia("(prefers-color-scheme: dark)");let ST_NAME="";
+function applyStage(){ST_NAME=darkMQ.matches?"dark":"light";setStage(ST_NAME)}applyStage();
+darkMQ.addEventListener("change",()=>{applyStage();renderList()});
 const items=()=>D.map((x,i)=>({x,i})).filter(o=>o.x.t===key());
 const ICON={
  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
@@ -70,26 +73,39 @@ const ICON={
  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>'};
 
 // ---------- Liste ----------
+// Vorschaubild je Übung: Schlüsselpose [Bild, Kamera] aus der echten Animation
+const THUMB={ayumi:[2,0],okuri:[1,1],hiraki:[2,0],suri:[1,0],joge:[2,0],shomen:[1,1],naname:[3,0],sayu:[3,0],form1:[3,0],form2:[5,0],form1k:[3,0],form1m:[3,0],kamae:[2,0],rei:[2,0],sonkyo:[2,0],kiken:[2,0],kiai:[4,0]};
+const TCACHE={};
+function thumb(a){if(!EX[a])return`<span class="th">${ICON.spk.replace('<svg','<svg class="ic"')}</span>`;
+ const k=a+ST_NAME;if(!TCACHE[k]){const ex=EX[a],[fi,ci]=THUMB[a]||[Math.floor(ex.fr.length/2),0];const sv=scene(ex,ci,ex.fr[fi].p,""),[x0,y0,x1,y1]=lastBox(),c=[(x0+x1)/2,(y0+y1)/2],w=Math.max(x1-x0,y1-y0)*1.12+8;
+  TCACHE[k]=`<svg viewBox="${(c[0]-w/2).toFixed(1)} ${(c[1]-w/2).toFixed(1)} ${w.toFixed(1)} ${w.toFixed(1)}" aria-hidden="true">${sv}</svg>`}
+ return `<span class="th">${TCACHE[k]}</span>`}
 function renderList(){
  $("title").innerHTML=area==="b"?'Kendo <small>Basics</small>':`Kendo <button class="kyusel" id="kyusel" aria-haspopup="dialog">${esc(KYU.find(k=>k[0]===kyu)[1])} <span aria-hidden="true">▾</span></button>`;
  document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area?"page":"false"));
  const its=items(),gs=[...new Set(its.map(o=>o.x.g))];
  $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2>`+its.filter(o=>o.x.g===g).map(({x,i})=>
-  `<button class="row" data-open="${i}"><span class="t"><span class="n">${esc(x.kn||x.n)}</span><span class="s">${esc(x.ks||x.s)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")).join("")
+  `<button class="row" data-open="${i}">${thumb(x.a)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span><span class="s">${esc(x.ks||x.s)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")).join("")
   +`<p class="note">${area==="b"?"Hier steht, was nicht eigens geprüft wird, aber für die Prüfung nötig ist.":"Nur was die Prüfungsordnung für diesen Kyu verlangt. Grundlagen stehen unter „Basics“."}</p>`;
 }
 
 // ---------- Übung ----------
+// Kasten „In der Prüfung“ (Kyu-Karten) bzw. „Rufen“ (Basics mit Ruf): Umfang und Ruf zusammen
+function exam(x){const rows=[];
+ if(x.p)rows.push(["Umfang",esc(x.p)]);
+ if(x.z&&x.t!=="b")rows.push(["Rufen",`bei jedem Schlag laut mitzählen, ichi bis jū.${/20/.test(x.p||"")?" Bei 20× zweimal bis zehn.":""} Mithören: „Zählen“ unter der Animation.`]);
+ if(x.r)rows.push(["Rufen",esc(x.r.t)+(x.r.own?` <button class="spk sm" data-say="r" aria-label="Ruf anhören">${ICON.spk}</button>`:"")]);
+ if(!rows.length)return"";
+ return `<div class="exam"><h3>${x.p?"In der Prüfung":"Rufen"}</h3>${rows.map(([k,v])=>x.p?`<div class="er"><b>${k}</b><span>${v}</span></div>`:`<div class="er"><span>${v}</span></div>`).join("")}</div>`}
 function open(i,mode){
  clearTimeout(seqTimer);cur=i;const x=D[i],its=items(),pos=its.findIndex(o=>o.i===i),sec=its.filter(o=>o.x.g===x.g),sp=sec.findIndex(o=>o.i===i);
  const prev=its[pos-1],next=its[pos+1];
  $("dtitle").innerHTML=`${esc(x.g)} <small>${sp+1} von ${sec.length}</small>`;
- $("dbody").innerHTML=`<div class="hd"><div><h2 class="dn">${esc(x.n)}</h2><div class="s">${esc(x.s)}</div></div>
+ const sub=[x.kn&&x.n.startsWith(x.kn+": ")?x.n.slice(x.kn.length+2):x.kn?x.n:"",x.s].filter(Boolean).join(" · ");
+ $("dbody").innerHTML=`<div class="hd"><div><h2 class="dn">${esc(x.kn||x.n)}</h2><div class="s">${esc(sub)}</div></div>
   <button class="spk" id="spk" aria-label="${esc(x.n)} anhören">${ICON.spk}</button></div>
   <div class="lit">${esc(x.l)}</div><p class="desc">${esc(x.d)}</p>
-  ${x.p?`<div class="req"><b>Prüfung:</b> ${esc(x.p)}</div>`:""}
-  ${x.z&&x.t!=="b"?`<div class="call"><span><b>Rufen:</b> bei jedem Schlag laut mitzählen, ichi bis jū.${/20/.test(x.p||"")?" Bei 20× zweimal bis zehn.":""} Zum Mithören in der Animation „Zählen“ einschalten.</span></div>`:""}
-  ${x.r?`<div class="call"><span><b>Rufen:</b> ${esc(x.r.t)}</span>${EX[x.a]&&EX[x.a].fr.some(f=>f.ki)&&!x.r.own?"":`<button class="spk sm" data-say="r" aria-label="Ruf anhören">${ICON.spk}</button>`}</div>`:""}
+  ${exam(x)}
   ${x.cm?`<ul class="cmds">${x.cm.map((c,k)=>`<li><span><b>${esc(c[0])}</b> <span class="s">${esc(c[2])}</span><small>${esc(c[3])}</small></span><button class="spk sm" data-say="c${k}" aria-label="${esc(c[0])} anhören">${ICON.spk}</button></li>`).join("")}</ul>`:""}`;
  document.body.classList.toggle("noanim",!EX[x.a]);
  $("prev").innerHTML=prev?`${ICON.chev}<span><small>zurück</small>${esc(prev.x.kn||prev.x.n)}</span>`:"";
