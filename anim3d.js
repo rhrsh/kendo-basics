@@ -51,16 +51,24 @@ function figure(p,o,prims){
  }
  return{tip:W(at(o.weapon==="bokuto"?1.02:1.15)),R:W(R),head:W(U(v3(bx,1.85,bz)))};
 }
+// BOX: Bildausschnitt aller Figurenteile der letzten Szene [x0,y0,x1,y1], z. B. für Vorschaubilder
+let BOX=null;
 function renderPrims(cam,prims){
- const it=prims.map(q=>{if(q.t==="b"){const P=cam(q.a);return{z:P.z,s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(q.r*P.s)}" fill="${q.c}"/>`}}
-  const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2,r1=q.r*A.s,r2=q.r2*B.s;
+ const bx=[1e9,1e9,-1e9,-1e9],grow=(x,y,r)=>{bx[0]=Math.min(bx[0],x-r);bx[1]=Math.min(bx[1],y-r);bx[2]=Math.max(bx[2],x+r);bx[3]=Math.max(bx[3],y+r)};
+ const it=prims.map(q=>{if(q.t==="b"){const P=cam(q.a);grow(P.x,P.y,q.r*P.s);return{z:P.z,s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(q.r*P.s)}" fill="${q.c}"/>`}}
+  const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2,r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
   if(Math.abs(r1-r2)<.6)return{z,s:`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${q.c}" stroke-width="${n(r1+r2)}" stroke-linecap="round"/>`};
   const g=Math.atan2(B.y-A.y,B.x-A.x),nx=-Math.sin(g),ny=Math.cos(g);
   return{z,s:`<path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" fill="${q.c}"/><circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" fill="${q.c}"/><circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" fill="${q.c}"/>`}});
- it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
+ BOX=bx;it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
+function lastBox(){return BOX}
+// Farben der Bühne, umschaltbar für den Dunkelmodus (setStage("dark"))
+const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4"},
+ dark:{wall:"#2a3045",floor:"#5a5f70",grid:"#6a7082",label:"#e8e2d4",halo:"#2a3045"}};
+let ST=STAGES.light;function setStage(t){ST=STAGES[t]||STAGES.light}
 function floor(cam){const ls=[];for(let x=-3;x<=3.01;x+=.5){const a=cam(v3(x,0,-2.5)),b=cam(v3(x,0,5));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-2.5;z<=5.01;z+=.5){const a=cam(v3(-3,0,z)),b=cam(v3(3,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
  const hz=cam(cam.far).y;
- return `<rect width="380" height="330" fill="#efe6d4"/><rect y="${n(Math.max(0,hz))}" width="380" height="330" fill="#e0cfac"/><path d="${ls.join("")}" stroke="#d2bd92" stroke-width="1"/>`}
+ return `<rect width="380" height="330" fill="${ST.wall}"/><rect y="${n(Math.max(0,hz))}" width="380" height="330" fill="${ST.floor}"/><path d="${ls.join("")}" stroke="${ST.grid}" stroke-width="1"/>`}
 // helpers for poses
 function aim(T,hand,len,extra){const dx=T.x-hand.lx,dy=T.y-hand.ly,hz=Math.sqrt(Math.max(len*len-dx*dx-dy*dy,.01));
  const s=T.z-hand.lz-hz;const d=V.norm(v3(dx,dy,hz));return{rf:.15+s,lf:-.2+s,...hand,dx:d.x,dy:d.y,dz:d.z,...(extra||{})}}
@@ -232,7 +240,7 @@ function scene(ex,ci,p,kw){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[
  // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
  const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
  for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
-  const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#b8361f":"#3d3d3a"}" stroke="#efe6d4" stroke-width="3" paint-order="stroke">${o.label}</text>`}
+  const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#e0583a":ST.label}" stroke="${ST.halo}" stroke-width="3" paint-order="stroke">${o.label}</text>`}
  if(kw&&kw!=="#"&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
  return s}
-if(typeof module!=="undefined")module.exports={EX,scene};
+if(typeof module!=="undefined")module.exports={EX,scene,setStage,lastBox};

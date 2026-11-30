@@ -49,7 +49,12 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Zwei Ebenen: Liste (kompakte Zeilen, gruppiert nach `g`) und Übung. Tippen auf eine Zeile öffnet die Übung, die Animation läuft sofort, ohne extra Knopf.
 - In der Übung blättert man mit Wischen, mit den Knöpfen unten oder mit den Pfeiltasten durch alle Übungen des Bereichs. Die Android-Zurück-Taste führt zur Liste (`history.pushState`).
 - Die Reiter Basics und Kyu stehen immer unten, auch in der Übung (auf Wunsch). `.app` ist `position:fixed` mit `top/bottom:0` statt `height:100dvh`: In der installierten App auf dem Pixel fehlte mit `100dvh` die untere Leiste. Die Blätterleiste sitzt in der Übung direkt darüber. Ein Tipp auf einen Reiter in der Übung führt zur Liste dieses Bereichs.
-- Reihenfolge in der Übung (auf Wunsch): Name und Lautschrift, Übersetzung, Beschreibung, dann „Prüfung:“ und „Rufen:“, zuletzt Listen (Kommandos).
+- Reihenfolge in der Übung (auf Wunsch): kurzer Name (`kn`) groß, darunter klein der Rest des Namens und die Lautschrift, Übersetzung, Beschreibung, dann ein Kasten „In der Prüfung“ mit Umfang und Rufen (bei Basics nur „Rufen“), zuletzt Listen (Kommandos).
+- Steuerung der Animation (Rufen/Zählen, Pause, Ansicht, Name der Ansicht) sitzt in einer Leiste unter der Bühne, nicht über dem Bild.
+- Jede Zeile der Liste hat links ein Vorschaubild: Schlüsselpose aus der Animation (`THUMB` in `app.js`: [Bild, Kamera]), zugeschnitten auf die Figuren über `lastBox()` der Engine. Karten ohne Animation zeigen ein Lautsprecher-Symbol.
+- Farben: Rot nur für Aktionen und Aktives (aktiver Reiter, eingeschaltete Knöpfe, Umriss des Lautsprechers). Lautschrift und Nebentexte grau.
+- Dunkelmodus: Bühne über `setStage("dark")` mit dunkler Wand und hellerem Boden (Kontrast zur dunkelblauen Figur), folgt der Systemeinstellung.
+- Kein Lernstand/Fortschritt pro Übung (vom Nutzer abgelehnt).
 - Kopfzeile ist nur eine schmale Leiste. Einstellungen hinter dem Zahnrad: „Langsam sprechen“, „Animation langsam“, Anzeige der aktiven Stimme, Wahl der Zähl-Aussprache (Dojo/Lehrbuch), Quelle.
 - Es gibt keinen Abfrage-Modus mehr (auf Wunsch gestrichen) und keinen Knopf zur Wahl der Stimme.
 
