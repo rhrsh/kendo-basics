@@ -111,8 +111,10 @@ function stepFeet(q,a,b,u){
  for(const f of rLead?RF:LF)q[f]=lerp(a[f],b[f],eL);for(const f of rLead?LF:RF)q[f]=lerp(a[f],b[f],eT)}
 function mix(a,b,u,w0,w1){const e=ease(u,w0,w1),q=lerp(a,b,e);
  for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);stepFeet(q[k],a[k],b[k],u)}return q}
+// Schläge (Abschnitt mit ausruf) beschleunigen bis in den Treffer und stoppen dort hart (Tenouchi),
+// statt vorher abzubremsen. So ist der Treffer im Bild ein klarer Moment, auf den Ruf und Zahl passen.
 function poseAt(fr,t){const tot=fr.reduce((s,f)=>s+f.d,0);let tm=t%tot,ci=1,kw="";
- for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w),c:ci,kw,seg:i};tm-=fr[i].d}
+ for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w||!!fr[i].ki),c:ci,kw,seg:i};tm-=fr[i].d}
  return{p:fr[fr.length-1].p,c:ci,kw}}
 const ME={x:0,z:0,yaw:0};
 const UP={lx:0,ly:1.78,lz:.08,dx:0,dy:.72,dz:-.69};

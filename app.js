@@ -43,9 +43,23 @@ const COUNT=[["Ichi","いち","i-tschi","itsch"],["Ni","に","ni","nii"],["San",
 // [Kürzel, Name in der Auswahl, Name im Knopf]
 const AUD={};const aud=(k,v)=>AUD[v+k]||(AUD[v+k]=new Audio(`audio/count-${k+1}-${v}.mp3`));
 let seqTimer=null;
+// Web Audio: Die Aufnahmen liegen dekodiert bereit und lassen sich auf die Millisekunde planen.
+// HTML-Audio startet auf dem Handy 100–300 ms verspätet und ungleichmäßig, deshalb nur noch als Rückfall.
+let AC=null,curSrc=null;const BUF={};
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
+  for(let k=0;k<10;k++)loadBuf(k,"k")}
+ if(AC.state==="suspended")AC.resume().catch(()=>{});return AC}
+function loadBuf(k,v){const key=v+k;if(BUF[key])return;BUF[key]=1;
+ fetch(`audio/count-${k+1}-${v}.mp3`).then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>BUF[key]=d).catch(()=>delete BUF[key])}
+// Spielt Zahl k in inMs Millisekunden. Die Ausgabeverzögerung des Geräts wird abgezogen. false, wenn noch nicht geladen.
+function playBuf(k,v,inMs){const d=BUF[v+k];if(!AC||!(d instanceof AudioBuffer)||AC.state!=="running")return false;
+ const s=AC.createBufferSource();s.buffer=d;s.connect(AC.destination);
+ const lat=(AC.outputLatency||0)+(AC.baseLatency||0);s.start(Math.max(AC.currentTime,AC.currentTime+inMs/1000-lat));curSrc=s;return true}
+function stopBuf(){if(curSrc){try{curSrc.stop()}catch(e){}curSrc=null}}
 function countOne(k,v,btn){v=v||countVar;clearTimeout(seqTimer);
  if(v==="a")return say(COUNT[k][1],COUNT[k][2],1,btn);
  try{speechSynthesis.cancel()}catch(e){}
+ if(!btn&&playBuf(k,v,0))return;
  const a=aud(k,v);a.currentTime=0;if(btn){btn.classList.add("on");a.onended=()=>btn.classList.remove("on")}a.play().catch(()=>btn&&btn.classList.remove("on"))}
 function countAll(v,btn){v=v||countVar;clearTimeout(seqTimer);
  if(v==="a")return say(COUNT.map(c=>c[1]).join("、"),COUNT.map(c=>c[2]).join(", "),0,btn);
@@ -136,21 +150,26 @@ function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
 function tick(now){if(!act)return;
  if(!act.paused)act.t+=(now-act.last)*(slowAnim?.45:.8);act.last=now;
  try{const r=poseAt(act.ex.fr,act.t);
-  // Treffer: Der Abschnitt mit „ausruf“ endet im Moment des Treffers. Ruf und Zahl starten kurz davor,
-  // damit die Verzögerung der Tonausgabe ausgeglichen ist (Aufnahme ~80 ms, Handy-Stimme ~200 ms).
+  // Treffer: Der Abschnitt mit „ausruf“ endet im Moment des Treffers (der Schlag beschleunigt bis dorthin).
+  // Aufnahmen werden schon beim Eintritt in den Abschnitt auf den Treffer geplant (Web Audio, Ausgabeverzögerung
+  // abgezogen), Beginn 50 ms vorher, damit der hörbare Einsatz des Worts auf den Treffer fällt.
+  // Die Handy-Stimme lässt sich nicht planen: Sie startet 350 ms vor dem Treffer als Ausgleich ihrer Anlaufzeit.
   const tm=act.t%act.tot,sp=slowAnim?.45:.8;let i=act.ends.findIndex(e=>tm<e);if(i<0)i=act.ends.length-1;
-  const ki=act.ex.fr[i].ki,key=Math.floor(act.t/act.tot)*1000+i;
-  if(ki&&act.fired!==key&&!act.paused&&(act.ends[i]-tm)/sp<=(act.z&&countVar==="k"?80:200)){act.fired=key;hit(ki)}
+  const ki=act.ex.fr[i].ki,key=Math.floor(act.t/act.tot)*1000+i,rest=(act.ends[i]-tm)/sp;
+  const tts=!(act.z&&countVar==="k");
+  if(ki&&act.fired!==key&&!act.paused&&(!tts||rest<=350)){act.fired=key;hit(ki,rest)}
+  if(act.showAt&&now>=act.showAt){act.word=act.pend;act.showAt=0}
   // Zahlwörter nur auf der Karte „Zählen bis zehn“ anzeigen, bei gezählten Übungen sonst gar kein Wort im Bild
   act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?(act.showCount?act.word:""):r.kw)}catch(e){console.error(e);stop();return}
  act.raf=requestAnimationFrame(tick)}
-function stop(){if(act){cancelAnimationFrame(act.raf);act=null}}
+function stop(){if(act){cancelAnimationFrame(act.raf);act=null}stopBuf()}
 // Knopf in der Animation: Zählen (bei Übungen mit z) bzw. Ruf beim Schlag („Men!“ …) mitsprechen, standardmäßig aus, gilt für alle Übungen
 function updCall(){const b=$("call");if(!act)return;
  b.innerHTML=ICON.spk+(act.z?"Zählen":"Rufen");b.setAttribute("aria-pressed",callAnim);
  b.setAttribute("aria-label",(act.z?"Mitzählen":"Ruf beim Schlag mitsprechen")+(callAnim?" ausschalten":" einschalten"))}
 // Beim Schlag: Zahl (bei Übungen mit z) oder Kiai mitsprechen und anzeigen
-function hit(ki){if(act.z){act.n=act.n%10+1;act.word=COUNT[act.n-1][0]+"!";if(callAnim)countOne(act.n-1)}
+function hit(ki,rest){if(act.z){act.n=act.n%10+1;act.pend=COUNT[act.n-1][0]+"!";act.showAt=performance.now()+rest;
+  if(callAnim&&!(countVar==="k"&&playBuf(act.n-1,"k",rest-50))){if(countVar==="k")setTimeout(()=>act&&countOne(act.n-1),Math.max(0,rest-80));else countOne(act.n-1)}}
  else if(KIAI[ki]&&callAnim)say(KIAI[ki][0],KIAI[ki][1],1.1)}
 
 // ---------- Sprache ----------
@@ -197,7 +216,7 @@ function kyuSheet(){
 
 // ---------- Ereignisse ----------
 document.addEventListener("click",e=>{
- const q=s=>e.target.closest(s);let b;
+ const q=s=>e.target.closest(s);let b;ac();
  if(b=q("[data-open]"))return open(+b.dataset.open,"push");
  if(b=q("[data-area]")){area=b.dataset.area;store.set("area",area);if(cur>=0)history.back();renderList();$("list").scrollTop=0;return}
  if(q("#kyusel"))return kyuSheet();
@@ -215,7 +234,7 @@ document.addEventListener("click",e=>{
  if(b=q("[data-cv]")){clearTimeout(seqTimer);document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));countVar=b.dataset.cv;store.set("countVar",countVar);document.querySelectorAll("[data-cv]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cv===countVar));return}
  if(!act)return;
  if(b=q("#pause")){act.paused=!act.paused;b.innerHTML=act.paused?ICON.play:ICON.pause;b.setAttribute("aria-label",act.paused?"Weiter":"Pause");return}
- if(q("#call")){callAnim=!callAnim;store.set("callAnim",callAnim?"1":"0");updCall();if(!callAnim){try{speechSynthesis.cancel()}catch(e){}}return}
+ if(q("#call")){callAnim=!callAnim;store.set("callAnim",callAnim?"1":"0");updCall();if(!callAnim){stopBuf();try{speechSynthesis.cancel()}catch(e){}}return}
  if(q("#cam")){act.ci=(act.ci+1)%act.ex.cams.length;$("camname").textContent=act.ex.cams[act.ci][0];return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("sheet-on"))unsheet();else if(cur>=0)history.back()}
