@@ -14,9 +14,9 @@
 /* Aufbau: schmale Leiste oben, Liste oder Übung in der Mitte, Reiter Basics | Kyu unten.
    Farben: Indigo wie Keikogi, Holz, Zinnober als Akzent; Schrift Zen Kaku Gothic New */
 :root{color-scheme:light dark;
---bg:light-dark(#f4efe4,#121a2c);--ink:light-dark(#1b2338,#ece5d6);--soft:light-dark(#525869,#a9adbb);
---wood:light-dark(#fffaf0,#1c2740);--edge:light-dark(#dccfb4,#2f3b58);--bar:#1f2a48;--onbar:#f4efe4;
---red:light-dark(#b8361f,#ef7a5f);--onred:light-dark(#fff,#1b2338);--stagebg:light-dark(#efe6d4,#2a3045);--chip:light-dark(#e7dcc6,#243151);--ok:light-dark(#2e7d4f,#7fd1a0)}
+--bg:light-dark(#f4efe4,#0d1222);--ink:light-dark(#1b2338,#ece5d6);--soft:light-dark(#525869,#aab1c6);
+--wood:light-dark(#fffaf0,#1a2340);--edge:light-dark(#dccfb4,#2c3760);--bar:#1f2a48;--onbar:#f4efe4;
+--red:light-dark(#b8361f,#ef7a5f);--onred:light-dark(#fff,#1b2338);--stagebg:light-dark(#efe6d4,#1c2238);--chip:light-dark(#e7dcc6,#26315a);--ok:light-dark(#2e7d4f,#7fd1a0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -57,6 +57,15 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .ctl svg{width:18px;height:18px}
 .ctl #call[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onred)}.ctl #call[hidden]{display:none}
 .noanim .ctl{display:none}
+/* Dunkelmodus „Indigo mit Ebenen“: klare Abstufung Hintergrund – Karte, Schatten, rote Akzente an Abschnitten und Anforderungen */
+@media (prefers-color-scheme:dark){
+ .row{box-shadow:0 1px 0 #ffffff0d inset,0 6px 14px #0006}
+ .badge{background:#e2583a26;color:#ff9a80}
+ #list h2{color:#c9d3ee}
+ #list h2::before{content:"";display:inline-block;width:6px;height:14px;border-radius:3px;background:#e2583a;margin-right:8px;vertical-align:-2px}
+ .exam{background:linear-gradient(135deg,#26315a,#1d2747);border:1px solid #34407a}.exam h3{color:#ff9a80}
+ .bar{box-shadow:0 2px 10px #0008}
+}
 #toast{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #dbody{padding:16px 16px 20px}

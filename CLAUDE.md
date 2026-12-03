@@ -55,7 +55,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Steuerung der Animation (Rufen/Zählen, Pause, Ansicht, Name der Ansicht) sitzt in einer Leiste unter der Bühne, nicht über dem Bild.
 - Jede Zeile der Liste hat links ein Vorschaubild: Schlüsselpose aus der Animation (`THUMB` in `app.js`: [Bild, Kamera]), zugeschnitten auf die Figuren über `lastBox()` der Engine. Karten ohne Animation zeigen ein Lautsprecher-Symbol.
 - Farben: Rot nur für Aktionen und Aktives (aktiver Reiter, eingeschaltete Knöpfe, Umriss des Lautsprechers). Lautschrift und Nebentexte grau.
-- Dunkelmodus: Bühne über `setStage("dark")` mit dunkler Wand und hellerem Boden (Kontrast zur dunkelblauen Figur), folgt der Systemeinstellung.
+- Dunkelmodus „Indigo mit Ebenen“ (vom Nutzer gewählt): sehr dunkler Hintergrund, hellere Karten mit Schatten, rote Akzente an Abschnittsüberschriften, Anforderungen und „In der Prüfung“. Bühne über `setStage("dark")` mit dunkler Wand und hellerem, bläulichem Boden (Kontrast zur dunkelblauen Figur). Folgt der Systemeinstellung. Verworfen: „Dojo am Abend“ (Anthrazit, Holzboden, Bambus-Gold).
 - Kein Lernstand/Fortschritt pro Übung (vom Nutzer abgelehnt).
 - Barrierefreiheit: Text-Kontrast mindestens 4,5:1 (WCAG AA), in beiden Modi. Schrift auf Rot über `--onred` (hell weiß, dunkel dunkelblau, weil Weiß auf dem hellen Dunkelmodus-Rot nur 2,76:1 hat). Alles Tippbare mindestens 44×44 px (Ausnahme: Links im Fließtext). Prüfskript: Kontrast jedes Textes gegen seinen echten Hintergrund und Größe aller Knöpfe messen, hell und dunkel.
 - Nach einem automatischen Update zeigt die App kurz „Neue Version geladen“ (`sessionStorage` `updated`, gesetzt vor dem Neuladen).
