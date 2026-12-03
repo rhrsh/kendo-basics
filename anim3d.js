@@ -70,7 +70,7 @@ function renderPrims(cam,prims){
 function lastBox(){return BOX}
 // Farben der Bühne, umschaltbar für den Dunkelmodus (setStage("dark"))
 const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4"},
- dark:{wall:"#2a3045",floor:"#5a5f70",grid:"#6a7082",label:"#e8e2d4",halo:"#2a3045"}};
+ dark:{wall:"#1c2238",floor:"#5c6480",grid:"#6c7490",label:"#eef0f8",halo:"#1c2238"}};
 let ST=STAGES.light;function setStage(t){ST=STAGES[t]||STAGES.light}
 function floor(cam){const ls=[];for(let x=-3;x<=3.01;x+=.5){const a=cam(v3(x,0,-2.5)),b=cam(v3(x,0,5));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-2.5;z<=5.01;z+=.5){const a=cam(v3(-3,0,z)),b=cam(v3(3,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
  const hz=cam(cam.far).y;
