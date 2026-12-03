@@ -10,6 +10,11 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+// Darstellung vor dem ersten Zeichnen: gespeicherte Wahl (hell/dunkel) oder System. .dark steuert die Zusatzregeln im Dunkelmodus.
+try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;
+ document.documentElement.classList.toggle("dark",t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))}catch(e){}
+</script>
 <style>
 /* Aufbau: schmale Leiste oben, Liste oder Übung in der Mitte, Reiter Basics | Kyu unten.
    Farben: Indigo wie Keikogi, Holz, Zinnober als Akzent; Schrift Zen Kaku Gothic New */
@@ -58,14 +63,12 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .ctl #call[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onred)}.ctl #call[hidden]{display:none}
 .noanim .ctl{display:none}
 /* Dunkelmodus „Indigo mit Ebenen“: klare Abstufung Hintergrund – Karte, Schatten, rote Akzente an Abschnitten und Anforderungen */
-@media (prefers-color-scheme:dark){
- .row{box-shadow:0 1px 0 #ffffff0d inset,0 6px 14px #0006}
- .badge{background:#e2583a26;color:#ff9a80}
- #list h2{color:#c9d3ee}
- #list h2::before{content:"";display:inline-block;width:6px;height:14px;border-radius:3px;background:#e2583a;margin-right:8px;vertical-align:-2px}
- .exam{background:linear-gradient(135deg,#26315a,#1d2747);border:1px solid #34407a}.exam h3{color:#ff9a80}
- .bar{box-shadow:0 2px 10px #0008}
-}
+.dark .row{box-shadow:0 1px 0 #ffffff0d inset,0 6px 14px #0006}
+.dark .badge{background:#e2583a26;color:#ff9a80}
+.dark #list h2{color:#c9d3ee}
+.dark #list h2::before{content:"";display:inline-block;width:6px;height:14px;border-radius:3px;background:#e2583a;margin-right:8px;vertical-align:-2px}
+.dark .exam{background:linear-gradient(135deg,#26315a,#1d2747);border:1px solid #34407a}.dark .exam h3{color:#ff9a80}
+.dark .bar{box-shadow:0 2px 10px #0008}
 #toast{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #dbody{padding:16px 16px 20px}
@@ -104,7 +107,7 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 #sheet h3{margin:0 0 6px;font-size:20px}
 .opt{width:100%;display:flex;align-items:center;gap:12px;padding:14px 0;border:0;border-bottom:1px solid var(--edge);background:transparent;text-align:left}
 .opt .t{flex:1;font-size:17px}.opt small{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:2px}
-.opt.static{cursor:default}.opt.col{flex-wrap:wrap}.opt.col .t{flex:1 1 100%}.seg{display:flex;gap:8px}.opt.off{opacity:.5}
+.opt.static{cursor:default}.opt.col .seg{flex-wrap:wrap}.opt.col{flex-wrap:wrap}.opt.col .t{flex:1 1 100%}.seg{display:flex;gap:8px}.opt.off{opacity:.5}
 .sw{flex:none;width:52px;height:32px;border-radius:16px;background:var(--edge);position:relative;transition:background .15s}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
 [aria-checked=true] .sw{background:var(--red)}[aria-checked=true] .sw::after{left:23px}
