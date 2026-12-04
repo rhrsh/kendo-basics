@@ -72,7 +72,7 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .dark .bar{box-shadow:0 2px 10px #0008}
 #toast{position:fixed;left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#dbody{padding:16px 16px 20px}
+#dbody{padding:12px 16px 14px}
 .hd{display:flex;align-items:center;gap:12px}
 .hd>div{flex:1}
 .dn{font-size:26px;font-weight:700;line-height:1.15;margin:0}
@@ -83,7 +83,7 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .spk.on{animation:pulse .9s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.spk.on{animation:none}}
 @keyframes pulse{50%{transform:scale(.92)}}
-.exam{margin-top:14px;border-radius:12px;background:var(--chip);padding:10px 14px}
+.exam{margin-top:12px;border-radius:12px;background:var(--chip);padding:10px 14px}
 .exam h3{margin:0 0 4px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);font-weight:700}
 .exam .er{display:flex;gap:10px;align-items:center;padding:4px 0}.exam .er>b{flex:none;width:64px}.exam .er>span{flex:1}
 .spk.sm{width:44px;height:44px}.spk.sm svg{width:18px;height:18px}
@@ -93,14 +93,14 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .noanim .stage{display:none}
 .pill{flex:none;min-height:44px;padding:0 12px;border-radius:20px;border:1px solid var(--edge);background:var(--chip);font-size:14px;font-weight:700}
 .pill.on,.pill[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onred)}
-.lit{margin-top:12px;color:var(--soft);font-style:italic;font-size:15px}
+.lit{margin-top:8px;color:var(--soft);font-style:italic;font-size:15px}
 .desc{margin:6px 0 0}
 .pager{flex:none;display:flex;border-top:1px solid var(--edge);background:var(--bg)}
-.pager button{flex:1;min-height:52px;border:0;background:transparent;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:15px;text-align:left;line-height:1.25}
+.pager button{flex:1;min-height:48px;border:0;background:transparent;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:15px;text-align:left;line-height:1.25}
 .pager button:disabled{cursor:default}
 .pager #next{justify-content:flex-end;text-align:right;border-left:1px solid var(--edge)}
 .pager #prev .chev{transform:scaleX(-1)}
-.pager small{display:block;color:var(--soft);font-size:12px}
+.pager small{display:none}
 #scrim{position:fixed;inset:0;background:rgba(10,14,25,.45);display:none}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;max-height:85dvh;overflow:auto;background:var(--wood);border-radius:18px 18px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));display:none;outline:none}
 .sheet-on #scrim,.sheet-on #sheet{display:block}
