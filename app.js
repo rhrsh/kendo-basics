@@ -110,7 +110,7 @@ function renderList(){
 // Kasten „In der Prüfung“ (Kyu-Karten) bzw. „Rufen“ (Basics mit Ruf): Umfang und Ruf zusammen
 function exam(x){const rows=[];
  if(x.p)rows.push(["Umfang",esc(x.p)]);
- if(x.z&&x.t!=="b")rows.push(["Rufen",`bei jedem Schlag laut mitzählen, ichi bis jū.${/20/.test(x.p||"")?" Bei 20× zweimal bis zehn.":""} Mithören: „Zählen“ unter der Animation.`]);
+ if(x.z&&x.t!=="b")rows.push(["Rufen",`bei jedem Schlag laut mitzählen, ichi bis jū${/20/.test(x.p||"")?", bei 20× zweimal bis zehn":""}`]);
  if(x.r)rows.push(["Rufen",esc(x.r.t)+(x.r.own?` <button class="spk sm" data-say="r" aria-label="Ruf anhören">${ICON.spk}</button>`:"")]);
  if(!rows.length)return"";
  return `<div class="exam"><h3>${x.p?"In der Prüfung":"Rufen"}</h3>${rows.map(([k,v])=>x.p?`<div class="er"><b>${k}</b><span>${v}</span></div>`:`<div class="er"><span>${v}</span></div>`).join("")}</div>`}
@@ -145,7 +145,25 @@ function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
  act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,showCount:!!D[i].z&&D[i].t==="b",n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
  const hasHit=ex.fr.some(f=>f.ki);$("call").hidden=!hasHit;updCall();
  $("camname").textContent=ex.cams[0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
- act.raf=requestAnimationFrame(tick)}
+ fitStage();act.raf=requestAnimationFrame(tick)}
+// Bühne an den Platz anpassen: Würde der Text darunter nicht ganz passen, wird die Bühne niedriger.
+// Zuerst fällt leere Wand oben und leerer Boden unten weg. Der Ausschnitt deckt dabei alle Posen der Animation ab
+// (über lastBox), mit Platz für den Ausruf. Reicht das nicht, werden die Figuren kleiner (höchstens auf 75 %),
+// und der Ausschnitt wird seitlich breiter, damit die Bühne die volle Breite füllt.
+const FCACHE={};
+function figSpan(ex,a,ci){const k=a+"/"+ci;if(FCACHE[k])return FCACHE[k];
+ const tot=ex.fr.reduce((s,f)=>s+f.d,0);let y0=1e9,y1=-1e9;
+ for(let t=0;t<tot;t+=40){const r=poseAt(ex.fr,t);scene(ex,ci,r.p,"");const b=lastBox();if(b){y0=Math.min(y0,b[1]);y1=Math.max(y1,b[3])}}
+ const ki=ex.fr.some(f=>f.ki&&f.ki!=="#");return FCACHE[k]=[Math.max(0,y0-(ki?48:14)),Math.min(330,y1+12)]}
+function fitStage(){if(!act)return;const sv=act.svg,m=$("dmain");
+ sv.setAttribute("viewBox","0 0 380 330");sv.style.height="";
+ const over=m.scrollHeight-m.clientHeight;if(over<=0)return;
+ const R=sv.getBoundingClientRect(),W=R.width,Hn=R.height,s=Math.min(W/380,Hn/330);if(!s)return;
+ const [y0,y1]=figSpan(act.ex,D[cur].a,act.ci),span=y1-y0;
+ const T=Math.max(Hn-over,span*s*.75),s2=Math.min(s,T/span),vh=Math.min(330,T/s2),vw=W/s2;
+ const ys=Math.max(0,Math.min(330-vh,(y0+y1)/2-vh/2));
+ sv.setAttribute("viewBox",`${(190-vw/2).toFixed(1)} ${ys.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);sv.style.height=T.toFixed(1)+"px"}
+addEventListener("resize",()=>{if(act)fitStage()});
 function tick(now){if(!act)return;
  if(!act.paused)act.t+=(now-act.last)*(slowAnim?.45:.8);act.last=now;
  try{const r=poseAt(act.ex.fr,act.t);
@@ -234,7 +252,7 @@ document.addEventListener("click",e=>{
  if(!act)return;
  if(b=q("#pause")){act.paused=!act.paused;b.innerHTML=act.paused?ICON.play:ICON.pause;b.setAttribute("aria-label",act.paused?"Weiter":"Pause");return}
  if(q("#call")){callAnim=!callAnim;store.set("callAnim",callAnim?"1":"0");updCall();if(!callAnim){stopBuf();try{speechSynthesis.cancel()}catch(e){}}return}
- if(q("#cam")){act.ci=(act.ci+1)%act.ex.cams.length;$("camname").textContent=act.ex.cams[act.ci][0];return}
+ if(q("#cam")){act.ci=(act.ci+1)%act.ex.cams.length;$("camname").textContent=act.ex.cams[act.ci][0];fitStage();return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.body.classList.contains("sheet-on"))unsheet();else if(cur>=0)history.back()}
  if(cur>=0&&!document.body.classList.contains("sheet-on")){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)}});
