@@ -111,10 +111,10 @@ const FT=(x,y,c,o=1,r=0)=>`<path d="M0-8.5c3 0 4.6 2.6 4.6 6.2 0 2.6-1.4 4-1.7 6
 const FR="#c0492f",FL="#3f5ea8",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 const TICON={
  bokuto:'<path d="M7 41 Q24 26 43 6" stroke="#b07a3c" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M7 41 L15 33.4" stroke="#5a3a1c" stroke-width="5" stroke-linecap="round"/><ellipse cx="16.4" cy="32.2" rx="1.6" ry="4.6" transform="rotate(43 16.4 32.2)" fill="#2b2b2b"/>',
- // Gehen: die Füße überholen sich abwechselnd
- ayumi:FT(28,39,FR,.3)+FT(18,30,FL,.55)+FT(29,20,FR)+FT(18,11,FL)+ARR("M41 40V10M37 14l4-4 4 4"),
- // Nachziehschritt: rechts geht vor, links zieht nach, die Stellung bleibt gleich
- okuri:FT(27,30,FR,.3)+FT(17,40,FL,.3)+FT(27,13,FR)+FT(17,23,FL)+ARR("M41 38V10M37 14l4-4 4 4"),
+ // Gehen: der hintere Fuß überholt den vorderen (geschwungener Pfeil), danach steht links vorne
+ ayumi:FT(17,39,FL,.3)+FT(30,25,FR)+FT(17,11,FL)+ARR("M12 33C6 24 8 18 12 15M8 17l4-2.5 1.5 4.5"),
+ // Nachziehschritt: beide Füße rücken gleich weit vor, rechts bleibt vorne (gerade Pfeile, Paar bleibt gleich)
+ okuri:FT(30,30,FR,.3)+FT(18,38,FL,.3)+FT(30,13,FR)+FT(18,21,FL)+ARR("M40 34V12M36.5 15.5l3.5-3.5 3.5 3.5M8 40V20M4.5 23.5l3.5-3.5 3.5 3.5"),
  // Gleitschritt: Füße bleiben am Boden, Spuren zeigen das Gleiten
  suri:'<path d="M27 40V20M17 44V30" stroke="#c9b48c" stroke-width="7" stroke-linecap="round" opacity=".55"/>'+FT(27,15,FR)+FT(17,25,FL)+ARR("M41 38V10M37 14l4-4 4 4"),
  // Seitlicher Ausweichschritt: schräg zur Seite, Körper dreht zum Partner
