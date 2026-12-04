@@ -103,8 +103,7 @@ function renderList(){
  document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area?"page":"false"));
  const its=items(),gs=[...new Set(its.map(o=>o.x.g))];
  $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2><div class="grp">`+its.filter(o=>o.x.g===g).map(({x,i})=>
-  `<button class="row" data-open="${i}">${thumb(x.a)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")+"</div>").join("")
-  +(area==="b"?`<p class="note">Hier steht, was nicht eigens geprüft wird, aber für die Prüfung nötig ist.</p>`:"");
+  `<button class="row" data-open="${i}">${thumb(x.a)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")+"</div>").join("");
 }
 
 // ---------- Übung ----------
