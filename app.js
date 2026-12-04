@@ -92,19 +92,19 @@ const ICON={
 
 // ---------- Liste ----------
 // Vorschaubild je Übung: Schlüsselpose [Bild, Kamera] aus der echten Animation
-const THUMB={ayumi:[2,0],okuri:[1,1],hiraki:[2,0],suri:[1,0],joge:[2,0],shomen:[1,1],naname:[3,0],sayu:[3,0],form1:[3,0],form2:[5,0],form1k:[3,0],form1m:[3,0],kamae:[2,0],rei:[2,0],sonkyo:[2,0],kiken:[2,0],kiai:[4,0]};
+const THUMB={ayumi:[2,0],okuri:[1,1],hiraki:[2,0],suri:[1,0],joge:[2,0],shomen:[2,0],naname:[3,0],sayu:[3,0],form1:[3,0],form2:[5,0],form1k:[3,0],form1m:[3,0],kamae:[2,0],rei:[2,0],sonkyo:[2,0],kiken:[2,0],kiai:[4,0]};
 const TCACHE={};
 function thumb(a){if(!EX[a])return`<span class="th">${ICON.spk.replace('<svg','<svg class="ic"')}</span>`;
- const k=a+ST_NAME;if(!TCACHE[k]){const ex=EX[a],[fi,ci]=THUMB[a]||[Math.floor(ex.fr.length/2),0];const sv=scene(ex,ci,ex.fr[fi].p,"").replace(/<text[^>]*>[^<]*<\/text>/g,""),[x0,y0,x1,y1]=lastBox(),c=[(x0+x1)/2,(y0+y1)/2],w=Math.max(x1-x0,y1-y0)*1.12+8;
+ const k=a+ST_NAME;if(!TCACHE[k]){const ex=EX[a],[fi,ci]=THUMB[a]||[Math.floor(ex.fr.length/2),0];const P=ex.fr[fi].p,Q={};for(const k in P)Q[k]={...P[k],f:0,kv:0};const sv=scene(ex,ci,Q,"",1),[x0,y0,x1,y1]=lastBox(),c=[(x0+x1)/2,(y0+y1)/2],w=Math.max(x1-x0,y1-y0)*1.06+4;
   TCACHE[k]=`<svg viewBox="${(c[0]-w/2).toFixed(1)} ${(c[1]-w/2).toFixed(1)} ${w.toFixed(1)} ${w.toFixed(1)}" aria-hidden="true">${sv}</svg>`}
  return `<span class="th">${TCACHE[k]}</span>`}
 function renderList(){
  $("title").innerHTML=area==="b"?'Kendo <small>Basics</small>':`Kendo <button class="kyusel" id="kyusel" aria-haspopup="dialog">${esc(KYU.find(k=>k[0]===kyu)[1])} <span aria-hidden="true">▾</span></button>`;
  document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area?"page":"false"));
  const its=items(),gs=[...new Set(its.map(o=>o.x.g))];
- $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2>`+its.filter(o=>o.x.g===g).map(({x,i})=>
-  `<button class="row" data-open="${i}">${thumb(x.a)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")).join("")
-  +`<p class="note">${area==="b"?"Hier steht, was nicht eigens geprüft wird, aber für die Prüfung nötig ist.":"Nur was die Prüfungsordnung für diesen Kyu verlangt. Grundlagen stehen unter „Basics“."}</p>`;
+ $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2><div class="grp">`+its.filter(o=>o.x.g===g).map(({x,i})=>
+  `<button class="row" data-open="${i}">${thumb(x.a)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")+"</div>").join("")
+  +(area==="b"?`<p class="note">Hier steht, was nicht eigens geprüft wird, aber für die Prüfung nötig ist.</p>`:"");
 }
 
 // ---------- Übung ----------
