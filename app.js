@@ -96,10 +96,10 @@ const ICON={
 // a: andere Animation als die Karte, t: Zeitpunkt in ms, ci: Kamera der Übung oder cam: eigene Kamera,
 // hl: nur diese Figur kräftig, die andere blass (solo: ganz weglassen), p: Posenänderung nur fürs Vorschaubild (Rei: Verbeugung deutlicher), body: Ausschnitt nur nach dem Körper (Schwertspitze darf hinausragen), f: Trefferblitz zeigen, kw: Wort über dem Kopf, icon: Zeichnung statt Szene.
 // Ohne Eintrag: Lautsprecher-Symbol (Karten ohne Animation).
-const TSIDE=C(v3(3,1.3,.6),v3(0,.9,.6),330),TPAIR=C(v3(3.4,1.35,1.3),v3(0,.95,1.3),330);
+const TSIDE=C(v3(3,1.3,.6),v3(0,.9,.6),330),TPAIR=C(v3(3.4,1.35,1.3),v3(0,.95,1.3),330),TFRONT=C(v3(-.5,1.5,3.4),v3(0,1.1,.3),330);
 const THUMB={
  "Ayumi-ashi":{icon:"ayumi"},"Okuri-ashi":{icon:"okuri"},"Suri-ashi":{icon:"suri"},"Hiraki-ashi":{icon:"hiraki"},
- "Joge-buri":{t:1424,ci:0},"Shomen-Suburi":{t:2925,ci:1,body:1},"Naname-buri":{t:2610,ci:1,body:1},"Sayu-Men":{t:1816,ci:0},
+ "Joge-buri":{t:1424,ci:0},"Shomen-Suburi":{t:1900,cam:TSIDE},"Naname-buri":{t:4350,cam:TFRONT},"Sayu-Men":{t:1816,ci:0},
  "Kihon 1":{t:1700,ci:1,f:1},"Kihon 2":{t:1450,ci:1,f:1},
  "Chūdan-no-kamae":{t:0,cam:TSIDE},"Rei":{t:2000,cam:TSIDE,hl:"k",solo:1,p:{bend:.5}},"Sonkyo":{t:2400,ci:0},
  "Ki-ken-tai-itchi":{t:1500,ci:1,f:1},"Kiai":{t:2700,ci:0,kw:"Yaaa!",hl:"k",solo:1},"Zählen bis zehn":{t:600,ci:1,kw:"1, 2, 3"},
