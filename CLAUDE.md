@@ -48,7 +48,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 ## Bedienung
 
-- Zwei Ebenen: Liste und Übung. Die Liste ist nach `g` gruppiert, jeder Abschnitt ist ein gemeinsamer Kasten (`.grp`) mit Trennlinien zwischen den Zeilen (Variante „Gruppiert“, vom Nutzer gewählt). Unter der Kyu-Liste steht kein Hinweissatz (auf Wunsch), unter Basics einer. Tippen auf eine Zeile öffnet die Übung, die Animation läuft sofort, ohne extra Knopf.
+- Zwei Ebenen: Liste und Übung. Die Liste ist nach `g` gruppiert, jeder Abschnitt ist ein gemeinsamer Kasten (`.grp`) mit Trennlinien zwischen den Zeilen (Variante „Gruppiert“, vom Nutzer gewählt). Unter den Listen steht kein Hinweissatz (auf Wunsch). Tippen auf eine Zeile öffnet die Übung, die Animation läuft sofort, ohne extra Knopf.
 - In der Übung blättert man mit Wischen, mit den Knöpfen unten oder mit den Pfeiltasten durch alle Übungen des Bereichs. Die Android-Zurück-Taste führt zur Liste (`history.pushState`).
 - Die Reiter Basics und Kyu stehen immer unten, auch in der Übung (auf Wunsch). `.app` ist `position:fixed` mit `top/bottom:0` statt `height:100dvh`: In der installierten App auf dem Pixel fehlte mit `100dvh` die untere Leiste. Die Blätterleiste sitzt in der Übung direkt darüber. Ein Tipp auf einen Reiter in der Übung führt zur Liste dieses Bereichs.
 - Reihenfolge in der Übung (auf Wunsch): kurzer Name (`kn`) groß, darunter klein der Rest des Namens und die Lautschrift, Übersetzung, Beschreibung, dann ein Kasten „In der Prüfung“ mit Umfang und Rufen (bei Basics nur „Rufen“), zuletzt Listen (Kommandos).
