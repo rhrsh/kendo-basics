@@ -45,7 +45,7 @@ function figure(p,o,prims){
  // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand
  const d=V.norm(v3(p.dx,p.dy,p.dz)),L=v3(bx+p.lx,p.ly-sq,bz+p.lz),at=t=>V.add(L,V.mul(d,t)),R=lerp(at(.24),U(v3(bx+.24,.8,bz+.04)),p.oh||0);
  if(o.weapon==="bokuto"){seg(at(-.03),at(.27),.017,CL.bok);ball(at(.28),.03,CL.tsuba);seg(at(.29),at(1.02),.016,CL.bok,.012);}
- else{seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(1.03),at(1.15),.016,CL.tsuka);}
+ else if(o.weapon){seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(1.03),at(1.15),.016,CL.tsuka);}
  for(const [S,Hd,sx] of [[U(v3(bx-.19,1.42,bz)),L,-1],[U(v3(bx+.19,1.42,bz)),R,1]]){
   const E=ik3(S,Hd,ARM,ARM,v3(sx,-1,-.2));
   seg(S,E,.055,col.gi);
@@ -258,14 +258,13 @@ EX.kiai={figs:[SOLO[0],{key:"m",place:OPK,col:CL.op,armor:true,weapon:"shinai"}]
  [1200,{k:{...B,...SON},m:{...B,...SON}},"Zurück in Sonkyo"]])};
 const CAMCACHE=new Map();
 function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));return CAMCACHE.get(c)}
-// bare: nur die Figuren, ohne Boden, Fußspuren, Blitz und Beschriftung (Vorschaubilder der Liste)
+// bare: ohne Boden und Namensschilder (Vorschaubilder der Liste), 1 auch ohne Fußspuren, 2 mit Fußspuren. (Vorschaubilder der Liste). Blitz und Ausruf steuert die Pose (f, kv).
 function scene(ex,ci,p,kw,bare){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
  for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp},prims);
- let s=bare?renderPrims(cam,prims):floor(cam)+fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join("")+renderPrims(cam,prims);
- if(bare)return s;
+ let s=(bare?"":floor(cam))+(bare===1?"":fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join(""))+renderPrims(cam,prims);
  // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
  const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
- for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
+ if(!bare)for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
   const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#e0583a":ST.label}" stroke="${ST.halo}" stroke-width="3" paint-order="stroke">${o.label}</text>`}
  if(kw&&kw!=="#"&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
  return s}
