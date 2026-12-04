@@ -92,18 +92,52 @@ const ICON={
 
 // ---------- Liste ----------
 // Vorschaubild je Übung: Schlüsselpose [Bild, Kamera] aus der echten Animation
-const THUMB={ayumi:[2,0],okuri:[1,1],hiraki:[2,0],suri:[1,0],joge:[2,0],shomen:[2,0],naname:[3,0],sayu:[3,0],form1:[3,0],form2:[5,0],form1k:[3,0],form1m:[3,0],kamae:[2,0],rei:[2,0],sonkyo:[2,0],kiken:[2,0],kiai:[4,0]};
+// Vorschaubilder: pro Karte ein eigenes Bild (keines doppelt), gewählt als der Moment, an dem man die Übung erkennt.
+// a: andere Animation als die Karte, t: Zeitpunkt in ms, ci: Kamera der Übung oder cam: eigene Kamera,
+// hl: nur diese Figur kräftig, die andere blass (solo: ganz weglassen), p: Posenänderung nur fürs Vorschaubild (Rei: Verbeugung deutlicher), body: Ausschnitt nur nach dem Körper (Schwertspitze darf hinausragen), f: Trefferblitz zeigen, kw: Wort über dem Kopf, icon: Zeichnung statt Szene.
+// Ohne Eintrag: Lautsprecher-Symbol (Karten ohne Animation).
+const TSIDE=C(v3(3,1.3,.6),v3(0,.9,.6),330),TPAIR=C(v3(3.4,1.35,1.3),v3(0,.95,1.3),330);
+const THUMB={
+ "Ayumi-ashi":{icon:"ayumi"},"Okuri-ashi":{icon:"okuri"},"Suri-ashi":{icon:"suri"},"Hiraki-ashi":{icon:"hiraki"},
+ "Joge-buri":{t:1424,ci:0},"Shomen-Suburi":{t:2925,ci:1,body:1},"Naname-buri":{t:2610,ci:1,body:1},"Sayu-Men":{t:1816,ci:0},
+ "Kihon 1":{t:1700,ci:1,f:1},"Kihon 2":{t:1450,ci:1,f:1},
+ "Chūdan-no-kamae":{t:0,cam:TSIDE},"Rei":{t:2000,cam:TSIDE,hl:"k",solo:1,p:{bend:.5}},"Sonkyo":{t:2400,ci:0},
+ "Ki-ken-tai-itchi":{t:1500,ci:1,f:1},"Kiai":{t:2700,ci:0,kw:"Yaaa!",hl:"k",solo:1},"Zählen bis zehn":{t:600,ci:1,kw:"1, 2, 3"},
+ "Onegaishimasu":{t:2000,cam:TPAIR},"Arigatō gozaimashita":{t:2000,ci:1},
+ "Suburi":{a:"joge",t:633,ci:1},"Bokuto":{icon:"bokuto"},"Bokuto ni yoru …":{t:0,ci:1},
+ "Kakarite":{t:1700,ci:1,hl:"k"},"Motodachi":{t:1000,ci:1,hl:"m"}};
+// Fußarbeit als Fußspuren von oben (wie in Lehrbüchern): rechts rot, links blau, vorne ist oben, blass = Ausgangsstellung
+const FT=(x,y,c,o=1,r=0)=>`<path d="M0-8.5c3 0 4.6 2.6 4.6 6.2 0 2.6-1.4 4-1.7 6.8-.2 2.3-1.2 3.5-2.9 3.5s-2.7-1.2-2.9-3.5c-.3-2.8-1.7-4.2-1.7-6.8 0-3.6 1.6-6.2 4.6-6.2z" fill="${c}" opacity="${o}" transform="translate(${x} ${y}) rotate(${r})"/>`;
+const FR="#c0492f",FL="#3f5ea8",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const TICON={
+ bokuto:'<path d="M7 41 Q24 26 43 6" stroke="#b07a3c" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M7 41 L15 33.4" stroke="#5a3a1c" stroke-width="5" stroke-linecap="round"/><ellipse cx="16.4" cy="32.2" rx="1.6" ry="4.6" transform="rotate(43 16.4 32.2)" fill="#2b2b2b"/>',
+ // Gehen: die Füße überholen sich abwechselnd
+ ayumi:FT(28,39,FR,.3)+FT(18,30,FL,.55)+FT(29,20,FR)+FT(18,11,FL)+ARR("M41 40V10M37 14l4-4 4 4"),
+ // Nachziehschritt: rechts geht vor, links zieht nach, die Stellung bleibt gleich
+ okuri:FT(27,30,FR,.3)+FT(17,40,FL,.3)+FT(27,13,FR)+FT(17,23,FL)+ARR("M41 38V10M37 14l4-4 4 4"),
+ // Gleitschritt: Füße bleiben am Boden, Spuren zeigen das Gleiten
+ suri:'<path d="M27 40V20M17 44V30" stroke="#c9b48c" stroke-width="7" stroke-linecap="round" opacity=".55"/>'+FT(27,15,FR)+FT(17,25,FL)+ARR("M41 38V10M37 14l4-4 4 4"),
+ // Seitlicher Ausweichschritt: schräg zur Seite, Körper dreht zum Partner
+ hiraki:FT(20,30,FR,.3)+FT(12,38,FL,.3)+FT(36,20,FR,1,-25)+FT(27,27,FL,1,-25)+ARR("M14 18L30 8M24 7l6 1-2 6")};
 const TCACHE={};
-function thumb(a){if(!EX[a])return`<span class="th">${ICON.spk.replace('<svg','<svg class="ic"')}</span>`;
- const k=a+ST_NAME;if(!TCACHE[k]){const ex=EX[a],[fi,ci]=THUMB[a]||[Math.floor(ex.fr.length/2),0];const P=ex.fr[fi].p,Q={};for(const k in P)Q[k]={...P[k],f:0,kv:0};const sv=scene(ex,ci,Q,"",1),[x0,y0,x1,y1]=lastBox(),c=[(x0+x1)/2,(y0+y1)/2],w=Math.max(x1-x0,y1-y0)*1.06+4;
-  TCACHE[k]=`<svg viewBox="${(c[0]-w/2).toFixed(1)} ${(c[1]-w/2).toFixed(1)} ${w.toFixed(1)} ${w.toFixed(1)}" aria-hidden="true">${sv}</svg>`}
- return `<span class="th">${TCACHE[k]}</span>`}
+function thumb(x){const nm=x.kn||x.n,sp=THUMB[nm];
+ if(!sp||!EX[sp.a||x.a]&&!sp.icon)return`<span class="th">${ICON.spk.replace('<svg','<svg class="ic"')}</span>`;
+ if(sp.icon)return`<span class="th"><svg class="ti" viewBox="0 0 48 48" aria-hidden="true">${TICON[sp.icon]}</svg></span>`;
+ const key=nm+ST_NAME;if(!TCACHE[key]){const ex0=EX[sp.a||x.a],ex=sp.cam?{...ex0,cams:[["",sp.cam]]}:ex0,ci=sp.cam?0:sp.ci||0;
+  const r=poseAt(ex.fr,sp.t||0),Q={};for(const k in r.p)Q[k]={...r.p[k],f:sp.f?r.p[k].f:0,kv:sp.kw?1:0,...(sp.p||{})};
+  const part=keys=>{const s=scene({...ex,figs:ex.figs.filter(o=>keys.includes(o.key))},ci,Q,sp.kw||"",1);return[s,lastBox()]};
+  let sv,b;if(sp.hl){const [s1,b1]=part([sp.hl]);b=b1;sv=s1;
+   if(!sp.solo){const [s2,b2]=part(ex.figs.map(o=>o.key).filter(k=>k!==sp.hl));sv=`<g opacity=".3">${s2}</g>`+s1;b=[Math.min(b[0],b2[0]),Math.min(b[1],b2[1]),Math.max(b[2],b2[2]),Math.max(b[3],b2[3])]}}
+  else{sv=scene(ex,ci,Q,sp.kw||"",1);b=lastBox();if(sp.body){scene({...ex,figs:ex.figs.map(o=>({...o,weapon:null}))},ci,Q,"",1);b=lastBox()}}
+  let [x0,y0,x1,y1]=b;if(sp.kw)y0-=62;const c=[(x0+x1)/2,(y0+y1)/2],w=Math.max(x1-x0,y1-y0)*1.06+4;
+  TCACHE[key]=`<svg viewBox="${(c[0]-w/2).toFixed(1)} ${(c[1]-w/2).toFixed(1)} ${w.toFixed(1)} ${w.toFixed(1)}" aria-hidden="true">${sv}</svg>`}
+ return `<span class="th">${TCACHE[key]}</span>`}
 function renderList(){
  $("title").innerHTML=area==="b"?'Kendo <small>Basics</small>':`Kendo <button class="kyusel" id="kyusel" aria-haspopup="dialog">${esc(KYU.find(k=>k[0]===kyu)[1])} <span aria-hidden="true">▾</span></button>`;
  document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area?"page":"false"));
  const its=items(),gs=[...new Set(its.map(o=>o.x.g))];
  $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2><div class="grp">`+its.filter(o=>o.x.g===g).map(({x,i})=>
-  `<button class="row" data-open="${i}">${thumb(x.a)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")+"</div>").join("");
+  `<button class="row" data-open="${i}">${thumb(x)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")+"</div>").join("");
 }
 
 // ---------- Übung ----------
