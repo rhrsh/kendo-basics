@@ -42,8 +42,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
 #list{padding:4px 16px 16px}
 #list h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px;font-weight:700}
-.row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--wood);border:1px solid var(--edge);border-radius:12px;padding:10px 8px 10px 14px;margin-bottom:8px;min-height:64px}
-.row{padding-left:6px}.th{flex:none;width:56px;height:56px;border-radius:9px;overflow:hidden;background:var(--stagebg);display:grid;place-items:center;color:var(--soft)}.th svg{display:block;width:100%;height:100%}.th .ic{width:26px;height:26px}
+/* Jeder Abschnitt ist ein Kasten (.grp), die Zeilen darin sind durch Linien getrennt */
+.grp{background:var(--wood);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:0;border-radius:0;padding:6px;margin:0;min-height:64px}
+.row+.row{border-top:1px solid var(--edge)}.th{flex:none;width:52px;height:52px;border-radius:9px;overflow:hidden;background:var(--stagebg);display:grid;place-items:center;color:var(--soft)}.th svg{display:block;width:100%;height:100%}.th .ic{width:26px;height:26px}
 .row .t{flex:1;display:flex;flex-direction:column}
 .row .n{font-weight:700;font-size:18px;line-height:1.25}
 .row .s{color:var(--soft);font-size:14px}
@@ -63,7 +65,7 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
 .ctl #call[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onred)}.ctl #call[hidden]{display:none}
 .noanim .ctl{display:none}
 /* Dunkelmodus „Indigo mit Ebenen“: klare Abstufung Hintergrund – Karte, Schatten, rote Akzente an Abschnitten und Anforderungen */
-.dark .row{box-shadow:0 1px 0 #ffffff0d inset,0 6px 14px #0006}
+.dark .grp{box-shadow:0 1px 0 #ffffff0d inset,0 6px 14px #0006}.dark .th{background:#4a5372}
 .dark .badge{background:#e2583a26;color:#ff9a80}
 .dark #list h2{color:#c9d3ee}
 .dark #list h2::before{content:"";display:inline-block;width:6px;height:14px;border-radius:3px;background:#e2583a;margin-right:8px;vertical-align:-2px}

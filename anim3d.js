@@ -257,9 +257,11 @@ EX.kiai={figs:[SOLO[0],{key:"m",place:OPK,col:CL.op,armor:true,weapon:"shinai"}]
  [1200,{k:{...B,...SON},m:{...B,...SON}},"Zurück in Sonkyo"]])};
 const CAMCACHE=new Map();
 function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));return CAMCACHE.get(c)}
-function scene(ex,ci,p,kw){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
+// bare: nur die Figuren, ohne Boden, Fußspuren, Blitz und Beschriftung (Vorschaubilder der Liste)
+function scene(ex,ci,p,kw,bare){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
  for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp},prims);
- let s=floor(cam)+fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join("")+renderPrims(cam,prims);
+ let s=bare?renderPrims(cam,prims):floor(cam)+fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join("")+renderPrims(cam,prims);
+ if(bare)return s;
  // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
  const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
  for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
