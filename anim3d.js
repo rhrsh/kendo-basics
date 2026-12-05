@@ -184,29 +184,52 @@ const FIGB=[{key:"k",place:ME,col:CL.me,armor:false,weapon:"bokuto",label:"Kakar
 function mWorld(mp,q){return toW(MP,mp,q)}
 function mR(mp){const pr=[];return figure(mp,FIGB[1],pr).R}
 const M0={...B};
-const mMen={dx:.32,dy:.12,dz:.94},mKote={dx:-.2,dy:.62,dz:.76},mDo={...UP},mTsuki=(({dx,dy,dz,lx,ly,lz})=>({dx,dy,dz,lx,ly,lz}))(reach({...B,dx:.28,dy:.02,dz:.96}));
+const mMen={dx:.32,dy:.12,dz:.94},mKote={dx:0,dy:.58,dz:.81},mDo={...UP},mTsuki=(({dx,dy,dz,lx,ly,lz})=>({dx,dy,dz,lx,ly,lz}))(reach({...B,dx:.28,dy:.02,dz:.96}));
+// Ziel am Partner: Punkt q relativ zur Körpermitte des Partners, auch wenn er einen Schritt zurück steht
+const mAt=(mp,q)=>mWorld(mp,v3(q.x,q.y,q.z+(mp.rf+mp.lf)/2-(B.rf+B.lf)/2));
 const BL=.97;
-const kMen=aim(mWorld(M0,v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
+const kMen=aim(mAt(M0,v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
 const kKote=(()=>{const r=mR({...M0,...mKote});return aim(v3(r.x,r.y+.02,r.z+.05),{lx:0,ly:1.2,lz:.45},BL,{f:1,kv:1})})();
 // Dō: Schlag schräg von oben, Hände auf Brusthöhe und etwas rechts, Spitze tiefer auf der rechten Körperseite des Partners
-const kDo=aim(mWorld({...M0,...mDo},v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL,{f:1,kv:1});
-const kTsuki=aim(mWorld({...M0,...mTsuki},v3(0,1.45,.1)),{lx:0,ly:1.2,lz:.55},BL+.02,{f:1,kv:1});
+const kDo=aim(mAt({...M0,...mDo},v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL,{f:1,kv:1});
+// Tsuki: Motodachi weicht im selben Moment einen Schritt zurück, Kakarite stößt entsprechend weiter vor
+const mStep={rf:B.rf-.3,lf:B.lf-.3},mStepT={rf:B.rf-.17,lf:B.lf-.17};
+const kTsuki=aim(mAt({...M0,...mTsuki,...mStepT},v3(0,1.45,.1)),{lx:0,ly:1.2,lz:.66},BL+.02,{f:1,kv:1});
 const back={k:{...B},m:{...M0}};
+// Nach jedem Treffer (Quelle: Bokuto ni yoru Kendo Kihon-waza Keiko-ho): Kakarite geht einen kleinen Schritt zurück
+// in Chūdan und zeigt Zanshin, dann einen weiteren Schritt zurück auf den Ausgangsplatz.
+const zan=h=>({...B,rf:h.rf-.15,lf:h.lf-.15,f:0,kv:0});
+const UPM={lx:0,ly:1.72,lz:.12,dx:0,dy:.8,dz:-.6},UPK={lx:0,ly:1.45,lz:.25,dx:0,dy:.95,dz:-.1};
+// Erst mit dem Fuß zurück (Spitze bleibt oben, Wegpunkt), dann in Chūdan, sonst fährt die Klinge durch den Kopf des Partners
+const off=h=>({rf:h.rf-.15,lf:h.lf-.15,f:0,kv:0});
+const zanStep=(h,m)=>[[220,{k:off(h)},"","",1],[330,{k:zan(h),m},"Kleiner Schritt zurück in Chūdan: Zanshin"]];
 const tech=(open,openCap,raise,hit,cap,ki)=>[
  [550,{m:open},openCap],...(raise?[[500,{k:raise},"Kakarite holt aus"]]:[]),
- [380,{k:hit},cap,ki],[650,{k:{f:0}},"Zanshin: Spitze bleibt auf dem Partner"],[750,back,"Zurück in Kamae"]];
+ [380,{k:hit},cap,ki],[350,{k:{f:0}},""],
+ ...zanStep(hit,M0),[500,{},""],
+ [650,back,"Schritt zurück auf den Ausgangsplatz"],[300,{},""]];
 const FORM1=seq({k:B,m:M0},[
- ...tech(mMen,"Motodachi öffnet Men: Spitze leicht nach rechts",{lx:0,ly:1.72,lz:.12,dx:0,dy:.8,dz:-.6},kMen,"Men! Großer Schritt vor, Schlag auf den Kopf","Men!"),
- ...tech(mKote,"Motodachi öffnet Kote: Spitze leicht hoch",{lx:0,ly:1.45,lz:.25,dx:0,dy:.95,dz:-.1},kKote,"Kote! Schlag auf das rechte Handgelenk","Kote!"),
- ...tech(mDo,"Motodachi hebt die Hände: Do ist offen",UP,kDo,"Do! Schräg auf die rechte Körperseite","Dō!"),
- ...tech(mTsuki,"Motodachi senkt die Spitze leicht",null,kTsuki,"Tsuki! Stoß zur Kehle, ohne auszuholen","Tsuki!")]);
-const mBack={rf:0,lf:-.35,dx:.32,dy:.12,dz:.94};
-const kMen2=aim(mWorld({...M0,...mBack},v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
+ ...tech(mMen,"Motodachi öffnet Men: Spitze leicht nach rechts",UPM,kMen,"Men! Schritt vor, Schlag auf den Kopf","Men!"),
+ ...tech(mKote,"Motodachi öffnet Kote: Spitze leicht hoch",UPK,kKote,"Kote! Schlag auf das rechte Handgelenk","Kote!"),
+ ...tech(mDo,"Motodachi hebt beide Arme über die Augen: Dō ist offen",UP,kDo,"Dō! Gerade vor, Schlag auf die rechte Körperseite","Dō!"),
+ [550,{m:mTsuki},"Motodachi senkt die Spitze leicht nach rechts"],
+ [380,{k:kTsuki,m:mStepT},"Tsuki! Stoß zur Kehle, Motodachi geht gleichzeitig einen Schritt zurück","Tsuki!"],
+ [300,{k:{lz:kTsuki.lz-.1,f:0}},"Kakarite zieht das Bokuto leicht zurück"],
+ ...zanStep({...kTsuki,lz:kTsuki.lz-.1},{...M0,...mStepT}),[500,{},""],
+ [650,back,"Kakarite geht zurück, Motodachi gleichzeitig einen Schritt vor"],[300,{},""]]);
+// Kihon 2: Kote, dann Men. Motodachi öffnet Kote (Spitze hoch), geht nach dem Kote-Treffer einen Schritt zurück
+// und öffnet dabei Men (Spitze leicht nach rechts). Kakarite setzt mit einem weiteren Schritt nach.
+const mBack={...mStep,...mMen};
+const kMen2=aim(mAt({...M0,...mBack},v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
+const z2=zan(kMen2),mid={rf:(z2.rf+B.rf)/2,lf:(z2.lf+B.lf)/2};
 const FORM2=seq({k:B,m:M0},[
- [550,{m:mKote},"Motodachi öffnet Kote"],[450,{k:{lx:0,ly:1.45,lz:.25,dx:0,dy:.95,dz:-.1}},"Kakarite holt aus"],
- [380,{k:kKote},"Kote!","Kote!"],
- [500,{m:mBack,k:{lx:0,ly:1.72,lz:.12,dx:0,dy:.8,dz:-.6,f:0,kv:0}},"Motodachi weicht zurück und öffnet Men, Kakarite holt sofort aus"],
- [380,{k:kMen2},"Men! Kakarite setzt nach","Men!"],[650,{k:{f:0}},"Zanshin"],[900,back,"Zurück in Kamae"]]);
+ [550,{m:mKote},"Motodachi öffnet Kote: Spitze leicht hoch"],[450,{k:UPK},"Kakarite holt aus"],
+ [380,{k:kKote},"Kote! Schritt vor","Kote!"],
+ [500,{m:mBack,k:{...UPM,f:0,kv:0}},"Motodachi geht einen Schritt zurück und öffnet Men, Kakarite holt sofort aus"],
+ [380,{k:kMen2},"Men! Kakarite setzt mit einem weiteren Schritt nach","Men!"],[350,{k:{f:0}},""],
+ ...zanStep(kMen2,{...M0,...mStep}),[500,{},""],
+ [600,{k:{...B,...mid}},"Schritt zurück"],
+ [650,back,"Letzter Schritt zurück, Motodachi gleichzeitig einen Schritt vor"],[300,{},""]]);
 const camDuoB=C(v3(1.7,2.1,-2.1),v3(0,1.0,1.2),330),camDuoS=C(v3(3.6,1.6,1.15),v3(0,1.0,1.15),330);
 EX.form1={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM1};
 EX.form2={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM2};
