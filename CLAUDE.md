@@ -74,7 +74,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 ## Offene Punkte
 
-- Naname-buri mit Hiraki-ashi (laut Prüfungsordnung): wie Joge-buri, Schnitt etwa 45° bis Kniehöhe, abwechselnd von rechts oben und links oben, je ein Hiraki-ashi schräg vor mit Hüftdrehung zur Mitte (Zickzack vorwärts). Quellen: Frankfurt (Ken-Iku), British Kendo Association, Kendo-USA-Wörterbuch. Welche Seite zuerst kommt, ist in den Quellen uneinheitlich.
+- Naname-buri mit Hiraki-ashi: umgesetzt nach der Praxis im Verein des Nutzers. Auf der Stelle, weit ausholen wie Joge-buri, Schnitt etwa 45° bis Kniehöhe. Erster Schnitt nach links mit rechtem Fuß vorne (Hüfte dreht nach links), nächster nach rechts mit linkem Fuß vorne (Hüfte dreht nach rechts). Die Füße wechseln beim Kippen des Shinai über dem Kopf (Wegpunkt `NMID`). Öffentliche Quellen (Ken-Iku Frankfurt, British Kendo Association, Kendo-USA) beschreiben meist einen Zickzack vorwärts; ein deutsches Glossar nennt Hiraki-ashi „mit Fußwechsel“. Die Vereinsvariante steht so in keiner gefundenen Quelle. Nicht zurück auf den Zickzack ändern.
 - Schrittfolge bei Sayu-Men ist angenommen (Schlag beim Vorgehen, ohne Schlag zurück) und nicht mit dem Verein abgestimmt. Verbreitet ist auch: vor mit linkem Men, zurück mit rechtem Men.
 - Figuren sind bewusst einfach (Kapseln). Mögliche Verbesserungen: Hakama als Rock-Form, Tare, Handgelenk-Einschnappen.
 - Mögliche Funktion: eigene Trainingsclips hochladen.
@@ -84,7 +84,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Nach Änderungen an Posen oder Kameras: `node tools/render-sheets.js <übung>` ausführen und die Bilder in `sheets/` ansehen. Treffer, Überdeckungen und Bildausschnitt kontrollieren.
 - Die Standbilder zeigen nur Schlüsselposen. Fehler entstehen oft dazwischen, weil `lerp` die Schwertrichtung linear interpoliert: Liegen zwei Richtungen weit auseinander (z. B. Spitze hinten → Spitze vorne unten), schwingt das Shinai unten durch den Körper. Dann eine Zwischenpose über dem Kopf einfügen (siehe `JMID` bei Joge-buri).
 - Endpunkte der Schläge gegen die Beschreibung prüfen (Spitzenhöhe über `figure(...).tip`): Joge-buri endet auf Kniehöhe (~0,45 m), Shomen-Suburi auf Kopfhöhe des gedachten Gegners (~1,6 m), Chūdan-Spitze auf Kehlenhöhe (~1,4 m).
-- `node tools/check-animations.js` prüft alle Übungen alle 10 ms: Klinge im eigenen Kopf/Rumpf oder im Partner, überdehnte Arme und Beine, Fußstellung, Stand breiter als 1,05 m, Sprung am Schleifenende. Muss „keine Befunde“ ausgeben.
+- `node tools/check-animations.js` prüft alle Übungen alle 10 ms: Klinge im eigenen Kopf/Rumpf oder im Partner, überdehnte Arme und Beine, Fußstellung (linker Fuß vorne erlaubt nur bei Ayumi-ashi und Naname-buri), Stand breiter als 1,05 m, Sprung am Schleifenende. Muss „keine Befunde“ ausgeben.
 - `node tools/check-clipping.js` prüft alle Übungen alle 10 ms darauf, ob die Klinge Kopf oder Rumpf der eigenen Figur schneidet. Muss „fertig“ ohne Treffer ausgeben.
 
 ## Veröffentlichen
