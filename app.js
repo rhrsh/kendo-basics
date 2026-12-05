@@ -5,7 +5,7 @@ const D=[
 {t:"6",g:"Fußarbeit",a:"okuri",pk:"vor + zurück",p:"1 Bahn vorwärts und 1 Bahn rückwärts, im Kamae",k:"送り足",y:"おくりあし",n:"Okuri-ashi",s:"o-ku-ri a-schi",l:"„nachziehender Schritt“",d:"Die wichtigste Fußarbeit im Kendo. Rechter Fuß bleibt vorne: Vorwärts geht rechts zuerst und links zieht sofort nach, rückwärts geht links zuerst."},
 {t:"6",g:"Suburi",a:"joge",pk:"10×",z:1,p:"10×",k:"上下振り",y:"じょうげぶり",n:"Joge-buri",s:"dschoo-ge bu-ri",l:"„Oben-unten-Schwung“",d:"Großer Bogen: Shinai weit über den Kopf nach hinten, dann gerade nach vorne unten bis etwa Kniehöhe."},
 {t:"6",g:"Suburi",a:"shomen",pk:"10×",z:1,p:"10×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt auf Kopfhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
-{t:"6",g:"Suburi",a:"naname",pk:"10×",z:1,p:"10×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Diagonale Schläge von oben links und oben rechts, dazu Hiraki-ashi zur Seite (siehe Basics)."},
+{t:"6",g:"Suburi",a:"naname",pk:"10×",z:1,p:"10×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Wie Joge-buri, aber schräg: weit ausholen, dann im Winkel von etwa 45° bis Kniehöhe schneiden, abwechselnd von rechts oben und von links oben. Bei jedem Schnitt ein Hiraki-ashi schräg nach vorne zur Seite (siehe Basics), die Hüfte dreht dabei zur Mitte."},
 {t:"6",g:"Suburi",a:"sayu",pk:"10×",z:1,p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
 {t:"6",g:"Bokuto",a:"form1",pk:"beide Seiten",r:{t:"Men! – Kote! – Dō! – Tsuki! (als Kakarite)",y:"めん、こて、どう、つき",s:"men, ko-te, doo, tsu-ki"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",kn:"Kihon 1",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
 {t:"6",g:"Bokuto",a:"form2",pk:"beide Seiten",r:{t:"Kote! – Men! (als Kakarite)",y:"こて、めん",s:"ko-te, men"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本二 二・三段の技",y:"きほんに にさんだんのわざ",kn:"Kihon 2",n:"Kihon 2: Ni-san-dan no waza",s:"ki-hon ni, ni-san-dan no wa-sa",l:"„Techniken in zwei oder drei Stufen“",d:"Form 2 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: die Kombination Kote–Men, zwei Schläge direkt hintereinander."},
@@ -99,7 +99,7 @@ const ICON={
 const TSIDE=C(v3(3,1.3,.6),v3(0,.9,.6),330),TPAIR=C(v3(3.4,1.35,1.3),v3(0,.95,1.3),330),TFRONT=C(v3(-.5,1.5,3.4),v3(0,1.1,.3),330);
 const THUMB={
  "Ayumi-ashi":{icon:"ayumi"},"Okuri-ashi":{icon:"okuri"},"Suri-ashi":{icon:"suri"},"Hiraki-ashi":{icon:"hiraki"},
- "Joge-buri":{t:1424,ci:0},"Shomen-Suburi":{t:1900,cam:TSIDE},"Naname-buri":{t:4350,cam:TFRONT},"Sayu-Men":{t:1816,ci:0},
+ "Joge-buri":{t:1424,ci:0},"Shomen-Suburi":{t:1900,cam:TSIDE},"Naname-buri":{t:1080,cam:TFRONT},"Sayu-Men":{t:1816,ci:0},
  "Kihon 1":{t:1425,ci:1,f:1},"Kihon 2":{t:1375,ci:1,f:1},
  "Chūdan-no-kamae":{t:0,cam:TSIDE},"Rei":{t:2000,cam:TSIDE,hl:"k",solo:1,p:{bend:.5}},"Sonkyo":{t:2400,ci:0},
  "Ki-ken-tai-itchi":{t:1500,ci:1,f:1},"Kiai":{t:2700,ci:0,kw:"Yaaa!",hl:"k",solo:1},"Zählen bis zehn":{t:600,ci:1,kw:"1, 2, 3"},

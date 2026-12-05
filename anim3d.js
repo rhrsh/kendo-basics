@@ -156,12 +156,22 @@ EX.joge={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack
  [280,{lf:.1},"Linker zieht nach"],[300,{},""],
  [250,{...JMID,lf:-.05,kv:0},"Shinai steigt vorne nach oben","",1],[450,{...JUP,lf:-.2},"Weit ausholen, linker Fuß zurück"],[320,{...JMID,rf:.3},"Spitze über den Kopf nach vorne","",1],[180,{...JDN,rf:.15,kv:1},"Bogen nach unten, rechter Fuß folgt zurück","#"],[450,{},""],
  [1000,{...KH,kv:0},"Chudan-Kamae"]])};
-EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.5),v3(0,1.0,.4),300)],["Schräg von hinten",C(v3(-1.5,2.6,-1.7),v3(.05,.8,.45),290)]],fr:solo([
- [900,UP,"Ausholen"],[340,{lx:.05,ly:1.6,lz:.25,dx:.6,dy:.65,dz:.45},"Shinai kippt zur Seite","",1],
- [420,{...reach({lx:-.08,ly:1.0,lz:.42,dx:-.5,dy:-.35,dz:.8}),rfx:.36,rf:.4,lfx:.16,lf:.05,kv:1},"Diagonal durch die Mitte nach unten, Schritt schräg vor (Hiraki-ashi)","#"],[500,{},""],
- [900,{...UP,rfx:.1,rf:.15,lfx:-.1,lf:-.2,kv:0},"Zurück und ausholen"],[340,{lx:-.05,ly:1.6,lz:.25,dx:-.6,dy:.65,dz:.45},"Shinai kippt zur anderen Seite","",1],
- [420,{...reach({lx:.08,ly:1.0,lz:.42,dx:.5,dy:-.35,dz:.8}),lfx:-.36,lf:.1,rfx:-.12,rf:.4,kv:1},"Diagonal zur anderen Seite, Schritt schräg vor","#"],[500,{},""],
- [900,{...KH,rfx:.1,rf:.15,lfx:-.1,lf:-.2,kv:0},"Zurück in Kamae"]])};
+// Naname-buri mit Hiraki-ashi (Prüfungsordnung 6. Kyu): Bewegung wie Joge-buri (weit ausholen, Schnitt bis Kniehöhe),
+// aber der Schnitt läuft etwa 45° schräg, abwechselnd von rechts oben und von links oben. Dazu Hiraki-ashi:
+// Schritt schräg nach vorne zur Seite, der andere Fuß zieht nach, die Hüfte dreht zur Mitte (zum gedachten Gegner).
+// Die Figur bewegt sich so im Zickzack vorwärts, am Ende Schnitt zurück an den Start.
+const NTR={lx:.06,ly:1.7,lz:.18,dx:.55,dy:.7,dz:.45},NTL={lx:-.06,ly:1.7,lz:.18,dx:-.55,dy:.7,dz:.45};
+// Schnittende: Spitze auf Kniehöhe knapp jenseits der Mittellinie zum Gegner (x = 0), Körper zur Mitte gedreht
+const NCR=reach({lx:0,ly:.95,lz:.48,dx:0,dy:-.55,dz:.7}),NCL=reach({lx:0,ly:.95,lz:.48,dx:-.25,dy:-.55,dz:.7});
+const NR={rfx:.42,rf:.42,lfx:.24,lf:.1,yaw:-.4},NL={lfx:-.36,lf:.42,rfx:-.12,rf:.72,yaw:.4};
+EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.9),v3(0,1.0,.6),300)],["Schräg von hinten",C(v3(-1.5,2.6,-1.5),v3(.05,.8,.65),290)]],fr:solo([
+ [130,JMID,"Shinai steigt vorne nach oben","",1],[570,JUP,"Weit ausholen wie bei Joge-buri"],
+ [300,NTR,"Hände drehen, Shinai kippt nach rechts","",1],
+ [200,{...NCR,...NR,kv:1},"Schräg von rechts oben bis Kniehöhe, Hiraki-ashi nach rechts vorne, Hüfte dreht zur Mitte","#"],[400,{},""],
+ [250,{...JMID,kv:0},"Shinai steigt vorne nach oben","",1],[450,JUP,"Weit ausholen"],
+ [300,NTL,"Shinai kippt nach links","",1],
+ [200,{...NCL,...NL,kv:1},"Schräg von links oben bis Kniehöhe, Hiraki-ashi nach links vorne","#"],[500,{},""],
+ [700,{...KH,...NL,yaw:0,kv:0},"Chūdan-no-kamae"],[1,{...KH,rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück an den Start"],[500,{},""]])};
 // Sayu with partner
 const OPs={x:0,z:1.75,yaw:Math.PI};
 const OPP={...B,...reach({lx:.05,ly:.95,lz:.25,dx:.35,dy:-.55,dz:.75})};
