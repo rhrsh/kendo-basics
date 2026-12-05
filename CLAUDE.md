@@ -74,7 +74,8 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 ## Offene Punkte
 
-- Schrittfolge bei Sayu-Men und Naname-buri ist angenommen und nicht mit dem Verein abgestimmt.
+- Naname-buri mit Hiraki-ashi (laut Prüfungsordnung): wie Joge-buri, Schnitt etwa 45° bis Kniehöhe, abwechselnd von rechts oben und links oben, je ein Hiraki-ashi schräg vor mit Hüftdrehung zur Mitte (Zickzack vorwärts). Quellen: Frankfurt (Ken-Iku), British Kendo Association, Kendo-USA-Wörterbuch. Welche Seite zuerst kommt, ist in den Quellen uneinheitlich.
+- Schrittfolge bei Sayu-Men ist angenommen (Schlag beim Vorgehen, ohne Schlag zurück) und nicht mit dem Verein abgestimmt. Verbreitet ist auch: vor mit linkem Men, zurück mit rechtem Men.
 - Figuren sind bewusst einfach (Kapseln). Mögliche Verbesserungen: Hakama als Rock-Form, Tare, Handgelenk-Einschnappen.
 - Mögliche Funktion: eigene Trainingsclips hochladen.
 
