@@ -100,12 +100,12 @@ const TSIDE=C(v3(3,1.3,.6),v3(0,.9,.6),330),TPAIR=C(v3(3.4,1.35,1.3),v3(0,.95,1.
 const THUMB={
  "Ayumi-ashi":{icon:"ayumi"},"Okuri-ashi":{icon:"okuri"},"Suri-ashi":{icon:"suri"},"Hiraki-ashi":{icon:"hiraki"},
  "Joge-buri":{t:1424,ci:0},"Shomen-Suburi":{t:1900,cam:TSIDE},"Naname-buri":{t:4350,cam:TFRONT},"Sayu-Men":{t:1816,ci:0},
- "Kihon 1":{t:1700,ci:1,f:1},"Kihon 2":{t:1450,ci:1,f:1},
+ "Kihon 1":{t:1425,ci:1,f:1},"Kihon 2":{t:1375,ci:1,f:1},
  "Chūdan-no-kamae":{t:0,cam:TSIDE},"Rei":{t:2000,cam:TSIDE,hl:"k",solo:1,p:{bend:.5}},"Sonkyo":{t:2400,ci:0},
  "Ki-ken-tai-itchi":{t:1500,ci:1,f:1},"Kiai":{t:2700,ci:0,kw:"Yaaa!",hl:"k",solo:1},"Zählen bis zehn":{t:600,ci:1,kw:"1, 2, 3"},
  "Onegaishimasu":{t:2000,cam:TPAIR},"Arigatō gozaimashita":{t:2000,ci:1},
  "Suburi":{a:"joge",t:633,ci:1},"Bokuto":{icon:"bokuto"},"Bokuto ni yoru …":{t:0,ci:1},
- "Kakarite":{t:1700,ci:1,hl:"k"},"Motodachi":{t:1000,ci:1,hl:"m"}};
+ "Kakarite":{t:1425,ci:1,hl:"k"},"Motodachi":{t:1000,ci:1,hl:"m"}};
 // Fußarbeit als Fußspuren von oben (wie in Lehrbüchern): rechts rot, links blau, vorne ist oben, blass = Ausgangsstellung
 const FT=(x,y,c,o=1,r=0)=>`<path d="M0-8.5c3 0 4.6 2.6 4.6 6.2 0 2.6-1.4 4-1.7 6.8-.2 2.3-1.2 3.5-2.9 3.5s-2.7-1.2-2.9-3.5c-.3-2.8-1.7-4.2-1.7-6.8 0-3.6 1.6-6.2 4.6-6.2z" fill="${c}" opacity="${o}" transform="translate(${x} ${y}) rotate(${r})"/>`;
 const FR="#c0492f",FL="#3f5ea8",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
