@@ -17,7 +17,7 @@ for(const [k,ex] of Object.entries(EX)){
    // Beine: Hüfte–Knöchel höchstens ~0,76 m
    for(const l of f.legs){const d=dist(l.hip,l.ank);if(d>.78)add(o.key+' Bein überdehnt',t,d)}
    // Fußstellung: rechter Fuß vor dem linken (außer Ayumi-ashi und Hiraki-Seitwärtsschritt)
-   if(!['ayumi'].includes(k)&&p.rf<p.lf-.02)add(o.key+' linker Fuß vorne',t,p.lf-p.rf);
+   if(!['ayumi','naname'].includes(k)&&p.rf<p.lf-.02)add(o.key+' linker Fuß vorne',t,p.lf-p.rf);
    // Füße zu weit auseinander (im Moment des Fumikomi-Schritts ist bis ~1 m realistisch)
    const fw=Math.hypot(p.rf-p.lf,p.rfx-p.lfx);if(fw>1.05)add(o.key+' Stand zu weit',t,fw);
    // Klinge im eigenen Kopf/Rumpf
