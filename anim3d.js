@@ -20,8 +20,14 @@ function figure(p,o,prims){
  const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2;
  const seg=(a,b,r,c,r2)=>prims.push({t:"s",a:W(a),b:W(b),r,r2:r2??r,c});
  const ball=(a,r,c)=>prims.push({t:"b",a:W(a),r,c});
- // Fuß etwa 0,26 m lang (Ferse bis Zehen), Knöchel über der Ferse
- const foot=(x,z,h)=>{seg(v3(x,.045+.07*h,z-.06),v3(x,.035,z+.12),.045,CL.foot,.038);seg(v3(x,.22,z-.03),v3(x,.06+.07*h,z-.05),.034,CL.foot)};
+ // Fuß etwa 0,26 m lang: Ferse, Mittelfuß bis zum Ballen, Zehen. h hebt die Ferse an, der Fuß kippt dabei um den Ballen.
+ // Schatten: Sohle als Fläche auf dem Boden, blasser, wo der Fuß abhebt (Ferse).
+ const foot=(x,z,h)=>{const hy0=.035+.075*h,heel=v3(x,hy0+.005,z-.055),ballp=v3(x,.03,z+.075),toe=v3(x,.024,z+.125);
+  const ank=v3(x,hy0+.045,z-.035);
+  seg(heel,ballp,.03,CL.foot,.036);seg(ank,ballp,.032,CL.foot,.03);seg(ballp,toe,.034,CL.foot,.022);
+  seg(v3(x,.22,z-.03),ank,.033,CL.foot);
+  if(o.sh)o.sh.push({pts:[[-.045,-.08],[.045,-.08],[.055,.06],[.045,.15],[-.045,.15],[-.05,.06]].map(([a,b])=>W(v3(x+a*(b<0?1-.4*h:1),0,z+b+(b<0?.04*h:0)))),a:.3-.12*h})};
+ if(o.sh){const pts=[];for(let i=0;i<20;i++){const g=i/20*2*Math.PI;pts.push(W(v3(bx+.26*Math.cos(g),0,bz+.2*Math.sin(g))))}o.sh.push({pts,a:.12})}
  foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
  if(o.prints&&o.fp){for(const [x,z,c] of [[p.rfx,p.rf,"#c0392b"],[p.lfx,p.lf,"#2b4a9a"]])o.fp.push({pts:[v3(x-.07,0,z-.11),v3(x+.07,0,z-.11),v3(x+.07,0,z+.2),v3(x-.07,0,z+.2)].map(W),c})}
  // sq: Hüfte senkt sich (Hocke), bend: Oberkörper neigt sich um die Hüfte nach vorne
@@ -59,7 +65,6 @@ function figure(p,o,prims){
   // Der Rand der Kappe wird als 3D-Kreis auf der Kugel berechnet und im Bild auf die sichtbare Seite geklemmt.
   useg(v3(bx,1.42,bz),v3(bx,1.52,bz+.01),.055,CL.skin);
   // Kopf 0,18 m breit, mit Kinn 0,23 m hoch (Scheitel 1,70 m, Kinn 1,48 m)
-  uflat(v3(bx,1.545,bz+.045),.065,CL.skin);
   {const H=v3(bx,1.61,bz+.02),r=.09,dir=V.norm(v3(0,.75,-.66)),e1=v3(1,0,0),e2=V.cross(dir,e1),TH=f=>1.38+.3*Math.cos(f)**2+.3*Math.max(0,Math.sin(f)),cap=[];
    // TH: Haaransatz über den Ohren und im Nacken tiefer als an der Stirn
    for(let k=0;k<=6;k++)for(let i=0,m=k?32:1;i<m;i++){const f=i/m*2*Math.PI,a=TH(f)*k/6,ca=Math.cos(a),sa=Math.sin(a),
@@ -67,7 +72,7 @@ function figure(p,o,prims){
    const C0=W(U(H)),wd=q=>V.norm(V.sub(W(U(V.add(H,q))),C0));
    // Ohren auf Höhe der Kopfmitte, leicht hinten; das abgewandte Ohr liegt hinter dem Kopf und verschwindet
    for(const sx of [-1,1])prims.push({t:"b",a:W(U(V.add(H,v3(sx*.087,-.015,-.012)))),r:.022,c:CL.ear,flat:1});
-   prims.push({t:"h",a:C0,r,c:CL.skin,hc:CL.hair,cap,dir:wd(dir),e1:wd(e1),e2:wd(e2),TH})}
+   prims.push({t:"h",a:C0,jaw:W(U(v3(bx,1.55,bz+.04))),jr:.07,r,c:CL.skin,hc:CL.hair,cap,dir:wd(dir),e1:wd(e1),e2:wd(e2),TH})}
  }
  // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand.
  // ol: linke Hand lässt los und hängt seitlich. go: Schwert rutscht entlang seiner Achse um go zurück, der Bezugspunkt
@@ -107,9 +112,15 @@ function renderPrims(cam,prims){
    const a=V.norm(V.cross(f,Math.abs(f.y)<.9?v3(0,1,0):v3(1,0,0))),b=V.cross(f,a);
    for(let i=0;i<48;i++){const g=i/48*2*Math.PI,sv=V.add(V.mul(a,Math.cos(g)),V.mul(b,Math.sin(g)));if(Math.acos(Math.max(-1,Math.min(1,V.dot(sv,q.dir))))<q.TH(Math.atan2(V.dot(sv,q.e2),V.dot(sv,q.e1)))){const Q=cam(V.add(C,V.mul(sv,q.r)));pts.push([Q.x,Q.y])}}
    const hull=hull2(pts).map(([x,y])=>n(x)+" "+n(y));
-   return{z:P.z-q.r*.8,s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}" fill="${q.c}"/>`+
-    (hull.length>2&&pts.length>2?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="M${hull.join("L")}Z" fill="${q.hc}"/>`:"")+
-    `<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}" fill="none" stroke="${shade(q.c,-.35)}" stroke-width=".6"/>`}}
+   // Kinn und Kopf als eine Form: erst beide Umrisse (breiter), dann beide Flächen darüber, so bleibt nur der äußere Umriss
+   const J=cam(q.jaw),JR=q.jr*J.s;grow(J.x,J.y,JR);const oc=shade(q.c,-.35),cc=(x,y,r,a)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" ${a}/>`;
+   // äußere Tangenten zwischen Kopf- und Kinnkreis, damit der Übergang glatt ist
+   const dd=Math.hypot(J.x-P.x,J.y-P.y)||1e-6,ux=(J.x-P.x)/dd,uy=(J.y-P.y)/dd,c=Math.max(-1,Math.min(1,(R-JR)/dd)),sn=Math.sqrt(1-c*c),
+    k1=[ux*c-uy*sn,uy*c+ux*sn],k2=[ux*c+uy*sn,uy*c-ux*sn],
+    quad=`M${n(P.x+k1[0]*R)} ${n(P.y+k1[1]*R)}L${n(J.x+k1[0]*JR)} ${n(J.y+k1[1]*JR)}L${n(J.x+k2[0]*JR)} ${n(J.y+k2[1]*JR)}L${n(P.x+k2[0]*R)} ${n(P.y+k2[1]*R)}Z`,
+    shape=a=>cc(J.x,J.y,JR,a)+cc(P.x,P.y,R,a)+`<path d="${quad}" ${a}/>`;
+   return{z:P.z-q.r*.8,s:shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
+    (hull.length>2&&pts.length>2?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="M${hull.join("L")}Z" fill="${q.hc}"/>`:"")}}
   if(q.t==="b"){const P=cam(q.a),r=q.r*P.s;grow(P.x,P.y,r);return{z:P.z+(q.dz||0),s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(r)}" fill="${q.c}"${r>2.5?` stroke="${shade(q.c,-.35)}" stroke-width=".6"`:""}/>`+(r>5&&!q.flat?`<circle cx="${n(P.x-r*.3)}" cy="${n(P.y-r*.35)}" r="${n(r*.35)}" fill="${shade(q.c,.2)}" opacity=".6"/>`:"")}}
   const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2,r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
   if(Math.abs(r1-r2)<.6){const w=r1+r2,ol=w>3?`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${shade(q.c,-.35)}" stroke-width="${n(w+1.2)}" stroke-linecap="round"/>`:"";
@@ -121,8 +132,8 @@ function renderPrims(cam,prims){
  BOX=bx;it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
 function lastBox(){return BOX}
 // Farben der Bühne, umschaltbar für den Dunkelmodus (setStage("dark"))
-const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4"},
- dark:{wall:"#1c2238",floor:"#5c6480",grid:"#6c7490",label:"#eef0f8",halo:"#1c2238"}};
+const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8"},
+ dark:{wall:"#1c2238",floor:"#5c6480",grid:"#6c7490",label:"#eef0f8",halo:"#1c2238",shadow:"#0b0e1c",trail:"#dfe6ff"}};
 let ST=STAGES.light;function setStage(t){ST=STAGES[t]||STAGES.light}
 function floor(cam){const ls=[];for(let x=-3;x<=3.01;x+=.5){const a=cam(v3(x,0,-2.5)),b=cam(v3(x,0,5));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-2.5;z<=5.01;z+=.5){const a=cam(v3(-3,0,z)),b=cam(v3(3,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
  const hz=cam(cam.far).y;
@@ -533,15 +544,32 @@ EX.kiai={figs:[SOLO[0],{key:"m",place:OPK,col:CL.op,armor:true,weapon:"shinai"}]
 const CAMCACHE=new Map();
 function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));return CAMCACHE.get(c)}
 // bare: ohne Boden und Namensschilder (Vorschaubilder der Liste), 1 auch ohne Fußspuren, 2 mit Fußspuren. (Vorschaubilder der Liste). Blitz und Ausruf steuert die Pose (f, kv).
-function scene(ex,ci,p,kw,bare){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[];
- for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp},prims);
- let s=(bare?"":floor(cam))+(bare===1?"":fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join(""))+renderPrims(cam,prims);
+// t (Animationszeit, optional): zeichnet die Klingenspur der letzten Millisekunden
+function scene(ex,ci,p,kw,bare,t){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[],sh=[];
+ for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp,sh:bare?null:sh},prims);
+ const poly=q=>q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L");
+ let s=(bare?"":floor(cam))+(bare===1?"":fp.map(q=>`<path d="M${poly(q)}Z" fill="${q.c}" opacity=".8"/>`).join(""))+
+  sh.map(q=>`<path d="M${poly(q)}Z" fill="${ST.shadow}" opacity="${n(q.a*100)/100}"/>`).join("")+renderPrims(cam,prims);
+ if(t!=null)s+=trail(ex,cam,t);
  // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
  // Er sitzt am Monouchi (Treffpunkt der Klinge), nur bei Tsuki an der Spitze.
  const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(kw==="Tsuki!"?out.k.tip:out.k.mono);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
  if(!bare)for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
   const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#e0583a":ST.label}" stroke="${ST.halo}" stroke-width="3" paint-order="stroke">${o.label}</text>`}
  if(kw&&kw!=="#"&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
+ return s}
+// Klingenspur: Band zwischen Monouchi und Spitze über die letzten ~130 ms, sichtbar nur bei schneller Klinge
+// (also im Schlag), blasst nach hinten aus. Zeigt den Weg des Schlags (groß ausholen, Mittellinie, schräger Weg).
+const TRS=10,TRDT=13;
+// Monouchi und Spitze ohne die ganze Figur zu zeichnen (gleiche Rechnung wie in figure())
+function blade(p,o){const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2,d=V.norm(v3(p.dx,p.dy,p.dz)),B0=V.sub(v3(bx+p.lx,p.ly-(p.sq||0),bz+p.lz),V.mul(d,p.go||0)),
+ at=t=>toW(o.place,p,V.add(B0,V.mul(d,t))),bk=o.weapon==="bokuto";return[at(bk?.9:.97),at(bk?1.02:1.15)]}
+function trail(ex,cam,t){const fr=ex.fr,tot=fr.reduce((a,f)=>a+f.d,0);if(!tot)return"";let s="";
+ const smp=[];for(let i=0;i<=TRS;i++){const tt=((t-i*TRDT)%tot+tot)%tot,P=poseAt(fr,tt).p;smp.push(P)}
+ for(const o of ex.figs){if(!o.weapon)continue;const pts=smp.map(P=>blade(P[o.key],o));
+  for(let i=0;i<TRS;i++){const [m0,t0]=pts[i],[m1,t1]=pts[i+1],v=V.len(V.sub(t0,t1))/(TRDT/1000);
+   if(v>45)break;const a=Math.min(1,Math.max(0,(v-6)/8))*.7*(1-i/TRS);if(a<.02)continue;
+   const q=[m0,t0,t1,m1].map(cam);s+=`<path d="M${q.map(P=>n(P.x)+" "+n(P.y)).join("L")}Z" fill="${ST.trail}" opacity="${n(a*100)/100}"/>`}}
  return s}
 // Prüfungsform Kihon 1 und 2 mit Reihō, wie bei Nihon Kendo Kata (Quelle: Kaminarikan, „Bokuto ni yoru Kendo
 // Kihon-waza Keiko-ho“: neun Schritte Abstand, drei Schritte vor auf Issoku-ittō, nach jeder Form fünf Schritte zurück).
