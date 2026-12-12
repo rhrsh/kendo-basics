@@ -15,6 +15,10 @@ const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.3
 // so kann sie sich auf der Stelle umdrehen (Uchikomi) oder nach einem Schritt zum Partner wenden (Kihon 5).
 function toW(place,p,q){const py=place.yaw,c0=Math.cos(py),s0=Math.sin(py),ox=p.ox||0,oz=p.oz||0,yaw=py+(p.yaw||0),cs=Math.cos(yaw),sn=Math.sin(yaw);
  return v3(place.x+ox*c0+oz*s0+q.x*cs+q.z*sn,q.y,place.z-ox*s0+oz*c0-q.x*sn+q.z*cs)}
+// Schwertrichtung. tn (Te-no-uchi, 0…1, setzt poseAt kurz nach dem Treffer): die Hände drücken zusammen,
+// die Klinge federt um bis zu 4° nach oben und kommt zurück. Im Treffer selbst ist tn 0, der Treffpunkt bleibt gleich.
+function bdir(p){const d=V.norm(v3(p.dx,p.dy,p.dz)),tn=p.tn||0;if(tn<.001)return d;
+ const up=V.sub(v3(0,1,0),V.mul(d,d.y)),l=V.len(up);if(l<.05)return d;const a=.07*tn;return V.norm(V.add(V.mul(d,Math.cos(a)),V.mul(up,Math.sin(a)/l)))}
 function figure(p,o,prims){
  const W=q=>toW(o.place,p,q),col=o.col;
  const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2;
@@ -78,15 +82,21 @@ function figure(p,o,prims){
  // ol: linke Hand lässt los und hängt seitlich. go: Schwert rutscht entlang seiner Achse um go zurück, der Bezugspunkt
  // (lx/ly/lz) liegt dann am Schwert bei go (z. B. am Tsuba): Bokuto in der rechten Hand (go ≈ 0,27, ol 1) oder an der
  // linken Hüfte (Taitō: Griff zeigt nach vorne, Klinge nach hinten, go ≈ 0,27, oh 1).
- const d=V.norm(v3(p.dx,p.dy,p.dz)),Lr=v3(bx+p.lx,p.ly-sq,bz+p.lz),B0=V.sub(Lr,V.mul(d,p.go||0)),at=t=>V.add(B0,V.mul(d,t)),
+ const d=bdir(p),Lr=v3(bx+p.lx,p.ly-sq,bz+p.lz),B0=V.sub(Lr,V.mul(d,p.go||0)),at=t=>V.add(B0,V.mul(d,t)),
   R=lerp(at(.24),U(v3(bx+.24,.8,bz+.04)),p.oh||0),L=lerp(Lr,U(v3(bx-.24,.8,bz+.04)),p.ol||0);
  if(o.weapon==="bokuto"){seg(at(-.03),at(.27),.017,CL.bok);ball(at(.28),.03,CL.tsuba);seg(at(.29),at(1.02),.016,CL.bok,.012);}
  else if(o.weapon){seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(.86),at(.89),.02,CL.tsuka);seg(at(1.03),at(1.15),.016,CL.tsuka);}
  for(const [S,Hd,sx] of [[U(v3(bx-.19,1.42,bz)),L,-1],[U(v3(bx+.19,1.42,bz)),R,1]]){
   const E=ik3(S,Hd,ARM,ARM,v3(sx,-1,-.2));
   seg(S,E,.055,col.gi);
-  if(o.armor){seg(E,Hd,.055,CL.kote,.05);seg(V.add(E,V.mul(V.sub(Hd,E),.3)),V.add(E,V.mul(V.sub(Hd,E),.5)),.065,CL.cuff);ball(Hd,.058,CL.kote)}
-  else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),Hd,.035,CL.skin);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);ball(Hd,.042,CL.skin)}
+  // Faust: umfasst den Griff (links am Ende, rechts direkt unter dem Tsuba), länglich entlang der Klinge. Beim Te-no-uchi wird sie kurz etwas kleiner (zusammendrücken).
+  const held=sx<0?(p.ol||0)<.5:(p.oh||0)<.5,fr=(o.armor?.052:.037)*(1-.12*(p.tn||0)),fc=o.armor?CL.kote:CL.skin;
+  const fist=()=>{if(!held||!o.weapon){ball(Hd,o.armor?.058:.042,fc);return}
+   const back=V.norm(V.sub(V.sub(Hd,E),V.mul(d,V.dot(V.sub(Hd,E),d)))),ctr=V.add(Hd,V.mul(back,-.004));
+   // dz: die Faust liegt immer vor dem Griff, den sie umschließt
+   prims.push({t:"s",a:W(V.sub(ctr,V.mul(d,.04))),b:W(V.add(ctr,V.mul(d,.04))),r:fr,r2:fr,c:fc,dz:-.06})};
+  if(o.armor){seg(E,Hd,.055,CL.kote,.05);seg(V.add(E,V.mul(V.sub(Hd,E),.3)),V.add(E,V.mul(V.sub(Hd,E),.5)),.065,CL.cuff);fist()}
+  else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),Hd,.035,CL.skin);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);fist()}
  }
  // Zusätzliche Punkte für Prüfwerkzeuge (tools/check-animations.js): Schultern, Hände, Hüften, Knöchel, Kopfmitte, Klingenanfang
  const legs=[[.09,p.rfx+.02,p.rf],[-.09,p.lfx-.02,p.lf]].map(([hx,fx,fz])=>({hip:W(v3(bx+hx,hy,bz)),ank:W(v3(fx,.27,fz))}));
@@ -122,7 +132,7 @@ function renderPrims(cam,prims){
    return{z:P.z-q.r*.8,s:shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
     (hull.length>2&&pts.length>2?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="M${hull.join("L")}Z" fill="${q.hc}"/>`:"")}}
   if(q.t==="b"){const P=cam(q.a),r=q.r*P.s;grow(P.x,P.y,r);return{z:P.z+(q.dz||0),s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(r)}" fill="${q.c}"${r>2.5?` stroke="${shade(q.c,-.35)}" stroke-width=".6"`:""}/>`+(r>5&&!q.flat?`<circle cx="${n(P.x-r*.3)}" cy="${n(P.y-r*.35)}" r="${n(r*.35)}" fill="${shade(q.c,.2)}" opacity=".6"/>`:"")}}
-  const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2,r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
+  const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2+(q.dz||0),r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
   if(Math.abs(r1-r2)<.6){const w=r1+r2,ol=w>3?`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${shade(q.c,-.35)}" stroke-width="${n(w+1.2)}" stroke-linecap="round"/>`:"";
    const g=Math.atan2(B.y-A.y,B.x-A.x),ox=Math.sin(g)*w*.22,oy=-Math.cos(g)*w*.22,sg=oy<0?1:-1;
    const hl=w>5?`<path d="M${n(A.x+sg*ox)} ${n(A.y+sg*oy)}L${n(B.x+sg*ox)} ${n(B.y+sg*oy)}" stroke="${shade(q.c,.18)}" stroke-width="${n(w*.3)}" stroke-linecap="round" opacity=".7"/>`:"";
@@ -209,8 +219,12 @@ function slopes(fr){if(fr._sl)return fr._sl;const n=fr.length,D=[0],S=[0],V=new 
   const v0=fr[i-1].ki&&!fr[i-1].w||fr[i-1].d<=1&&i>1?0:V[i-1],c=x=>Math.max(0,Math.min(3,x));sl[i]=[c(v0*T/d),c(V[i]*T/d)]}
  return fr._sl=sl}
 const herm=(t,m0,m1)=>(t*t*t-2*t*t+t)*m0+(-2*t*t*t+3*t*t)+(t*t*t-t*t)*m1;
+// Te-no-uchi: in den ersten TND ms nach einem Schlag (bei kürzerem Folgeabschnitt in dessen Dauer, ab 60 ms) (nicht bei Tsuki und Kiai) steigt tn von 0 auf 1 und fällt wieder
+const TND=160;
 function poseAt(fr,t){const tot=fr.reduce((s,f)=>s+f.d,0);let tm=t%tot,ci=1,kw="";
- for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d)return{p:mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w||!!fr[i].ki,!!fr[i].ki,slopes(fr)[i]),c:ci,kw,seg:i};tm-=fr[i].d}
+ for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d){let p=mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w||!!fr[i].ki,!!fr[i].ki,slopes(fr)[i]);
+  const pk=fr[i-1].ki;const T=Math.min(TND,fr[i].d);if(pk&&pk!=="Tsuki!"&&pk!=="Yaaa!"&&!fr[i].ki&&tm<T&&T>=60&&p.k)p={...p,k:{...p.k,tn:Math.sin(Math.PI*tm/T)**2}};
+  return{p,c:ci,kw,seg:i}}tm-=fr[i].d}
  return{p:fr[fr.length-1].p,c:ci,kw}}
 const ME={x:0,z:0,yaw:0};
 const UP={lx:0,ly:1.78,lz:.08,dx:0,dy:.72,dz:-.69};
@@ -562,7 +576,7 @@ function scene(ex,ci,p,kw,bare,t){const cam=getCam(ex.cams[ci][1]),prims=[],out=
 // (also im Schlag), blasst nach hinten aus. Zeigt den Weg des Schlags (groß ausholen, Mittellinie, schräger Weg).
 const TRS=10,TRDT=13;
 // Monouchi und Spitze ohne die ganze Figur zu zeichnen (gleiche Rechnung wie in figure())
-function blade(p,o){const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2,d=V.norm(v3(p.dx,p.dy,p.dz)),B0=V.sub(v3(bx+p.lx,p.ly-(p.sq||0),bz+p.lz),V.mul(d,p.go||0)),
+function blade(p,o){const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2,d=bdir(p),B0=V.sub(v3(bx+p.lx,p.ly-(p.sq||0),bz+p.lz),V.mul(d,p.go||0)),
  at=t=>toW(o.place,p,V.add(B0,V.mul(d,t))),bk=o.weapon==="bokuto";return[at(bk?.9:.97),at(bk?1.02:1.15)]}
 function trail(ex,cam,t){const fr=ex.fr,tot=fr.reduce((a,f)=>a+f.d,0);if(!tot)return"";let s="";
  const smp=[];for(let i=0;i<=TRS;i++){const tt=((t-i*TRDT)%tot+tot)%tot,P=poseAt(fr,tt).p;smp.push(P)}
