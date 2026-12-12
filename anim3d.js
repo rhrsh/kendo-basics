@@ -591,7 +591,7 @@ function trail(ex,cam,t){const fr=ex.fr,tot=fr.reduce((a,f)=>a+f.d,0);if(!tot)re
 // Beide Figuren machen den Rahmen gleichzeitig (gleiche Patches, gespiegelt über ihren Platz). Jede steht am Anfang
 // KD weiter hinten (oz), so liegen etwa 4,5 m zwischen ihnen. Für die Formen wird auf oz 0 umgerechnet.
 const KD=1.35;
-const SAGR={lx:.24,ly:.88,lz:.1,dx:0,dy:-.966,dz:.259,go:.27,ol:1,oh:0}; // Sagetō: Bokuto hängt in der rechten Faust (direkt über dem Gummiring), fast senkrecht (15° nach vorne), Spitze etwa 15 cm über dem Boden
+const SAGR={lx:.24,ly:.87,lz:.1,dx:0,dy:-1,dz:0,go:.27,ol:1,oh:0}; // Sagetō: Bokuto hängt senkrecht in der rechten Faust (direkt über dem Gummiring), Hand etwas angehoben, Spitze etwa 12 cm über dem Boden
 const KTRANS={lx:-.04,ly:1.0,lz:.3,dx:-.92,dy:-.15,dz:-.36,go:.27,ol:0,oh:0};      // vor dem Bauch: linke Hand übernimmt
 const TAITO={lx:-.24,ly:.93,lz:.1,dx:-.3,dy:-.2,dz:-.93,go:.27,ol:0,oh:1};       // linke Hüfte, Griff nach vorne
 const DRAW0={...TAITO,oh:0};                                                     // rechte Hand am Griff
