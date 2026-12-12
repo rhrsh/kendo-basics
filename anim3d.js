@@ -61,7 +61,7 @@ function figure(p,o,prims){
  }
  // Zusätzliche Punkte für Prüfwerkzeuge (tools/check-animations.js): Schultern, Hände, Hüften, Knöchel, Kopfmitte, Klingenanfang
  const legs=[[.09,p.rfx+.02,p.rf],[-.09,p.lfx-.02,p.lf]].map(([hx,fx,fz])=>({hip:W(v3(bx+hx,hy,bz)),ank:W(v3(fx,.27,fz))}));
- return{tip:W(at(o.weapon==="bokuto"?1.02:1.15)),R:W(R),head:W(U(v3(bx,1.85,bz))),headC:W(U(v3(bx,1.6,bz+.02))),
+ return{tip:W(at(o.weapon==="bokuto"?1.02:1.15)),mono:W(at(o.weapon==="bokuto"?.9:.97)),R:W(R),head:W(U(v3(bx,1.85,bz))),headC:W(U(v3(bx,1.6,bz+.02))),
   L:W(L),Sl:W(U(v3(bx-.19,1.42,bz))),Sr:W(U(v3(bx+.19,1.42,bz))),legs,blade0:W(at(.3)),chest:W(U(v3(bx,1.25,bz))),belly:W(U(v3(bx,1.0,bz)))};
 }
 // BOX: Bildausschnitt aller Figurenteile der letzten Szene [x0,y0,x1,y1], z. B. für Vorschaubilder
@@ -228,10 +228,11 @@ EX.naname={prints:true,figs:SOLO,cams:[["Schräg von vorne",C(v3(2.0,2.2,2.6),v3
  [200,{...NCL,...NL,kv:1},"Schlag nach rechts, linker Fuß vorne","#"],[450,{},""],
  [600,{...reach(KH),kv:0},"Chūdan-no-kamae"],[600,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Rechter Fuß wieder vorne"],[400,{},""]])};
 // Sayu with partner
-const OPs={x:0,z:1.75,yaw:Math.PI};
+const OPs={x:0,z:1.75,yaw:Math.PI},MU=.18;
 const OPP={...B,...reach({lx:.05,ly:.95,lz:.25,dx:.35,dy:-.55,dz:.75})};
 const HL={lx:0,ly:1.3,lz:.42};
-const sA=aim(v3(.11,1.63,1.69),HL,1.15,{f:1,kv:1}),sB=aim(v3(-.11,1.63,1.69),HL,1.15,{f:1,kv:1}),sAL=lunge(sA),sBL=lunge(sB);
+// Treffer mit dem Monouchi (oberes Viertel der Klinge), nicht mit der Spitze: Zielpunkt liegt MU (Shinai) bzw. MB (Bokuto) vor der Spitze
+const sA=aim(v3(.11,1.63,1.69),HL,1.15-MU,{f:1,kv:1}),sB=aim(v3(-.11,1.63,1.69),HL,1.15-MU,{f:1,kv:1}),sAL=lunge(sA),sBL=lunge(sB);
 EX.sayu={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}],cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Hinter dem Partner",C(v3(-1.85,2.05,3.5),v3(0,1.15,.85),330)]],
  fr:seq({k:B,m:OPP},[
  [650,{k:UP},"Ausholen: Shinai gerade über den Kopf"],
@@ -252,21 +253,22 @@ const M0={...B};
 const mMen={dx:.32,dy:.12,dz:.94},mKote={dx:0,dy:.58,dz:.81},mDo={...UP},mTsuki=(({dx,dy,dz,lx,ly,lz})=>({dx,dy,dz,lx,ly,lz}))(reach({...B,dx:.28,dy:.02,dz:.96}));
 // Ziel am Partner: Punkt q relativ zur Körpermitte des Partners, auch wenn er einen Schritt zurück steht
 const mAt=(mp,q)=>mWorld(mp,v3(q.x,q.y,q.z+(mp.rf+mp.lf)/2-(B.rf+B.lf)/2));
-const BL=.97;
-const kMen=aim(mAt(M0,v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
-const kKote=(()=>{const r=mR({...M0,...mKote});return aim(v3(r.x,r.y+.02,r.z+.05),{lx:0,ly:1.2,lz:.45},BL,{f:1,kv:1})})();
+const BL=.97,MB=.12;
+const kMen=aim(mAt(M0,v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL-MB,{f:1,kv:1});
+const kKote=(()=>{const r=mR({...M0,...mKote});return aim(v3(r.x,r.y+.02,r.z+.05),{lx:0,ly:1.2,lz:.45},BL-MB,{f:1,kv:1})})();
 // Dō: Schlag schräg von oben, Hände auf Brusthöhe und etwas rechts, Spitze tiefer auf der rechten Körperseite des Partners
-const kDo=aim(mAt({...M0,...mDo},v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL,{f:1,kv:1});
+const kDo=aim(mAt({...M0,...mDo},v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL-MB,{f:1,kv:1});
 // Tsuki: Motodachi weicht im selben Moment einen Schritt zurück, Kakarite stößt entsprechend weiter vor
 const mStep={rf:B.rf-.3,lf:B.lf-.3},mStepT={rf:B.rf-.17,lf:B.lf-.17};
 const kTsuki=aim(mAt({...M0,...mTsuki,...mStepT},v3(0,1.45,.1)),{lx:0,ly:1.2,lz:.66},BL+.02,{f:1,kv:1});
 const back={k:{...B},m:{...M0}},kTsL=lunge(kTsuki);
 // Nach jedem Treffer (Quelle: Bokuto ni yoru Kendo Kihon-waza Keiko-ho): Kakarite geht einen kleinen Schritt zurück
 // in Chūdan und zeigt Zanshin, dann einen weiteren Schritt zurück auf den Ausgangsplatz.
-const zan=h=>({...B,rf:h.rf-.15,lf:h.lf-.15,f:0,kv:0});
+// Kleiner Schritt zurück: um den tieferen Monouchi-Treffer (MB) weiter, damit die Bokuto in Chūdan frei sind
+const ZS=.15+MB,zan=h=>({...B,rf:h.rf-ZS,lf:h.lf-ZS,f:0,kv:0});
 const UPM={lx:0,ly:1.72,lz:.12,dx:0,dy:.8,dz:-.6},UPK={lx:0,ly:1.45,lz:.25,dx:0,dy:.95,dz:-.1};
 // Erst mit dem Fuß zurück (Spitze bleibt oben, Wegpunkt), dann in Chūdan, sonst fährt die Klinge durch den Kopf des Partners
-const off=h=>({rf:h.rf-.15,lf:h.lf-.15,f:0,kv:0});
+const off=h=>({rf:h.rf-ZS,lf:h.lf-ZS,f:0,kv:0});
 const zanStep=(h,m)=>[[220,{k:off(h)},"","",1],[330,{k:zan(h),m},"Kleiner Schritt zurück in Chūdan: Zanshin"]];
 const tech=(open,openCap,raise,hit,cap,ki)=>[
  [550,{m:open},openCap],...(raise?[[500,{k:raise},"Kakarite holt aus"]]:[]),
@@ -285,7 +287,7 @@ const FORM1=seq({k:B,m:M0},F1S);
 // Kihon 2: Kote, dann Men. Motodachi öffnet Kote (Spitze hoch), geht nach dem Kote-Treffer einen Schritt zurück
 // und öffnet dabei Men (Spitze leicht nach rechts). Kakarite setzt mit einem weiteren Schritt nach.
 const mBack={...mStep,...mMen};
-const kMen2=aim(mAt({...M0,...mBack},v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
+const kMen2=aim(mAt({...M0,...mBack},v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL-MB,{f:1,kv:1});
 const kKoL=lunge(kKote),kM2L=lunge(kMen2),z2=zan(kM2L.end),mid={rf:(z2.rf+B.rf)/2,lf:(z2.lf+B.lf)/2};
 const F2S=[
  [550,{m:mKote},"Motodachi öffnet Kote: Spitze leicht hoch"],[450,{k:UPK},"Kakarite holt aus"],
@@ -389,20 +391,20 @@ const FORM3=seq({k:B,m:M0},[
 // nach unten, Motodachi hebt als Reaktion die Arme über den Kopf. Kakarite geht einen Schritt gerade zurück und schlägt
 // dabei den rechten Dō, dann kleiner Schritt zurück (Zanshin). Beide gehen einen Schritt zurück in Chūdan.
 const K4S=.3,K4M=.24;
-const k4Block={...kMen,lx:0,ly:1.42,lz:.36,dx:0,dy:.32,dz:.95,f:0,kv:1};
+const k4Block={...kMen,rf:kMen.rf-MB,lf:kMen.lf-MB,lx:0,ly:1.42,lz:.36,dx:0,dy:.32,dz:.95,f:0,kv:1};
 const m4Block={lx:-.04,ly:1.42,lz:.3,dx:.3,dy:.78,dz:.55};
 const k4BL=lunge(k4Block);
-const k4Tsu={lx:0,ly:1.04,lz:.24,dx:.36,dy:.66,dz:.66,rf:kMen.rf+K4S,lf:kMen.lf+K4S,kv:0};
+const k4Tsu={lx:0,ly:1.04,lz:.24,dx:.36,dy:.66,dz:.66,rf:kMen.rf-MB+K4S,lf:kMen.lf-MB+K4S,kv:0};
 const m4Tsu={lx:0,ly:1.04,lz:.24,dx:.36,dy:.66,dz:.66,rf:.15+K4M,lf:-.2+K4M};
 const m4Up={...UP,rf:.15+K4M,lf:-.2+K4M};
-const k4Do=aim(mAt(m4Up,v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL,{f:1,kv:1});
+const k4Do=aim(mAt(m4Up,v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL-MB,{f:1,kv:1});
 const FORM4=seq({k:B,m:M0},[
  [500,{k:UPM},"Kakarite holt aus"],
  [440,{k:k4BL.hit,m:m4Block},"Men! Motodachi fängt den Schlag ab, die Arme beider etwa auf Schulterhöhe","Men!"],[180,{k:{rf:k4BL.end.rf,lf:k4BL.end.lf}},"Linker Fuß zieht nach"],[150,{},""],
  [650,{k:k4Tsu,m:m4Tsu},"Beide gehen einen halben Schritt vor und senken die Hände: Tsubazeriai"],[300,{},""],
  [350,{k:{ly:.94,lz:.22}},"Kakarite drückt die Hände des Partners nach unten"],
  [380,{m:m4Up,k:{...UPK,lf:k4Do.lf+.05}},"Motodachi hebt die Arme über den Kopf, Kakarite holt aus und tritt mit links zurück","",1],
- [140,{k:{lx:.06,ly:1.5,lz:.25,dx:.55,dy:.75,dz:-.35}},"","",1],
+ [140,{k:{lx:.06,ly:1.5,lz:.25,dx:.6,dy:.75,dz:-.25}},"","",1],
  [360,{k:k4Do},"Dō! Schlag mit dem Schritt gerade zurück","Dō!"],[350,{k:{f:0}},""],
  ...zanStep(k4Do,{...M0,rf:.15+K4M,lf:-.2+K4M}),[500,{},""],
  [850,back,"Beide gehen einen Schritt zurück in Chūdan auf den Ausgangsplatz"],[300,{},""]]);
@@ -411,7 +413,7 @@ const FORM4=seq({k:B,m:M0},[
 // beide gehen einen Schritt zurück in Chūdan (Kakarite mit Zanshin) und kehren im Bogen auf die Ausgangsplätze zurück.
 const K5X=.45,K5SM=.6;
 const m5Men=aim(v3(0,1.71,1.9),{lx:0,ly:1.32,lz:.5},BL);
-const k5Do=(()=>{const T=mAt({...M0,...m5Men},v3(.21,1.12,.07)),a=aim(v3(T.x-K5X,T.y,T.z),{lx:.06,ly:1.32,lz:.4},BL,{f:1,kv:1});return{...a,rfx:.1+K5X,lfx:-.1+K5X}})();
+const k5Do=(()=>{const T=mAt({...M0,...m5Men},v3(.21,1.12,.07)),a=aim(v3(T.x-K5X,T.y,T.z),{lx:.06,ly:1.32,lz:.4},BL-MB,{f:1,kv:1});return{...a,rfx:.1+K5X,lfx:-.1+K5X}})();
 // Gleicher Ort, aber über ox/oz statt über die Füße (zum Drehen auf der Stelle) und zurück
 const k5ToO=p=>{const c=Math.cos(p.yaw||0),s=Math.sin(p.yaw||0),x=(p.rfx+p.lfx)/2,z=(p.rf+p.lf)/2+.025;
  return{ox:(p.ox||0)+x*c+z*s,oz:(p.oz||0)-x*s+z*c,rf:.15,lf:-.2,rfx:.1,lfx:-.1}};
@@ -423,7 +425,7 @@ const kO={...kAfter,...k5ToO(kAfter)},mO={...mAfter,...k5ToO(mAfter)};
 // Beim Drehen bleibt die Spitze tief (die beiden stehen nah), erst mit dem Schritt zurück kommt Chūdan
 const K5LOW=reach({lx:0,ly:.92,lz:.28,dx:0,dy:-.62,dz:.78});
 const kTurn={...kO,...K5LOW,yaw:K5YAW,f:0,kv:0},mTurn={...mO,...K5LOW,yaw:K5YAW};
-const kBack={...kTurn,...KH,rf:-.2,lf:-.55},mBack5={...mTurn,...KH,rf:-.2,lf:-.55};
+const kBack={...kTurn,...KH,rf:-.2-MB,lf:-.55-MB},mBack5={...mTurn,...KH,rf:-.2-MB,lf:-.55-MB};
 const FORM5=seq({k:B,m:M0},[
  [600,{},"Beide in Chūdan-no-kamae"],
  [500,{m:UPM},"Motodachi holt zum Men aus"],
@@ -464,7 +466,7 @@ EX.sonkyo={figs:SOLO,cams:[["Von der Seite",camSide],["Von vorne",camFrontS]],fr
 EX.suri={prints:true,figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camFeet]],fr:solo(OKURI1)};
 // Ki-ken-tai-itchi: Ruf, Schlag und Aufstampfen des rechten Fußes im selben Moment
 // Ziel: vordere Oberseite des Men (Kopfmitte des Partners bei z ≈ 1,73, y 1,6, Radius 0,13)
-const kM=aim(v3(0,1.68,1.6),{lx:0,ly:1.32,lz:.45},1.15,{f:1,kv:1}),kML=lunge(kM);
+const kM=aim(v3(0,1.68,1.6),{lx:0,ly:1.32,lz:.45},1.15-MU,{f:1,kv:1}),kML=lunge(kM);
 EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}],
  cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Von der Seite",C(v3(3.4,1.5,.9),v3(0,1.0,.9),330)]],
  fr:seq({k:B,m:OPP},[
@@ -490,7 +492,8 @@ function scene(ex,ci,p,kw,bare){const cam=getCam(ex.cams[ci][1]),prims=[],out={}
  for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp},prims);
  let s=(bare?"":floor(cam))+(bare===1?"":fp.map(q=>`<path d="M${q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${q.c}" opacity=".8"/>`).join(""))+renderPrims(cam,prims);
  // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
- const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(out.k.tip);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
+ // Er sitzt am Monouchi (Treffpunkt der Klinge), nur bei Tsuki an der Spitze.
+ const fk=Math.max(0,(p.k.f-.9)/.1);if(fk>.02){const T=cam(kw==="Tsuki!"?out.k.tip:out.k.mono);s+=`<circle cx="${n(T.x)}" cy="${n(T.y)}" r="${n(5+10*fk)}" fill="#ffd23f" opacity="${n(.75*fk)}"/>`}
  if(!bare)for(const o of ex.figs)if(o.label){const h=cam(out[o.key].head),on=ex.hl===o.key;
   const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#e0583a":ST.label}" stroke="${ST.halo}" stroke-width="3" paint-order="stroke">${o.label}</text>`}
  if(kw&&kw!=="#"&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
