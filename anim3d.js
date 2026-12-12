@@ -328,9 +328,10 @@ const kMen=aim(mAt(M0,v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL-MB,{f:1,kv:1});
 const kKote=(()=>{const r=mR({...M0,...mKote});return aim(v3(r.x,r.y+.02,r.z+.05),{lx:0,ly:1.2,lz:.45},BL-MB,{f:1,kv:1})})();
 // Dō: Schlag schräg von oben, Hände auf Brusthöhe und etwas rechts, Spitze tiefer auf der rechten Körperseite des Partners
 const kDo=aim(mAt({...M0,...mDo},v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL-MB,{f:1,kv:1});
-// Tsuki: Motodachi weicht im selben Moment einen Schritt zurück, Kakarite stößt entsprechend weiter vor
-const mStep={rf:B.rf-.3,lf:B.lf-.3},mStepT={rf:B.rf-.17,lf:B.lf-.17};
-const kTsuki=aim(mAt({...M0,...mTsuki,...mStepT},v3(0,1.45,.1)),{lx:0,ly:1.2,lz:.66},BL+.02,{f:1,kv:1});
+// Tsuki: Motodachi weicht im selben Moment einen ganzen Schritt zurück, Kakarite stößt entsprechend weiter vor.
+// Die Spitze bleibt TSG vor der Kehle stehen: Im Kihon wird die Kehle nicht wirklich getroffen.
+const TSG=.1,mStep={rf:B.rf-.3,lf:B.lf-.3},mStepT=mStep;
+const kTsuki=aim(mAt({...M0,...mTsuki,...mStepT},v3(0,1.45,.1+TSG)),{lx:0,ly:1.2,lz:.66},BL+.02,{f:0,kv:1}); // kein Trefferblitz: die Spitze bleibt vor der Kehle
 const back={k:{...B},m:{...M0}},kTsL=lunge(kTsuki);
 // Nach jedem Treffer (Quelle: Bokuto ni yoru Kendo Kihon-waza Keiko-ho): Kakarite geht einen kleinen Schritt zurück
 // in Chūdan und zeigt Zanshin, dann einen weiteren Schritt zurück auf den Ausgangsplatz.
