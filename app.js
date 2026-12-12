@@ -247,7 +247,7 @@ function tick(now){if(!act)return;
   if(ki&&act.fired!==key&&!act.paused&&(!tts||rest<=350)){act.fired=key;hit(ki,rest)}
   if(act.showAt&&now>=act.showAt){act.word=act.pend;act.showAt=0}
   // Zahlwörter nur auf der Karte „Zählen bis zehn“ anzeigen, bei gezählten Übungen sonst gar kein Wort im Bild
-  act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?(act.showCount?act.word:""):r.kw)}catch(e){console.error(e);stop();return}
+  act.svg.innerHTML=scene(act.ex,act.ci,r.p,act.z?(act.showCount?act.word:""):r.kw,0,tm)}catch(e){console.error(e);stop();return}
  act.raf=requestAnimationFrame(tick)}
 function stop(){if(act){cancelAnimationFrame(act.raf);act=null}stopBuf()}
 // Knopf in der Animation: Zählen (bei Übungen mit z) bzw. Ruf beim Schlag („Men!“ …) mitsprechen, standardmäßig aus, gilt für alle Übungen
