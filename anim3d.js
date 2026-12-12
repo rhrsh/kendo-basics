@@ -158,15 +158,26 @@ const C=(e,t,f)=>({e,t,f});
 const SOLO=[{key:"k",place:ME,col:CL.me,armor:true,weapon:"shinai"}];
 const camSide=C(v3(2.5,1.5,.3),v3(0,.75,.35),330),camBack=C(v3(1.4,1.9,-2.1),v3(0,1.05,.6),330),camFeet=C(v3(1.4,2.7,-1.6),v3(0,.35,.45),360),camFrontS=C(v3(-1.3,1.7,3.0),v3(0,1.0,.4),330);
 const B=BASE;
-function solo(steps){return seq({k:B},steps.map(([d,pt,c,ki,w])=>[d,{k:pt},c,ki,w]))}
+function solo(steps,base){return seq({k:base||B},steps.map(([d,pt,c,ki,w])=>[d,{k:pt},c,ki,w]))}
 const EX={};
-EX.okuri={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von der Seite",camSide]],fr:solo([
- [380,{rf:.45},"Rechter Fuß gleitet vor"],[250,{lf:.1},"Linker zieht sofort nach"],[500,{},"Grundstellung"],
- [380,{lf:-.2},"Linker Fuß gleitet zurück"],[250,{rf:.15},"Rechter zieht nach"],[600,{},"Grundstellung"]])};
-// Geprüft wird nur vorwärts: zwei Schritte, kurz halten, dann Schnitt zurück an den Start (kein Rückwärtsgehen)
-EX.ayumi={prints:true,figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camFeet]],fr:solo([
- [500,{lf:.45,lh:0,rh:1},"Linker Fuß geht am rechten vorbei"],[500,{rf:.8,rh:0,lh:1},"Rechter geht vorbei, wieder Kamae"],[900,{},"Halten"],
- [1,{rf:.15,lf:-.2,rh:0,lh:1},"Zurück an den Start"],[500,{},"Grundstellung"]])};
+// Ein Schritt vor und zurück (Suri-ashi, Basics)
+const OKURI1=[[380,{rf:.45},"Rechter Fuß gleitet vor"],[250,{lf:.1},"Linker zieht sofort nach"],[500,{},"Grundstellung"],
+ [380,{lf:-.2},"Linker Fuß gleitet zurück"],[250,{rf:.15},"Rechter zieht nach"],[600,{},"Grundstellung"]];
+// Prüfung: eine Bahn. Die Figur startet um die halbe Strecke versetzt (oz), damit die Bahn mittig im Bild liegt.
+// Kameras weiter weg als sonst, damit die ganze Bahn ins Bild passt.
+const camLaneSide=C(v3(4.4,1.6,0),v3(0,.6,0),330),camLaneBack=C(v3(1.6,2.9,-3.4),v3(0,.3,0),330);
+const OKN=5,OKS=.3,OKD=OKN*OKS;
+function okLane(){const o=[[400,{},"Chūdan-no-kamae"]];for(let i=1;i<=OKN;i++)o.push([300,{rf:.15+i*OKS},i===1?"Okuri-ashi vorwärts: rechter Fuß gleitet vor":""],[220,{lf:-.2+i*OKS},i===1?"Linker zieht sofort nach":""]);
+ o.push([500,{},"Halten"]);for(let i=OKN-1;i>=0;i--)o.push([300,{lf:-.2+i*OKS},i===OKN-1?"Rückwärts: linker Fuß gleitet zurück":""],[220,{rf:.15+i*OKS},i===OKN-1?"Rechter zieht nach":""]);
+ o.push([500,{},"Grundstellung"]);return o}
+EX.okuri={prints:true,figs:SOLO,cams:[["Von der Seite",camLaneSide],["Schräg von hinten",camLaneBack]],fr:solo(okLane(),{...B,oz:-OKD/2})};
+// Geprüft wird nur vorwärts: eine Bahn mit sechs Schritten, kurz halten, dann Schnitt zurück an den Start (kein Rückwärtsgehen)
+const AYN=6,AYS=.35;
+function ayLane(){const o=[[400,{},"Chūdan-no-kamae"]];let r=.15,l=-.2;
+ for(let i=0;i<AYN;i++){const left=i%2===0;if(left){l=r+AYS;o.push([500,{lf:l,lh:0,rh:1},i?"":"Linker Fuß geht am rechten vorbei"])}else{r=l+AYS;o.push([500,{rf:r,rh:0,lh:1},i===1?"Rechter geht vorbei":""])}}
+ o.push([700,{},"Halten, wieder im Kamae (rechter Fuß vorne)"],[1,{rf:.15,lf:-.2,rh:0,lh:1},"Zurück an den Start"],[300,{},""]);return o}
+const AYD=(AYN)*AYS;
+EX.ayumi={prints:true,figs:SOLO,cams:[["Von der Seite",camLaneSide],["Schräg von hinten",camLaneBack]],fr:solo(ayLane(),{...B,oz:-AYD/2})};
 EX.hiraki={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von vorne",camFrontS]],fr:solo([
  [500,{rfx:.42,rf:.42},"Rechter Fuß schräg nach rechts vorne"],[400,{lfx:.24,lf:.1,yaw:-.5},"Linker zieht nach, Körper dreht zur Mitte"],[500,{},""],
  [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"],
@@ -442,7 +453,7 @@ EX.sonkyo={figs:SOLO,cams:[["Von der Seite",camSide],["Von vorne",camFrontS]],fr
  [1400,{},"Sonkyo halten, Spitze zeigt weiter auf den Partner"],
  [1300,{...B},"Aufstehen in Chūdan-no-kamae"],[700,{},""]])};
 // Suri-ashi: gleitende Füße, linke Ferse leicht angehoben (Ansicht von der Seite)
-EX.suri={...EX.okuri,cams:[EX.okuri.cams[1],EX.okuri.cams[0]]};
+EX.suri={prints:true,figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camFeet]],fr:solo(OKURI1)};
 // Ki-ken-tai-itchi: Ruf, Schlag und Aufstampfen des rechten Fußes im selben Moment
 // Ziel: vordere Oberseite des Men (Kopfmitte des Partners bei z ≈ 1,73, y 1,6, Radius 0,13)
 const kM=aim(v3(0,1.68,1.6),{lx:0,ly:1.32,lz:.45},1.15,{f:1,kv:1}),kML=lunge(kM);
