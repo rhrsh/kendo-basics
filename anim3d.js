@@ -122,15 +122,17 @@ function stepFeet(q,a,b,u){
 // Im Schlagabschnitt (hit) laufen die Füße mit dem Schlag: Der rechte Fuß setzt im Moment des Treffers auf
 // (Ki-ken-tai-itchi), statt wie beim Schreiten schon nach 65 % der Zeit. Der linke Fuß bleibt dafür in der
 // Trefferpose zurück und zieht im nächsten Abschnitt nach (siehe lunge).
-// Im Schlag führt der Körper: Die Füße gleiten weich und setzen mit dem Treffer auf, während das Schwert bis in den
-// Treffer beschleunigt. Der hintere Fuß drückt erst ab und rutscht ab 30 % der Zeit nach
+// Ausruf im Bild (kv) und Trefferblitz (f) erscheinen erst in den letzten 10 % des Schlags, also mit dem Treffer.
+// Im Schlag (Ki-ken-tai-itchi): Der vordere Fuß läuft weich an (2u²−u³) und setzt im Moment des Treffers mit Schwung auf
+// (Fumikomi), während das Schwert bis in den Treffer beschleunigt. Kommt der Schlag aus einem Wegpunkt, läuft der Fuß mit
+// derselben Kurve wie die Klinge weiter (kein Stocken). Der hintere Fuß drückt erst ab und rutscht ab 30 % der Zeit nach
 // (bei langem Weg über 0,5 m schon ab 10 %, sonst wird er zu schnell). Beim Schlag im Rückwärtsgehen (Hiki-waza)
 // bleibt der Körper bis kurz vor dem Treffer beim Partner, damit die Klinge frei an ihm vorbeikommt.
-function hitFeet(q,a,b,u){const mz=(b.rf+b.lf)-(a.rf+a.lf),both=Math.abs(b.rf-a.rf)>=.03&&Math.abs(b.lf-a.lf)>=.03;
- const lead=mz>=0?RF:LF,trail=mz>=0?LF:RF,eL=mz>=0?Ez(u):u*u,t0=Math.abs(b.lf-a.lf)>.5?.1:.3,eT=both?Ez(Math.max(0,(u-t0)/(1-t0))):eL;
+function hitFeet(q,a,b,u,e0){const mz=(b.rf+b.lf)-(a.rf+a.lf),both=Math.abs(b.rf-a.rf)>=.03&&Math.abs(b.lf-a.lf)>=.03;
+ const lead=mz>=0?RF:LF,trail=mz>=0?LF:RF,eL=e0!=null?e0:mz>=0?2*u*u-u*u*u:u*u,t0=Math.abs(b.lf-a.lf)>.5?.1:.3,eT=both?Ez(Math.max(0,(u-t0)/(1-t0))):eL;
  for(const f of lead)q[f]=lerp(a[f],b[f],eL);for(const f of trail)q[f]=lerp(a[f],b[f],eT)}
 function mix(a,b,u,w0,w1,hit,sl){const e=sl?herm(u,sl[0],sl[1]):ease(u,w0,w1,hit),q=lerp(a,b,e);
- for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);if(hit)hitFeet(q[k],a[k],b[k],u);else stepFeet(q[k],a[k],b[k],u)}return q}
+ for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);if(hit){hitFeet(q[k],a[k],b[k],u,w0?e:null);const h=Math.max(0,(u-.9)/.1);for(const f of ['kv','f'])if(b[k][f]>a[k][f])q[k][f]=a[k][f]+(b[k][f]-a[k][f])*h}else stepFeet(q[k],a[k],b[k],u)}return q}
 // Schläge (Abschnitt mit ausruf) beschleunigen bis in den Treffer und stoppen dort hart (Tenouchi),
 // statt vorher abzubremsen. So ist der Treffer im Bild ein klarer Moment, auf den Ruf und Zahl passen.
 // Geschwindigkeit an Wegpunkten stetig: Jeder Abschnitt läuft als kubische Kurve (Hermite), deren Anfangs- und
