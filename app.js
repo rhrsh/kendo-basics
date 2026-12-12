@@ -169,6 +169,7 @@ function thumb(x){const nm=x.kn||x.n,sp=THUMB[nm];
   TCACHE[key]=`<svg viewBox="${(c[0]-w/2).toFixed(1)} ${(c[1]-w/2).toFixed(1)} ${w.toFixed(1)} ${w.toFixed(1)}" aria-hidden="true">${sv}</svg>`}
  return `<span class="th">${TCACHE[key]}</span>`}
 function renderList(){
+ $("title").innerHTML=`Kendo <span class="area">· ${area==="b"?"Basics":esc((KYU.find(([k])=>k===kyu)||[,""])[1])}</span>`;
  document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area&&(area==="b"||b.dataset.k===kyu)?"page":"false"));
  const its=items(),gs=[...new Set(its.map(o=>o.x.g))];
  $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2><div class="grp">`+its.filter(o=>o.x.g===g).map(({x,i})=>
@@ -296,8 +297,9 @@ function settings(){
    <span class="seg"><button class="pill" data-cv="k" aria-pressed="${countVar==="k"}">Dojo</button><button class="pill" data-cv="a" aria-pressed="${countVar==="a"}">Lehrbuch</button></span></div>
   <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>. Zähl-Aufnahmen erzeugt mit <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache 2.0).</p>`)}
 // Reiter unten: Basics und jeder Kyu, der schon Karten hat (Reihenfolge 6. bis 1. Kyu)
-function buildNav(){document.querySelector("nav").innerHTML=`<button data-area="b">Basics</button>`+KYU.filter(([k])=>avail(k)).map(([k,name])=>
- `<button data-area="kyu" data-k="${k}" aria-label="${esc(name)}"><b>${k}.</b><small>Kyu</small></button>`).join("")}
+// Reiter als runde Plaketten (Variante C, vom Nutzer gewählt): Basics mit Buch-Symbol, Kyu mit Ziffer, darunter der Name
+function buildNav(){document.querySelector("nav").innerHTML=`<button data-area="b"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></span>Basics</button>`+KYU.filter(([k])=>avail(k)).map(([k,name])=>
+ `<button data-area="kyu" data-k="${k}"><span class="ring" aria-hidden="true">${k}</span>${esc(name)}</button>`).join("")}
 buildNav();
 
 // ---------- Ereignisse ----------
