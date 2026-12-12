@@ -281,6 +281,11 @@ const KKA=aim(v3(.11,1.63,1.5),K5HL,1.15,{kv:1}),KKB=aim(v3(-.11,1.63,1.5),K5HL,
 const KKM=aim(v3(0,1.68,1.5),{lx:0,ly:1.32,lz:.45},1.15,{kv:1});
 const KTR={lx:.02,ly:1.62,lz:.3,dx:.62,dy:.62,dz:.48},KTL={lx:-.02,ly:1.62,lz:.3,dx:-.62,dy:.62,dz:.48};
 const K5ST=.3;
+// Okuri-ashi über eine Strecke: n Schritte, jeweils rechts vor, links zieht nach (deutlich sichtbare Bahn)
+function k5Walk(r0,l0,D,n,cap,ex){const out=[];for(let i=1;i<=n;i++){const d=D*i/n;
+ out.push([210,{rf:r0+d,...(i===1?ex||{}:{})},i===1?cap:"","",1],[200,{lf:l0+d},""])}return out}
+function k5Back(r0,l0,D,cap){const n=Math.ceil(D/.3-1e-9),out=[];for(let i=1;i<=n;i++){const d=D*i/n;
+ out.push([300,{lf:l0-d},i===1?cap:"","",1],[260,{rf:r0-d},""])}return out}
 function k5Kiri(S0,last){const out=[[650,{...UP,...k5At({},S0),f:0,kv:0},"Ausholen"],[300,{...k5At(KKM,S0+.5),lf:-.2+S0},"Shōmen: großer Schritt vor, rechter Fuß setzt mit dem Treffer auf","Men!"]];
  let S=S0+.5;const side=i=>i%2===0?[KTR,KKA,"linke Kopfseite"]:[KTL,KKB,"rechte Kopfseite"];
  if(last)return out;
@@ -292,8 +297,8 @@ function k5Kiri(S0,last){const out=[[650,{...UP,...k5At({},S0),f:0,kv:0},"Aushol
  out.push([500,{...KH,...k5At({},S0),f:0,kv:0},"Abstand nehmen, Chūdan-no-kamae"],[250,{},""]);return out}
 EX.kirikaeshi={figs:SOLO,cams:[["Schräg von hinten",C(v3(1.7,2.0,-1.9),v3(0,1.05,1.1),310)],["Von der Seite",C(v3(4.1,1.5,1.1),v3(0,1.0,1.1),330)]],fr:solo([
  [500,{},"Chūdan-no-kamae"],...k5Kiri(0),...k5Kiri(0),...k5Kiri(0,1),
- [250,{f:0},""],[450,{...KH,...k5At({},.85),kv:0},"Durchgehen in Chūdan, Zanshin"],[500,{},""],
- [380,{lf:-.2+.55},"Zurück an den Start"],[280,{rf:.15+.55},""],[380,{lf:-.2+.25},""],[280,{rf:.15+.25},""],[380,{lf:-.2},""],[280,{rf:.15},""],[400,{},""]])};
+ [250,{f:0},""],[300,{...KH,...k5At({},.5),kv:0},"Chūdan-no-kamae"],...k5Walk(.65,.3,1.2,4,"Durchgehen mit Okuri-ashi, Zanshin"),[500,{},""],
+ ...k5Back(.15+1.7,-.2+1.7,1.7,"Zurück an den Start"),[400,{},""]])};
 // Uchikomi ohne Motodachi: 2× Men, 2× Kote-Men, 2× Kote-Men-Dō, 1× Men. Schläge in die Luft auf einen gedachten Partner
 // auf Schlagdistanz, jeder Schlag mit eigenem Schritt vor (Fumikomi). Bei Kote-Men ist der Kopf das tiefere Ziel,
 // der zweite Schritt folgt daraus. Für Dō weicht der gedachte Partner einen Schritt zurück, der Schlagende setzt nach. Nach jedem Durchgang geht man durch, dreht sich um (links herum)
@@ -314,14 +319,14 @@ function k5Run(st,kind){const out=[[450,{...KH,ox:st.ox,oz:st.oz,yaw:st.yaw,rf:.
   if(w==="Dō!")out.push([120,{lx:.06,ly:1.5,lz:.25,dx:.55,dy:.75,dz:-.35},"Hände drehen für den Dō-Schlag","",1]);
   out.push([270,{...h,lf:Math.max(lfP,h.lf-.4)},`${w} Schritt vor, rechter Fuß stampft mit dem Treffer auf`,w],[200,{lf:h.lf,f:0},"Linker Fuß zieht sofort nach"]);lfP=h.lf});
  const last=hits[hits.length-1][1],S=last.rf-.15;
- out.push([500,{...KH,rf:.15+S+.45,lf:-.2+S+.45,kv:0,...(kind==="kmd"?{rfx:.3,lfx:.1}:{})},"Durchgehen, Zanshin"],[200,{},""]);
- const ow=k5Conv(st,S+.45+(kind==="kmd"?0:0)),ns={ox:ow.ox+(kind==="kmd"?.2*Math.cos(st.yaw):0),oz:ow.oz,yaw:st.yaw-Math.PI};
+ const UW=1.2;out.push([250,{...KH,kv:0},"Chūdan-no-kamae"],...k5Walk(.15+S,-.2+S,UW,4,"Durchgehen mit Okuri-ashi, Zanshin",kind==="kmd"?{rfx:.3,lfx:.1}:{}),[250,{},""]);
+ const ow=k5Conv(st,S+UW),ns={ox:ow.ox+(kind==="kmd"?.2*Math.cos(st.yaw):0),oz:ow.oz,yaw:st.yaw-Math.PI};
  out.push([1,{ox:ns.ox,oz:ns.oz,rf:.15,lf:-.2,rfx:.1,lfx:-.1},"","",1],[550,{yaw:ns.yaw},"Umdrehen, links herum"],[250,{},""]);
  return [out,ns]}
 // Am Ende mit Okuri-ashi zurück zum Startplatz gehen und umdrehen, dann passt die Schleife ohne Sprung
 const K5U=(()=>{let st={ox:0,oz:0,yaw:0};const all=[];for(const kd of ["m","m","km","km","kmd","kmd","m"]){const [o,ns]=k5Run(st,kd);all.push(...o);st=ns}
  const L=Math.hypot(st.ox,st.oz),h=L/2,ow=k5Conv(st,L);
- all.push([300,{},""],[420,{rf:.15+h},"Zurück zum Startplatz"],[260,{lf:-.2+h},""],[420,{rf:.15+L},""],[260,{lf:-.2+L},""],[200,{},""],
+ all.push([300,{},""],...k5Walk(.15,-.2,L,Math.ceil(L/.35),"Zurück zum Startplatz"),[200,{},""],
   [1,{ox:ow.ox,oz:ow.oz,rf:.15,lf:-.2},"","",1],[550,{yaw:st.yaw-Math.PI},"Umdrehen"],[300,{},""],[1,{yaw:0,ox:0,oz:0},"","",1]);return all})();
 EX.uchikomi={figs:SOLO,cams:[["Von der Seite",C(v3(4.3,1.6,.8),v3(0,1.0,.8),300)],["Schräg von oben",C(v3(2.8,3.2,-1.4),v3(0,.8,.8),300)]],fr:solo([...K5U,[200,{},""]])};
 // Bokuto Kihon 3–5 (Quelle: „Bokuto ni yoru Kendo Kihon-waza Keiko-ho“, Text wie bei Kihon 1 und 2; kendo-guide.com:
