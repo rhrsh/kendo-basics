@@ -10,8 +10,11 @@ function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/
  return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
 const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
  kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
-const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0};
-function toW(place,p,q){const yaw=place.yaw+(p.yaw||0),cs=Math.cos(yaw),sn=Math.sin(yaw);return v3(place.x+q.x*cs+q.z*sn,q.y,place.z-q.x*sn+q.z*cs)}
+const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ox:0,oz:0};
+// ox/oz: Verschiebung der ganzen Figur im eigenen Rahmen (vor der Drehung yaw). Die Figur dreht sich um diesen Punkt,
+// so kann sie sich auf der Stelle umdrehen (Uchikomi) oder nach einem Schritt zum Partner wenden (Kihon 5).
+function toW(place,p,q){const py=place.yaw,c0=Math.cos(py),s0=Math.sin(py),ox=p.ox||0,oz=p.oz||0,yaw=py+(p.yaw||0),cs=Math.cos(yaw),sn=Math.sin(yaw);
+ return v3(place.x+ox*c0+oz*s0+q.x*cs+q.z*sn,q.y,place.z-ox*s0+oz*c0-q.x*sn+q.z*cs)}
 function figure(p,o,prims){
  const W=q=>toW(o.place,p,q),col=o.col;
  const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2;
@@ -249,6 +252,134 @@ const camDuoB=C(v3(1.7,2.1,-2.1),v3(0,1.0,1.2),330),camDuoS=C(v3(3.6,1.6,1.15),v
 EX.form1={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM1};
 EX.form2={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM2};
 EX.form1k={...EX.form1,hl:"k"};EX.form1m={...EX.form1,hl:"m"};
+// ---------- 5. Kyu ----------
+// Stand um S Meter nach vorne versetzt (im eigenen Rahmen), Hände und Schwert bleiben wie in der Pose
+const k5At=(pose,S)=>({...pose,rf:.15+S,lf:-.2+S});
+// Choyaku-suburi (Haya-suburi): Yōi = Hände über den Kopf. Dann Men mit Schritt vor (rechts, links sofort nach),
+// beim Schritt zurück (links zuerst, rechts nach) wieder über den Kopf. Nicht zurück in Chūdan, nicht hüpfen, groß schlagen.
+// Quelle: kendo-guide.com „Haya Suburi“
+const K5UP={...UP,ly:1.8,lz:.06};
+EX.choyaku={figs:SOLO,cams:[["Schräg von hinten",camBack],["Von der Seite",C(v3(3.3,1.45,.3),v3(0,.95,.35),330)]],fr:solo([
+ [900,K5UP,"Yōi: Hände über den Kopf"],[300,{},""],
+ ...Array.from({length:10},()=>[
+  [230,{...SHO,rf:.45,lf:.1,kv:1},"Men: Schritt vor, Schlag auf Kopfhöhe, linker Fuß sofort nach","#"],[70,{dy:.13},"",""],
+  [320,{...K5UP,rf:.15,lf:-.2,kv:0},"Schritt zurück, links zuerst, Hände wieder über den Kopf"]]).flat(),
+ [300,{},""],[800,{...KH},"Zurück in Chūdan-no-kamae"],[500,{},""]])};
+// Men-Kirikaeshi ohne Motodachi (Quelle: Budo World, „Kirikaeshi“; Kendō Shidō Yōryō): Shōmen, dann Sayu-men
+// abwechselnd, mit dem linken Men des Gegners beginnend, viermal vorwärts und fünfmal rückwärts. Danach Abstand nehmen,
+// wieder Shōmen und dieselbe Folge, zum Schluss Shōmen. Ohne Partner entfällt das Tai-atari nach dem Shōmen.
+// Vorwärts: rechter Fuß tritt mit dem Treffer vor, links folgt. Rückwärts: links tritt beim Ausholen zurück, rechts folgt mit dem Treffer.
+const K5HL={lx:0,ly:1.3,lz:.42};
+const KKA=aim(v3(.11,1.63,1.5),K5HL,1.15,{kv:1}),KKB=aim(v3(-.11,1.63,1.5),K5HL,1.15,{kv:1});
+const KKM=aim(v3(0,1.68,1.5),{lx:0,ly:1.32,lz:.45},1.15,{kv:1});
+const KTR={lx:.02,ly:1.62,lz:.3,dx:.62,dy:.62,dz:.48},KTL={lx:-.02,ly:1.62,lz:.3,dx:-.62,dy:.62,dz:.48};
+const K5ST=.3;
+function k5Kiri(S0,last){const out=[[650,{...UP,...k5At({},S0),f:0,kv:0},"Ausholen"],[300,{...k5At(KKM,S0+.5),rh:0},"Shōmen: großer Schritt vor","Men!"]];
+ let S=S0+.5;const side=i=>i%2===0?[KTR,KKA,"linke Kopfseite"]:[KTL,KKB,"rechte Kopfseite"];
+ if(last)return out;
+ for(let i=0;i<4;i++){const [tl,hb,nm]=side(i);S+=K5ST;
+  out.push([230,{...UP,f:0,kv:0},"Ausholen, gerade über den Kopf"],[110,tl,"","",1],[180,k5At(hb,S),`Men auf die ${nm}, Schritt vor`,"Men!"])}
+ for(let i=0;i<5;i++){const [tl,hb,nm]=side(i);S-=K5ST;
+  out.push([240,{...UP,lf:-.2+S,f:0,kv:0},"Ausholen, linker Fuß tritt zurück"],[110,tl,"","",1],[180,k5At(hb,S),`Men auf die ${nm}, rechter Fuß folgt zurück`,"Men!"])}
+ out.push([500,{...KH,...k5At({},S0),f:0,kv:0},"Abstand nehmen, Chūdan-no-kamae"],[250,{},""]);return out}
+EX.kirikaeshi={figs:SOLO,cams:[["Schräg von hinten",C(v3(1.7,2.0,-1.9),v3(0,1.05,1.1),310)],["Von der Seite",C(v3(4.1,1.5,1.1),v3(0,1.0,1.1),330)]],fr:solo([
+ [500,{},"Chūdan-no-kamae"],...k5Kiri(0),...k5Kiri(0),...k5Kiri(0,1),
+ [250,{f:0},""],[450,{...KH,...k5At({},.85),kv:0},"Durchgehen in Chūdan, Zanshin"],[500,{},""],
+ [380,{lf:-.2+.55},"Zurück an den Start"],[280,{rf:.15+.55},""],[380,{lf:-.2+.25},""],[280,{rf:.15+.25},""],[380,{lf:-.2},""],[280,{rf:.15},""],[400,{},""]])};
+// Uchikomi ohne Motodachi: 2× Men, 2× Kote-Men, 2× Kote-Men-Dō, 1× Men. Schläge in die Luft auf einen gedachten Partner
+// in Shinai-Abstand, jeder Schlag mit eigenem Schritt (Fumikomi). Bei Folgen weicht der gedachte Partner je einen
+// Schritt zurück, der Schlagende setzt nach. Nach jedem Durchgang geht man durch, dreht sich um (links herum)
+// und beginnt den nächsten Durchgang in die Gegenrichtung.
+const K5OPP=figure(B,{place:OPs,col:CL.op,armor:true,weapon:"shinai"},[]).R;
+const UMen=(back)=>aim(v3(0,1.68,1.6+back),{lx:0,ly:1.32,lz:.45},1.15,{kv:1});
+const UKote=(back)=>aim(v3(K5OPP.x,K5OPP.y+.02,K5OPP.z+.05+back),{lx:0,ly:1.2,lz:.45},1.15,{kv:1});
+const UDo=(back)=>aim(v3(-.21,1.12,OPs.z-.07+back),{lx:.06,ly:1.32,lz:.4},1.15,{kv:1});
+const UPS=(UPK);
+// Umrechnen: Stand nach vorne um S versetzt → gleicher Ort, aber über ox/oz (für das Umdrehen auf der Stelle)
+function k5Conv(st,S){const c=Math.cos(st.yaw),s=Math.sin(st.yaw);return{ox:st.ox+S*s,oz:st.oz+S*c}}
+function k5Run(st,kind){const out=[[450,{...KH,ox:st.ox,oz:st.oz,yaw:st.yaw,rf:.15,lf:-.2,f:0,kv:0},"Chūdan-no-kamae, Blick nach vorne"]];
+ const hits=kind==="m"?[["Men!",UMen(0),UP]]:kind==="km"?[["Kote!",UKote(0),UPS],["Men!",UMen(.35),UPM]]:[["Kote!",UKote(0),UPS],["Men!",UMen(.35),UPM],["Dō!",UDo(.7),UP]];
+ hits.forEach(([w,h,up],i)=>{
+  out.push([i?200:450,{...up,f:0,kv:0},i?"Sofort wieder ausholen":"Ausholen"]);
+  if(w==="Dō!")out.push([120,{lx:.06,ly:1.5,lz:.25,dx:.55,dy:.75,dz:-.35},"Hände drehen für den Dō-Schlag","",1]);
+  out.push([270,{...reach({...h,lz:h.lz+.07}),lf:h.lf-.14},`${w} Schritt vor mit Aufstampfen, linker Fuß noch hinten`,w],[200,{lf:h.lf,lx:h.lx,ly:h.ly,lz:h.lz,f:0},"Linker Fuß zieht sofort nach"])});
+ const last=hits[hits.length-1][1],S=last.rf-.15;
+ out.push([500,{...KH,rf:.15+S+.45,lf:-.2+S+.45,kv:0,...(kind==="kmd"?{rfx:.3,lfx:.1}:{})},"Durchgehen, Zanshin"],[200,{},""]);
+ const ow=k5Conv(st,S+.45+(kind==="kmd"?0:0)),ns={ox:ow.ox+(kind==="kmd"?.2*Math.cos(st.yaw):0),oz:ow.oz,yaw:st.yaw-Math.PI};
+ out.push([1,{ox:ns.ox,oz:ns.oz,rf:.15,lf:-.2,rfx:.1,lfx:-.1},"","",1],[550,{yaw:ns.yaw},"Umdrehen, links herum"],[250,{},""]);
+ return [out,ns]}
+// Am Ende mit Okuri-ashi zurück zum Startplatz gehen und umdrehen, dann passt die Schleife ohne Sprung
+const K5U=(()=>{let st={ox:0,oz:0,yaw:0};const all=[];for(const kd of ["m","m","km","km","kmd","kmd","m"]){const [o,ns]=k5Run(st,kd);all.push(...o);st=ns}
+ const L=Math.hypot(st.ox,st.oz),h=L/2,ow=k5Conv(st,L);
+ all.push([300,{},""],[420,{rf:.15+h},"Zurück zum Startplatz"],[260,{lf:-.2+h},""],[420,{rf:.15+L},""],[260,{lf:-.2+L},""],[200,{},""],
+  [1,{ox:ow.ox,oz:ow.oz,rf:.15,lf:-.2},"","",1],[550,{yaw:st.yaw-Math.PI},"Umdrehen"],[300,{},""],[1,{yaw:0,ox:0,oz:0},"","",1]);return all})();
+EX.uchikomi={figs:SOLO,cams:[["Von der Seite",C(v3(4.3,1.6,.8),v3(0,1.0,.8),300)],["Schräg von oben",C(v3(2.8,3.2,-1.4),v3(0,.8,.8),300)]],fr:solo([...K5U,[200,{},""]])};
+// Bokuto Kihon 3–5 (Quelle: „Bokuto ni yoru Kendo Kihon-waza Keiko-ho“, Text wie bei Kihon 1 und 2; kendo-guide.com:
+// Harai von Omote, Hiki-dō und Nuki-dō auf den rechten Dō).
+// Kihon 3, Harai-men: Kakarite schlägt mit einem Schritt das Bokuto des Partners von Omote (linke Seite der eigenen Klinge)
+// nach oben links weg und schlägt Men. Danach kleiner Schritt zurück (Zanshin) und Schritt auf den Ausgangsplatz.
+const mHarai={dx:.34,dy:.34,dz:.88};
+const FORM3=seq({k:B,m:M0},[
+ [600,{},"Beide in Chūdan-no-kamae"],
+ [260,{k:{dx:.13,dy:.22,dz:.97,rf:.3}},"Spitze kurz nach rechts unten, rechter Fuß beginnt den Schritt","",1],
+ [200,{k:{dx:-.26,dy:.52,dz:.81,rf:.42},m:mHarai},"Harai: von links nach oben weggeschlagen, das Bokuto des Partners fliegt zur Seite","",1],
+ [260,{k:{...UPM,rf:.5}},"Ausholen","",1],
+ [380,{k:kMen},"Men! Treffer mit demselben Schritt","Men!"],[350,{k:{f:0}},""],
+ ...zanStep(kMen,M0),[500,{},""],
+ [650,back,"Schritt zurück auf den Ausgangsplatz"],[300,{},""]]);
+// Kihon 4, Hiki-dō aus Tsubazeriai: Kakarite schlägt Men, Motodachi fängt ab (Arme beider etwa auf Schulterhöhe).
+// Beide gehen einen halben Schritt vor und senken die Hände in Tsubazeriai. Kakarite drückt die Hände des Partners
+// nach unten, Motodachi hebt als Reaktion die Arme über den Kopf. Kakarite geht einen Schritt gerade zurück und schlägt
+// dabei den rechten Dō, dann kleiner Schritt zurück (Zanshin). Beide gehen einen Schritt zurück in Chūdan.
+const K4S=.24,K4M=.3;
+const k4Block={...kMen,lx:0,ly:1.42,lz:.36,dx:0,dy:.32,dz:.95,f:0,kv:1};
+const m4Block={lx:-.04,ly:1.42,lz:.3,dx:.3,dy:.78,dz:.55};
+const k4Tsu={lx:0,ly:1.04,lz:.24,dx:.36,dy:.66,dz:.66,rf:kMen.rf+K4S,lf:kMen.lf+K4S,kv:0};
+const m4Tsu={lx:0,ly:1.04,lz:.24,dx:.36,dy:.66,dz:.66,rf:.15+K4M,lf:-.2+K4M};
+const m4Up={...UP,rf:.15+K4M,lf:-.2+K4M};
+const k4Do=aim(mAt(m4Up,v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL,{f:1,kv:1});
+const FORM4=seq({k:B,m:M0},[
+ [500,{k:UPM},"Kakarite holt aus"],
+ [380,{k:k4Block,m:m4Block},"Men! Motodachi fängt den Schlag ab, die Arme beider etwa auf Schulterhöhe","Men!"],[300,{},""],
+ [650,{k:k4Tsu,m:m4Tsu},"Beide gehen einen halben Schritt vor und senken die Hände: Tsubazeriai"],[300,{},""],
+ [350,{k:{ly:.94,lz:.22}},"Kakarite drückt die Hände des Partners nach unten"],
+ [380,{m:m4Up,k:{...UPK,lf:k4Do.lf+.2}},"Motodachi hebt die Arme über den Kopf, Kakarite holt aus und tritt mit links zurück","",1],
+ [120,{k:{lx:.06,ly:1.5,lz:.25,dx:.55,dy:.75,dz:-.35}},"","",1],
+ [330,{k:k4Do},"Dō! Schlag mit dem Schritt gerade zurück","Dō!"],[350,{k:{f:0}},""],
+ ...zanStep(k4Do,{...M0,rf:.15+K4M,lf:-.2+K4M}),[500,{},""],
+ [700,back,"Beide gehen einen Schritt zurück in Chūdan auf den Ausgangsplatz"],[300,{},""]]);
+// Kihon 5, Men-nuki-dō: Motodachi schlägt Men mit einem Schritt vor. Kakarite tritt vor und etwas nach rechts,
+// weicht so aus und schlägt den rechten Dō, den Blick beim Partner. Danach dreht er sich zum Partner,
+// beide gehen einen Schritt zurück in Chūdan (Kakarite mit Zanshin) und kehren im Bogen auf die Ausgangsplätze zurück.
+const K5X=.45,K5SM=.6;
+const m5Men=aim(v3(0,1.71,1.9),{lx:0,ly:1.32,lz:.5},BL);
+const k5Do=(()=>{const T=mAt({...M0,...m5Men},v3(.21,1.12,.07)),a=aim(v3(T.x-K5X,T.y,T.z),{lx:.06,ly:1.32,lz:.4},BL,{f:1,kv:1});return{...a,rfx:.1+K5X,lfx:-.1+K5X}})();
+// Gleicher Ort, aber über ox/oz statt über die Füße (zum Drehen auf der Stelle) und zurück
+const k5ToO=p=>{const c=Math.cos(p.yaw||0),s=Math.sin(p.yaw||0),x=(p.rfx+p.lfx)/2,z=(p.rf+p.lf)/2+.025;
+ return{ox:(p.ox||0)+x*c+z*s,oz:(p.oz||0)-x*s+z*c,rf:.15,lf:-.2,rfx:.1,lfx:-.1}};
+const k5FromO=p=>{const c=Math.cos(p.yaw||0),s=Math.sin(p.yaw||0),X=p.ox,Z=p.oz,dx=X*c-Z*s,dz=X*s+Z*c;
+ return{ox:0,oz:0,rf:p.rf+dz,lf:p.lf+dz,rfx:p.rfx+dx,lfx:p.lfx+dx}};
+const kAfter={...B,...k5Do},mAfter={...M0,...m5Men};
+const K5YAW=-Math.atan2(K5X,(MP.z-K5SM-.025)-((k5Do.rf+k5Do.lf)/2+.025));
+const kO={...kAfter,...k5ToO(kAfter)},mO={...mAfter,...k5ToO(mAfter)};
+// Beim Drehen bleibt die Spitze tief (die beiden stehen nah), erst mit dem Schritt zurück kommt Chūdan
+const K5LOW=reach({lx:0,ly:.95,lz:.3,dx:0,dy:-.5,dz:.87});
+const kTurn={...kO,...K5LOW,yaw:K5YAW,f:0,kv:0},mTurn={...mO,...K5LOW,yaw:K5YAW};
+const kBack={...kTurn,...KH,rf:-.2,lf:-.55},mBack5={...mTurn,...KH,rf:-.2,lf:-.55};
+const FORM5=seq({k:B,m:M0},[
+ [600,{},"Beide in Chūdan-no-kamae"],
+ [500,{m:UPM},"Motodachi holt zum Men aus"],
+ [260,{k:{...UP,rf:.28,rfx:.25}},"Kakarite hebt das Bokuto und setzt den rechten Fuß schräg nach rechts vor","",1],
+ [120,{k:{lx:.06,ly:1.5,lz:.25,dx:.55,dy:.75,dz:-.35}},"","",1],
+ [360,{k:k5Do,m:m5Men},"Dō! Motodachi schlägt ins Leere, Kakarite weicht nach rechts vorne aus und schlägt den rechten Dō","Dō!"],[400,{k:{f:0}},""],
+ [1,{k:kO,m:mO},"","",1],
+ [600,{k:kTurn,m:mTurn},"Kakarite dreht sich zum Partner, Motodachi ebenso, die Spitzen bleiben tief"],[300,{},""],
+ [550,{k:kBack,m:mBack5},"Beide gehen einen Schritt zurück in Chūdan-no-kamae, Kakarite mit Zanshin"],[400,{},""],
+ [1,{k:{...kBack,...k5FromO(kBack)},m:{...mBack5,...k5FromO(mBack5)}},"","",1],
+ [1000,{k:{...B},m:{...M0}},"Beide kehren im Bogen auf die Ausgangsplätze zurück"],[400,{},""]]);
+EX.form3={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM3};
+EX.form4={figs:FIGB,cams:[["Von der Seite",camDuoS],["Über die Schulter",camDuoB]],fr:FORM4};
+EX.form5={figs:FIGB,cams:[["Schräg von oben",C(v3(2.2,3.6,-.6),v3(.1,.6,1.2),300)],["Von hinten links",C(v3(-1.7,2.4,-1.6),v3(.2,.9,1.2),300)]],fr:FORM5};
 // ---------- Basics ----------
 // Chūdan-no-kamae: aus gesenkter Spitze in die Mittelhaltung, dann Okuri-ashi, die Haltung bleibt
 EX.kamae={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBack]],fr:solo([

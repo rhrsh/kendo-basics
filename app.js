@@ -9,6 +9,26 @@ const D=[
 {t:"6",g:"Suburi",a:"sayu",pk:"10×",z:1,p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
 {t:"6",g:"Bokuto",a:"form1",pk:"beide Seiten",r:{t:"Men! – Kote! – Dō! – Tsuki! (als Kakarite)",y:"めん、こて、どう、つき",s:"men, ko-te, doo, tsu-ki"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",kn:"Kihon 1",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
 {t:"6",g:"Bokuto",a:"form2",pk:"beide Seiten",r:{t:"Kote! – Men! (als Kakarite)",y:"こて、めん",s:"ko-te, men"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本二 二・三段の技",y:"きほんに にさんだんのわざ",kn:"Kihon 2",n:"Kihon 2: Ni-san-dan no waza",s:"ki-hon ni, ni-san-dan no wa-sa",l:"„Techniken in zwei oder drei Stufen“",d:"Form 2 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: die Kombination Kote–Men, zwei Schläge direkt hintereinander."},
+{t:"5",g:"Shinai",pk:"ab 14 J.",p:"Shinai auseinander- und wieder zusammenbauen (ab 14 Jahren)",k:"竹刀",y:"しない",kn:"Shinai zerlegen",n:"Shinai zerlegen und zusammenbauen",s:"schi-nai",l:"„Bambusschwert“",d:"Ab 14 Jahren zeigst du, dass du dein Shinai pflegen kannst. Zerlegen: Tsuba und Tsuba-dome abnehmen, den Knoten der Tsuru am Griff lösen, Naka-yui lockern, Saki-gawa und Tsuka-gawa abziehen. Jetzt die vier Stäbe auf Splitter und Risse prüfen. Zusammenbauen in umgekehrter Reihenfolge: Stäbe mit Chigiri und Saki-gomu zusammensetzen, Tsuka-gawa und Saki-gawa aufstecken, die Tsuru straff spannen und am Griff verknoten, Naka-yui etwa ein Viertel der Länge von der Spitze festbinden. Die Tsuru liegt auf dem Rücken des Shinai, gegenüber ist die Schneide.",cm:[
+ ["Take","たけ","ta-ke","die vier Bambusstäbe"],
+ ["Tsuka-gawa","つかがわ","tsu-ka-ga-wa","Lederhülle über dem Griff"],
+ ["Chigiri","ちぎり","tschi-gi-ri","Metallplättchen im Griffende, hält die Stäbe zusammen"],
+ ["Saki-gawa","さきがわ","sa-ki-ga-wa","Lederkappe auf der Spitze"],
+ ["Saki-gomu","さきごむ","sa-ki-go-mu","Gummistopfen in der Spitze"],
+ ["Tsuru","つる","tsu-ru","Schnur von der Spitze zum Griff, zeigt den Rücken"],
+ ["Naka-yui","なかゆい","na-ka-ju-i","Lederband etwa ein Viertel von der Spitze"],
+ ["Tsuba","つば","tsu-ba","Stichblatt"],
+ ["Tsuba-dome","つばどめ","tsu-ba-do-me","Gummiring, hält die Tsuba fest"]]},
+{t:"5",g:"Suburi",a:"joge",pk:"20×",z:1,p:"20×",k:"上下振り",y:"じょうげぶり",n:"Joge-buri",s:"dschoo-ge bu-ri",l:"„Oben-unten-Schwung“",d:"Großer Bogen: Shinai weit über den Kopf nach hinten, dann gerade nach vorne unten bis etwa Kniehöhe."},
+{t:"5",g:"Suburi",a:"shomen",pk:"20×",z:1,p:"20×",k:"正面素振り",y:"しょうめんすぶり",n:"Shomen-Suburi",s:"schoo-men su-bu-ri",l:"„Schwung auf die Kopfmitte“",d:"Gerader Schlag auf die Mitte des Kopfes, gestoppt auf Kopfhöhe des gedachten Gegners, mit Okuri-ashi vor und zurück."},
+{t:"5",g:"Suburi",a:"naname",pk:"20×",z:1,p:"20×, mit Hiraki-ashi",k:"斜め振り",y:"ななめぶり",n:"Naname-buri",s:"na-na-me bu-ri",l:"„schräger Schwung“",d:"Wie Joge-buri, aber schräg: weit ausholen, dann im Winkel von etwa 45° bis Kniehöhe schneiden, abwechselnd nach links und nach rechts. Man bleibt auf der Stelle: Beim Schnitt nach links ist der rechte Fuß vorne, beim Schnitt nach rechts der linke. Die Füße wechseln bei jedem Schnitt, die Hüfte dreht dabei in Schnittrichtung mit."},
+{t:"5",g:"Suburi",a:"choyaku",pk:"20×",z:1,p:"20×",k:"跳躍素振り",y:"ちょうやくすぶり",kn:"Choyaku-suburi",n:"Choyaku-suburi: Haya-suburi",s:"tschoo-ja-ku su-bu-ri",l:"„springendes Suburi“, „schnelles Suburi“",d:"Schnelles Shomen-Suburi. Auf „Yōi“ hebst du das Shinai über den Kopf. Dann Men mit einem Schritt vor, der linke Fuß zieht sofort nach. Beim Schritt zurück (links zuerst) gehen die Hände gleich wieder über den Kopf, nicht in Chūdan. Groß schlagen, auf Kopfhöhe stoppen. Trotz des Namens nicht hochhüpfen: Die Füße gleiten flach."},
+{t:"5",g:"Bokuto",a:"form3",pk:"beide Seiten",r:{t:"Men! (als Kakarite)",y:"めん",s:"men"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本三 払い技",y:"きほんさん はらいわざ",kn:"Kihon 3",n:"Kihon 3: Harai-waza",s:"ki-hon san, ha-rai wa-sa",l:"„Technik mit Wegschlagen“",d:"Form 3 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Harai-men. Kakarite schlägt mit einem Schritt das Bokuto des Partners von links (Omote, die linke Seite der eigenen Klinge) nach oben zur Seite und trifft Men. Danach ein kleiner Schritt zurück in Chūdan (Zanshin) und ein Schritt zurück auf den Ausgangsplatz."},
+{t:"5",g:"Bokuto",a:"form4",pk:"beide Seiten",r:{t:"Men! – Dō! (als Kakarite)",y:"めん、どう",s:"men, doo"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本四 引き技",y:"きほんよん ひきわざ",kn:"Kihon 4",n:"Kihon 4: Hiki-waza",s:"ki-hon jon, hi-ki wa-sa",l:"„Technik im Zurückgehen“",d:"Form 4: Hiki-dō aus Tsubazeriai. Kakarite schlägt Men, Motodachi fängt ab (Arme etwa auf Schulterhöhe). Beide gehen einen halben Schritt vor in Tsubazeriai. Kakarite drückt die Hände des Partners nach unten, Motodachi hebt die Arme. Kakarite schlägt mit einem Schritt gerade zurück den rechten Dō, dann kleiner Schritt zurück (Zanshin). Beide gehen in Chūdan auf den Ausgangsplatz."},
+{t:"5",g:"Bokuto",a:"form5",pk:"beide Seiten",r:{t:"Dō! (als Kakarite)",y:"どう",s:"doo"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本五 抜き技",y:"きほんご ぬきわざ",kn:"Kihon 5",n:"Kihon 5: Nuki-waza",s:"ki-hon go, nu-ki wa-sa",l:"„Technik mit Ausweichen“",d:"Form 5: Men-nuki-dō. Motodachi schlägt Men mit einem Schritt vor. Kakarite tritt vor und etwas nach rechts, lässt den Schlag ins Leere gehen und trifft den rechten Dō, der Blick bleibt beim Partner. Danach wendet sich Kakarite zum Partner, beide gehen einen Schritt zurück in Chūdan (Kakarite mit Zanshin) und kehren im Bogen auf die Ausgangsplätze zurück."},
+{t:"5",g:"Kirikaeshi",a:"kirikaeshi",pk:"ohne Partner",p:"Men-Kirikaeshi ohne Motodachi",r:{t:"Men! bei jedem Schlag",y:"めん",s:"men"},k:"切り返し",y:"きりかえし",n:"Men-Kirikaeshi",s:"men ki-ri-ka-e-schi",l:"„wiederholtes Schneiden“",d:"Shōmen mit großem Schritt, dann Sayu-men abwechselnd auf die linke und rechte Kopfseite des gedachten Partners, beginnend mit seiner linken Seite (von dir aus rechts): viermal vorwärts, fünfmal rückwärts. Dann Abstand nehmen, alles noch einmal, zum Schluss Shōmen und durchgehen. Ohne Partner entfällt der Körperstoß (Tai-atari). Groß schlagen, auf Kopfhöhe, jede Folge in einem Atemzug."},
+{t:"5",g:"Uchikomi",a:"uchikomi",pk:"ohne Partner",p:"2× Men, 2× Kote-Men, 2× Kote-Men-Dō, 1× Men, ohne Motodachi",r:{t:"das Ziel bei jedem Schlag: Men! – Kote! – Dō!",y:"めん、こて、どう",s:"men, ko-te, doo"},k:"打ち込み",y:"うちこみ",n:"Uchikomi",s:"u-tschi-ko-mi",l:"„Schlagübung“",d:"Schläge auf einen gedachten Partner, jeder mit eigenem Schritt und Aufstampfen (Fumikomi). Bei Kote-Men und Kote-Men-Dō folgen die Schläge direkt aufeinander, für jeden setzt du einen Schritt nach. Nach jedem Durchgang gehst du durch, drehst dich um und beginnst in die Gegenrichtung. Reihenfolge: zweimal Men, zweimal Kote-Men, zweimal Kote-Men-Dō, einmal Men."},
+{t:"5",g:"Zählen",a:"choyaku",z:1,zw:1,pk:"1 bis 10",p:"auf Japanisch zählen, laut beim Suburi",k:"一から十",y:"いち、に、さん、し、ご、ろく、しち、はち、く、じゅう",n:"Japanisch zählen",s:"itsch, nii, san, schii, goo, rok, tschi, hatsch, kuu, dschuu",l:"„eins bis zehn“",d:"Im 5. Kyu wird das Zählen auf Japanisch geprüft: Beim Suburi zählst du jeden Schlag laut mit, bei 20 Wiederholungen zweimal bis zehn. Eins bis zehn heißt ichi, ni, san, shi, go, roku, shichi, hachi, ku, jū. Im Kendo sagt man „shi“ für vier und „ku“ für neun. Im Dojo klingt jede Zahl einsilbig („itsch“, „rok“)."},
 {t:"b",g:"Haltung",a:"kamae",k:"中段の構え",y:"ちゅうだんのかまえ",n:"Chūdan-no-kamae",s:"tschuu-dan no ka-ma-e",l:"„Haltung der mittleren Stufe“",d:"Die Grundhaltung im Kendo. Rechter Fuß vorne, linke Ferse leicht angehoben. Die linke Faust etwa eine Faust breit vor dem Bauchnabel, die Spitze zeigt auf die Kehle des Partners. Fußarbeit wird in der Prüfung in dieser Haltung gezeigt."},
 {t:"b",g:"Haltung",a:"rei",k:"礼",y:"れい",n:"Rei",s:"ree",l:"„Gruß, Verbeugung“",d:"Verbeugung als Zeichen von Respekt. Zum Partner etwa 15°, der Blick bleibt beim Partner. Zur Stirnseite des Dojo und zum Lehrer etwa 30°. Das Shinai hältst du dabei in der linken Hand, die Spitze schräg nach vorne unten (Sagetō). Jede Übung mit Partner beginnt und endet mit Rei."},
 {t:"b",g:"Haltung",a:"sonkyo",k:"蹲踞",y:"そんきょ",n:"Sonkyo",s:"son-kjo",l:"„Hocke“",d:"Aufrechte Hocke auf den Fußballen: Fersen hoch, Knie geöffnet, Rücken gerade, Shinai in Chūdan. Zu Beginn und am Ende einer Übung mit Partner."},
@@ -30,7 +50,7 @@ const D=[
  ["Yame","やめ","ja-me","Aufhören"]]},
 {t:"b",g:"Begriffe",a:"shomen",k:"素振り",y:"すぶり",n:"Suburi",s:"su-bu-ri",l:"„leeres Schwingen“",d:"Schläge in die Luft, ohne Partner. Damit übst du Schwung, Griff und das Zusammenspiel von Armen und Füßen."},
 {t:"b",g:"Begriffe",a:"form1",k:"木刀",y:"ぼくとう",n:"Bokuto",s:"bok-too",l:"„Holzschwert“",d:"Das Holzschwert, mit dem die Partnerformen geübt werden."},
-{t:"b",g:"Begriffe",a:"form1",k:"木刀による剣道基本技稽古法",y:"ぼくとうによるけんどうきほんわざけいこほう",kn:"Bokuto ni yoru …",n:"Bokuto ni yoru Kendo Kihon-waza Keiko-ho",s:"bok-too ni jo-ru ken-doo ki-hon wa-sa kee-ko hoo",l:"„Übungsmethode der Kendo-Grundtechniken mit dem Holzschwert“",d:"Neun Partnerformen mit dem Bokuto. Jede Form wird auf beiden Seiten gezeigt, also einmal als Kakarite und einmal als Motodachi. Im 6. Kyu werden Form 1 und 2 geprüft."},
+{t:"b",g:"Begriffe",a:"form1",k:"木刀による剣道基本技稽古法",y:"ぼくとうによるけんどうきほんわざけいこほう",kn:"Bokuto ni yoru …",n:"Bokuto ni yoru Kendo Kihon-waza Keiko-ho",s:"bok-too ni jo-ru ken-doo ki-hon wa-sa kee-ko hoo",l:"„Übungsmethode der Kendo-Grundtechniken mit dem Holzschwert“",d:"Neun Partnerformen mit dem Bokuto. Jede Form wird auf beiden Seiten gezeigt, also einmal als Kakarite und einmal als Motodachi. Im 6. Kyu werden Form 1 und 2 geprüft, im 5. Kyu Form 3, 4 und 5."},
 {t:"b",g:"Begriffe",a:"form1k",k:"掛かり手",y:"かかりて",n:"Kakarite",s:"ka-ka-ri-te",l:"„der Angreifende“",d:"Die Person, die die Technik ausführt und schlägt."},
 {t:"b",g:"Begriffe",a:"form1m",k:"元立ち",y:"もとだち",n:"Motodachi",s:"mo-to-da-tschi",l:"„der Empfangende“",d:"Die Person, die die Öffnung zeigt und den Schlag annimmt."}
 ];
@@ -105,7 +125,9 @@ const THUMB={
  "Ki-ken-tai-itchi":{t:1500,ci:1,f:1},"Kiai":{t:2700,ci:0,kw:"Yaaa!",hl:"k",solo:1},"Zählen bis zehn":{t:600,ci:1,kw:"1, 2, 3"},
  "Onegaishimasu":{t:2000,cam:TPAIR},"Arigatō gozaimashita":{t:2000,ci:1},
  "Suburi":{a:"joge",t:633,ci:1},"Bokuto":{icon:"bokuto"},"Bokuto ni yoru …":{t:0,ci:1},
- "Kakarite":{t:1425,ci:1,hl:"k"},"Motodachi":{t:1000,ci:1,hl:"m"}};
+ "Kakarite":{t:1425,ci:1,hl:"k"},"Motodachi":{t:1000,ci:1,hl:"m"},
+ "Shinai zerlegen":{icon:"shinai"},"Choyaku-suburi":{t:1640,cam:TSIDE},"Kihon 3":{t:1060,ci:1},"Kihon 4":{t:2000,ci:1},"Kihon 5":{t:1840,ci:0,f:1},
+ "Men-Kirikaeshi":{t:1790,ci:0},"Uchikomi":{t:15454,ci:1},"Japanisch zählen":{icon:"count"}};
 // Fußarbeit als Fußspuren von oben (wie in Lehrbüchern): rechts rot, links blau, vorne ist oben, blass = Ausgangsstellung
 const FT=(x,y,c,o=1,r=0)=>`<path d="M0-8.5c3 0 4.6 2.6 4.6 6.2 0 2.6-1.4 4-1.7 6.8-.2 2.3-1.2 3.5-2.9 3.5s-2.7-1.2-2.9-3.5c-.3-2.8-1.7-4.2-1.7-6.8 0-3.6 1.6-6.2 4.6-6.2z" fill="${c}" opacity="${o}" transform="translate(${x} ${y}) rotate(${r})"/>`;
 const FR="#c0492f",FL="#3f5ea8",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -118,6 +140,12 @@ const TICON={
  // Gleitschritt: Füße bleiben am Boden, Spuren zeigen das Gleiten
  suri:'<path d="M27 40V20M17 44V30" stroke="#c9b48c" stroke-width="7" stroke-linecap="round" opacity=".55"/>'+FT(27,15,FR)+FT(17,25,FL)+ARR("M41 38V10M37 14l4-4 4 4"),
  // Seitlicher Ausweichschritt: schräg zur Seite, Körper dreht zum Partner
+ // Zählen: Ziffern 1, 2, 3 in Rot (Lautschrift ist in der Liste nicht erwünscht)
+ count:'<text x="24" y="32" text-anchor="middle" font-size="19" font-weight="800" font-style="italic" fill="#b8361f">1·2·3</text>',
+ // Shinai zerlegt: Griff mit Tsuka-gawa und Tsuba, die vier Stäbe gespreizt, Saki-gawa abgenommen
+ shinai:'<path d="M9 40 L17 32" stroke="#efe6d2" stroke-width="6" stroke-linecap="round"/><ellipse cx="18.2" cy="30.8" rx="1.7" ry="5" transform="rotate(45 18.2 30.8)" fill="#2b2b2b"/>'+
+  '<g stroke="#d4a85a" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M20 29 L36 9"/><path d="M20 29 L39 12"/><path d="M20 29 L33 7"/><path d="M20 29 L41 15"/></g>'+
+  '<path d="M37 5.5 l5 5" stroke="#efe6d2" stroke-width="4.5" stroke-linecap="round"/>',
  hiraki:FT(20,30,FR,.3)+FT(12,38,FL,.3)+FT(36,20,FR,1,-25)+FT(27,27,FL,1,-25)+ARR("M14 18L30 8M24 7l6 1-2 6")};
 const TCACHE={};
 function thumb(x){const nm=x.kn||x.n,sp=THUMB[nm];
@@ -176,7 +204,7 @@ let act=null;
 function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
  const svg=$("stage").querySelector("svg");svg.setAttribute("aria-label","Animation: "+D[i].n);
  const ends=[];ex.fr.reduce((s,f)=>(ends.push(s+f.d),s+f.d),0);
- act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,showCount:!!D[i].z&&D[i].t==="b",n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
+ act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,showCount:!!D[i].z&&(D[i].t==="b"||!!D[i].zw),n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
  const hasHit=ex.fr.some(f=>f.ki);$("call").hidden=!hasHit;updCall();
  $("camname").textContent=ex.cams[0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
  fitStage();act.raf=requestAnimationFrame(tick)}
