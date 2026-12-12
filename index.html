@@ -38,7 +38,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 #detail .bar{padding-left:4px}#detail .bar h1{font-size:17px}
 .ib{flex:none;width:48px;height:48px;border:0;background:transparent;color:inherit;display:grid;place-items:center;border-radius:50%}
 .ib svg{width:24px;height:24px}
-.kyusel{border:1px solid color-mix(in srgb,var(--onbar) 45%,transparent);background:transparent;color:var(--onbar);border-radius:22px;min-height:44px;padding:0 14px;font-size:15px}
 .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
 #list{padding:4px 16px 16px}
 #list h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 0 6px;font-weight:700}
@@ -55,6 +54,7 @@ nav{flex:none;display:flex;background:var(--wood);border-top:1px solid var(--edg
 nav button{flex:1;height:60px;border:0;background:transparent;font-size:16px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 nav button::before{content:"";width:28px;height:4px;border-radius:2px}
 nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::before{background:var(--red)}
+nav button[data-area=b]{flex:1.4}nav button b{font-size:21px;line-height:1}nav button small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:-2px}
 .stage{flex:none;position:relative;background:var(--stagebg)}
 .stage svg{display:block;width:100%;height:auto;max-height:46dvh}
 .camname{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -129,7 +129,7 @@ nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page]::be
   <main class="scroll" id="dmain"><div id="dbody"></div></main>
   <div class="pager"><button id="prev"></button><button id="next"></button></div>
  </section>
- <nav aria-label="Bereich"><button data-area="b">Basics</button><button data-area="kyu">Kyu</button></nav>
+ <nav aria-label="Bereich"></nav>
 </div>
 <div id="scrim"></div><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" tabindex="-1"></div>
 <div id="toast" role="status" aria-live="polite"></div>

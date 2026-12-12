@@ -169,8 +169,7 @@ function thumb(x){const nm=x.kn||x.n,sp=THUMB[nm];
   TCACHE[key]=`<svg viewBox="${(c[0]-w/2).toFixed(1)} ${(c[1]-w/2).toFixed(1)} ${w.toFixed(1)} ${w.toFixed(1)}" aria-hidden="true">${sv}</svg>`}
  return `<span class="th">${TCACHE[key]}</span>`}
 function renderList(){
- $("title").innerHTML=area==="b"?'Kendo <small>Basics</small>':`Kendo <button class="kyusel" id="kyusel" aria-haspopup="dialog">${esc(KYU.find(k=>k[0]===kyu)[1])} <span aria-hidden="true">▾</span></button>`;
- document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area?"page":"false"));
+ document.querySelectorAll("nav [data-area]").forEach(b=>b.setAttribute("aria-current",b.dataset.area===area&&(area==="b"||b.dataset.k===kyu)?"page":"false"));
  const its=items(),gs=[...new Set(its.map(o=>o.x.g))];
  $("list").innerHTML=gs.map(g=>`<h2>${esc(g)}</h2><div class="grp">`+its.filter(o=>o.x.g===g).map(({x,i})=>
   `<button class="row" data-open="${i}">${thumb(x)}<span class="t"><span class="n">${esc(x.kn||x.n)}</span></span>${x.pk?`<span class="badge">${esc(x.pk)}</span>`:""}${ICON.chev}</button>`).join("")+"</div>").join("");
@@ -296,18 +295,16 @@ function settings(){
   <div class="opt static col"><span class="t">Zählen<small>Dojo: einsilbig wie im Training („itsch, nii, san …“), aus einer Aufnahme. Lehrbuch: vollständige Wörter („i-chi, ni, san …“), mit der Stimme des Handys.</small></span>
    <span class="seg"><button class="pill" data-cv="k" aria-pressed="${countVar==="k"}">Dojo</button><button class="pill" data-cv="a" aria-pressed="${countVar==="a"}">Lehrbuch</button></span></div>
   <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>. Zähl-Aufnahmen erzeugt mit <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache 2.0).</p>`)}
-function kyuSheet(){
- sheet(`<h3 id="sh">Kyu wählen</h3>`+KYU.map(([k,name])=>avail(k)
-  ?`<button class="opt" data-kyu="${k}" aria-current="${k===kyu}"><span class="t">${esc(name)}</span>${k===kyu?'<span class="ok">✓</span>':""}</button>`
-  :`<div class="opt static off"><span class="t">${esc(name)}<small>folgt</small></span></div>`).join(""))}
+// Reiter unten: Basics und jeder Kyu, der schon Karten hat (Reihenfolge 6. bis 1. Kyu)
+function buildNav(){document.querySelector("nav").innerHTML=`<button data-area="b">Basics</button>`+KYU.filter(([k])=>avail(k)).map(([k,name])=>
+ `<button data-area="kyu" data-k="${k}" aria-label="${esc(name)}"><b>${k}.</b><small>Kyu</small></button>`).join("")}
+buildNav();
 
 // ---------- Ereignisse ----------
 document.addEventListener("click",e=>{
  const q=s=>e.target.closest(s);let b;ac();
  if(b=q("[data-open]"))return open(+b.dataset.open,"push");
- if(b=q("[data-area]")){area=b.dataset.area;store.set("area",area);if(cur>=0)history.back();renderList();$("list").scrollTop=0;return}
- if(q("#kyusel"))return kyuSheet();
- if(b=q("[data-kyu]")){kyu=b.dataset.kyu;store.set("kyu",kyu);unsheet();renderList();return}
+ if(b=q("[data-area]")){area=b.dataset.area;store.set("area",area);if(b.dataset.k){kyu=b.dataset.k;store.set("kyu",kyu)}if(cur>=0)history.back();renderList();$("list").scrollTop=0;return}
  if(q("#gear")||q("#gear2"))return settings();
  if(b=q("[data-sw]")){const k=b.dataset.sw,v=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",v);store.set(k,v?"1":"0");
   if(k==="slowSpeak")slowSpeak=v;else slowAnim=v;return}
