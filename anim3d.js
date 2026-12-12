@@ -601,7 +601,7 @@ const TOKU={...reach({lx:0,ly:.9,lz:.3,dx:-.18,dy:-.5,dz:.85}),go:0,ol:0,oh:0}; 
 const both=p=>({k:p,m:p});
 // Fünf kleine Schritte zurück (links beginnend) und drei Schritte vor (rechts beginnend), Ayumi-ashi, Bezug oz 0
 const k5back=(cap,end)=>[[450,both({lf:-.45,lh:0,rh:1}),cap],[450,both({rf:-.525,rh:0,lh:1})],[450,both({lf:-.95,lh:0,rh:1})],[450,both({rf:-1.2,rh:0,lh:1})],[450,both(end||{lf:-1.55,lh:1,rh:0})]];
-const k3fwd=cap=>[[550,both({rf:-.525,rh:0,lh:1}),cap],[600,both({lf:-.2,lh:0,rh:1})],[550,both({rf:.15,rh:0,lh:1})]];
+const k3fwd=cap=>[[500,both({rf:-.8,rh:0,lh:1}),cap],[650,both({lf:-.2,lh:0,rh:1})],[550,both({rf:.15,rh:0,lh:1})]]; // erster Schritt kurz (rechter Fuß steht schon vorne), Stand höchstens 0,75 m
 const between=[[700,both(TOKU),"Kamae lösen: Spitzen sinken nach unten links"],...k5back("Fünf kleine Schritte zurück, links beginnend"),
  [700,both({...KH}),"Chūdan-no-kamae"],[300,{},""],...k3fwd("Drei Schritte vor auf Schlagdistanz, rechts beginnend"),[500,{},""]];
 const FULLS=[
