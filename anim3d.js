@@ -449,14 +449,15 @@ EX.uchikomi={figs:SOLO,cams:[["Von der Seite",C(v3(4.3,1.6,.8),v3(0,1.0,.8),300)
 // Kihon 3, Harai-men: Kakarite schlägt mit einem Schritt das Bokuto des Partners von Omote (linke Seite der eigenen Klinge)
 // nach oben links weg und schlägt Men. Danach kleiner Schritt zurück (Zanshin) und Schritt auf den Ausgangsplatz.
 const mHarai={dx:.34,dy:.34,dz:.88},kMenL=lunge(kMen);
-const FORM3=seq({k:B,m:M0},[
+const F3S=[
  [600,{},"Beide in Chūdan-no-kamae"],
  [260,{k:{dx:.13,dy:.22,dz:.97,rf:.3}},"Spitze kurz nach rechts unten, rechter Fuß beginnt den Schritt","",1],
  [200,{k:{dx:-.26,dy:.52,dz:.81,rf:.42},m:mHarai},"Harai: von links nach oben weggeschlagen, das Bokuto des Partners fliegt zur Seite","",1],
  [260,{k:{...UPM,rf:.5}},"Ausholen","",1],
  [440,{k:kMenL.hit},"Men! Treffer mit demselben Schritt","Men!"],[180,{k:kMenL.fol},"Linker Fuß zieht nach"],[170,{},""],
  ...zanStep(kMenL.end,M0),[500,{},""],
- [850,back,"Schritt zurück auf den Ausgangsplatz"],[300,{},""]]);
+ [850,back,"Schritt zurück auf den Ausgangsplatz"],[300,{},""]];
+const FORM3=seq({k:B,m:M0},F3S);
 // Kihon 4, Hiki-dō aus Tsubazeriai: Kakarite schlägt Men, Motodachi fängt ab (Arme beider etwa auf Schulterhöhe).
 // Beide gehen einen halben Schritt vor und senken die Hände in Tsubazeriai. Kakarite drückt die Hände des Partners
 // nach unten, Motodachi hebt als Reaktion die Arme über den Kopf. Kakarite geht einen Schritt gerade zurück und schlägt
@@ -469,7 +470,7 @@ const k4Tsu={lx:0,ly:1.04,lz:.24,dx:.36,dy:.66,dz:.66,rf:kMen.rf-MB+K4S,lf:kMen.
 const m4Tsu={lx:0,ly:1.04,lz:.24,dx:.36,dy:.66,dz:.66,rf:.15+K4M,lf:-.2+K4M};
 const m4Up={...UP,rf:.15+K4M,lf:-.2+K4M};
 const k4Do=aim(mAt(m4Up,v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},BL-MB,{f:1,kv:1});
-const FORM4=seq({k:B,m:M0},[
+const F4S=[
  [500,{k:UPM},"Kakarite holt aus"],
  [440,{k:k4BL.hit,m:m4Block},"Men! Motodachi fängt den Schlag ab, die Arme beider etwa auf Schulterhöhe","Men!"],[180,{k:{rf:k4BL.end.rf,lf:k4BL.end.lf}},"Linker Fuß zieht nach"],[150,{},""],
  [650,{k:k4Tsu,m:m4Tsu},"Beide gehen einen halben Schritt vor und senken die Hände: Tsubazeriai"],[300,{},""],
@@ -478,7 +479,8 @@ const FORM4=seq({k:B,m:M0},[
  [140,{k:{lx:.06,ly:1.5,lz:.25,dx:.6,dy:.75,dz:-.25}},"","",1],
  [360,{k:k4Do},"Dō! Schlag mit dem Schritt gerade zurück","Dō!"],[350,{k:{f:0}},""],
  ...zanStep(k4Do,{...M0,rf:.15+K4M,lf:-.2+K4M}),[500,{},""],
- [850,back,"Beide gehen einen Schritt zurück in Chūdan auf den Ausgangsplatz"],[300,{},""]]);
+ [850,back,"Beide gehen einen Schritt zurück in Chūdan auf den Ausgangsplatz"],[300,{},""]];
+const FORM4=seq({k:B,m:M0},F4S);
 // Kihon 5, Men-nuki-dō: Motodachi schlägt Men mit einem Schritt vor. Kakarite tritt vor und etwas nach rechts,
 // weicht so aus und schlägt den rechten Dō, den Blick beim Partner. Danach dreht er sich zum Partner,
 // beide gehen einen Schritt zurück in Chūdan (Kakarite mit Zanshin) und kehren im Bogen auf die Ausgangsplätze zurück.
@@ -497,7 +499,7 @@ const kO={...kAfter,...k5ToO(kAfter)},mO={...mAfter,...k5ToO(mAfter)};
 const K5LOW=reach({lx:0,ly:.92,lz:.28,dx:0,dy:-.62,dz:.78});
 const kTurn={...kO,...K5LOW,yaw:K5YAW,f:0,kv:0},mTurn={...mO,...K5LOW,yaw:K5YAW};
 const kBack={...kTurn,...KH,rf:-.2-MB,lf:-.55-MB},mBack5={...mTurn,...KH,rf:-.2-MB,lf:-.55-MB};
-const FORM5=seq({k:B,m:M0},[
+const F5S=[
  [600,{},"Beide in Chūdan-no-kamae"],
  [500,{m:UPM},"Motodachi holt zum Men aus"],
  [300,{k:{...UP,rf:.28,rfx:.25}},"Kakarite hebt das Bokuto und setzt den rechten Fuß schräg nach rechts vor","",1],
@@ -507,7 +509,8 @@ const FORM5=seq({k:B,m:M0},[
  [600,{k:kTurn,m:mTurn},"Kakarite dreht sich zum Partner, Motodachi ebenso, die Spitzen bleiben tief"],[300,{},""],
  [550,{k:kBack,m:mBack5},"Beide gehen einen Schritt zurück in Chūdan-no-kamae, Kakarite mit Zanshin"],[400,{},""],
  [1,{k:{...kBack,...k5FromO(kBack)},m:{...mBack5,...k5FromO(mBack5)}},"","",1],
- [1000,{k:{...B},m:{...M0}},"Beide kehren im Bogen auf die Ausgangsplätze zurück"],[400,{},""]]);
+ [1000,{k:{...B},m:{...M0}},"Beide kehren im Bogen auf die Ausgangsplätze zurück"],[400,{},""]];
+const FORM5=seq({k:B,m:M0},F5S);
 EX.form3={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM3};
 EX.form4={figs:FIGB,cams:[["Von der Seite",camDuoS],["Über die Schulter",camDuoB]],fr:FORM4};
 EX.form5={figs:FIGB,cams:[["Schräg von oben",C(v3(2.2,3.6,-.6),v3(.1,.6,1.2),300)],["Von hinten links",C(v3(-1.7,2.4,-1.6),v3(.2,.9,1.2),300)]],fr:FORM5};
@@ -605,7 +608,7 @@ const k5back=(cap,end)=>[[450,both({lf:-.45,lh:0,rh:1}),cap],[450,both({rf:-.525
 const k3fwd=cap=>[[500,both({rf:-.8,rh:0,lh:1}),cap],[650,both({lf:-.2,lh:0,rh:1})],[550,both({rf:.15,rh:0,lh:1})]]; // erster Schritt kurz (rechter Fuß steht schon vorne), Stand höchstens 0,75 m
 const between=[[700,both(TOKU),"Kamae lösen: Spitzen sinken nach unten links"],...k5back("Fünf kleine Schritte zurück, links beginnend"),
  [700,both({...KH}),"Chūdan-no-kamae"],[300,{},""],...k3fwd("Drei Schritte vor auf Schlagdistanz, rechts beginnend"),[500,{},""]];
-const FULLS=[
+const fullSeq=forms=>[
  [1200,{},"Ausgangsstellung: neun Schritte Abstand, Bokuto in der rechten Hand (Sagetō)"],
  [800,both({bend:.27}),"Rei: Verbeugung etwa 15°, Blick bleibt beim Partner"],[600,{},""],[800,both({bend:0}),"Aufrichten"],[400,{},""],
  [450,both(KTRANS),"Bokuto vor dem Bauch in die linke Hand","",1],[550,both(TAITO),"Taitō: Bokuto an der linken Hüfte, Daumen am Tsuba"],[500,{},""],
@@ -615,9 +618,7 @@ const FULLS=[
  [700,both({...KSON,rf:KD+.12,lf:KD-.06}),"Sonkyo: die Spitzen treffen sich"],[900,{},""],
  [1100,both({...B,oz:-KD,rf:KD+.15,lf:KD-.2}),"Aufstehen in Chūdan-no-kamae"],[1,both({oz:0,rf:.15,lf:-.2}),"","",1],[400,{},""],
  ...between.slice(0,between.length-4),...k3fwd("Drei Schritte vor auf Schlagdistanz"),[500,{},""],
- ...F1S,
- ...between,
- ...F2S,
+ ...forms.flatMap((f,i)=>i?[...between,...f]:f),
  [900,both({...KSON}),"Sonkyo"],[400,{},""],
  [350,both({...DRAW2,sq:.46}),"Osame-tō: Bokuto zurück an die linke Hüfte","",1],[400,both({...DRAW1,sq:.46}),"","",1],
  [450,both({...TAITO,sq:.46}),"Linke Hand nimmt das Bokuto, rechte Hand lässt los"],[300,{},""],
@@ -626,6 +627,9 @@ const FULLS=[
  [450,both({...KTRANS}),"Bokuto vor dem Bauch in die rechte Hand","",1],[550,both({...SAGR}),"Sagetō"],[400,{},""],
  [800,both({bend:.27}),"Rei"],[600,{},""],[800,both({bend:0}),"Aufrichten"],[800,{},""],
  [1,both({oz:-KD,rf:0,lf:0}),"","",1]];
+const FULLS=fullSeq([F1S,F2S]);
 const FULL0={...B,...SAGR,oz:-KD,rf:0,lf:0,rh:0,lh:0};
 EX.formfull={figs:FIGB,cams:[["Von der Seite",C(v3(6.2,1.7,1.15),v3(0,.85,1.15),330)],["Schräg von oben",C(v3(4.6,4.2,-.9),v3(0,.6,1.15),330)]],fr:seq({k:FULL0,m:FULL0},FULLS)};
+// 5. Kyu: derselbe Rahmen mit Kihon 3, 4 und 5
+EX.formfull5={figs:FIGB,cams:[["Von der Seite",C(v3(6.2,1.7,1.15),v3(0,.85,1.15),330)],["Schräg von oben",C(v3(4.6,4.2,-.9),v3(0,.6,1.15),330)]],fr:seq({k:FULL0,m:FULL0},fullSeq([F3S,F4S,F5S]))};
 if(typeof module!=="undefined")module.exports={EX,scene,setStage,lastBox};
