@@ -9,7 +9,7 @@ function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/
  const al=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(a*a-al*al,0));let p=V.sub(pole,V.mul(ax,V.dot(pole,ax)));p=V.norm(p);
  return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
 const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
- kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",foot:"#d9a47c",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
+ kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",foot:"#d9a47c",ear:"#dcae88",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
 const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ol:0,go:0,ox:0,oz:0};
 // ox/oz: Verschiebung der ganzen Figur im eigenen Rahmen (vor der Drehung yaw). Die Figur dreht sich um diesen Punkt,
 // so kann sie sich auf der Stelle umdrehen (Uchikomi) oder nach einem Schritt zum Partner wenden (Kihon 5).
@@ -52,10 +52,17 @@ function figure(p,o,prims){
   useg(v3(bx+.15,1.55,bz),v3(bx+.24,1.34,bz+.02),.06,col.men,.07);useg(v3(bx-.15,1.55,bz),v3(bx-.24,1.34,bz+.02),.06,col.men,.07);
   uball(v3(bx,1.62,bz-.12),.025,CL.himo);useg(v3(bx,1.62,bz-.13),v3(bx+.03,1.4,bz-.17),.012,CL.himo);useg(v3(bx,1.62,bz-.13),v3(bx-.04,1.41,bz-.16),.012,CL.himo);
  }else{
-  // Kopf: Hals, Gesicht, Haare als Kappe hinten oben, kleine Nase zeigt die Blickrichtung
+  // Kopf: eine Kugel, die Haare sind eine Kappe auf ihr (hinten oben, Haaransatz kurz vor dem Scheitel).
+  // Der Rand der Kappe wird als 3D-Kreis auf der Kugel berechnet und im Bild auf die sichtbare Seite geklemmt.
   useg(v3(bx,1.42,bz),v3(bx,1.52,bz+.01),.055,CL.skin);
-  uflat(H,.1,CL.skin);uflat(v3(bx,1.645,bz-.025),.098,CL.hair);
-  uflat(v3(bx,1.6,bz+.1),.022,CL.skin);
+  {const r=.1,dir=V.norm(v3(0,.75,-.66)),e1=v3(1,0,0),e2=V.cross(dir,e1),TH=f=>1.38+.3*Math.cos(f)**2+.3*Math.max(0,Math.sin(f)),cap=[];
+   // TH: Haaransatz über den Ohren und im Nacken tiefer als an der Stirn
+   for(let k=0;k<=6;k++)for(let i=0,m=k?32:1;i<m;i++){const f=i/m*2*Math.PI,a=TH(f)*k/6,ca=Math.cos(a),sa=Math.sin(a),
+     q=V.add(V.mul(dir,ca),V.add(V.mul(e1,sa*Math.cos(f)),V.mul(e2,sa*Math.sin(f))));cap.push(W(U(V.add(H,V.mul(q,r)))))}
+   const C0=W(U(H)),wd=q=>V.norm(V.sub(W(U(V.add(H,q))),C0));
+   // Ohren auf Höhe der Kopfmitte, leicht hinten; das abgewandte Ohr liegt hinter dem Kopf und verschwindet
+   for(const sx of [-1,1])prims.push({t:"b",a:W(U(V.add(H,v3(sx*.097,-.012,-.012)))),r:.022,c:CL.ear,flat:1});
+   prims.push({t:"h",a:C0,r,c:CL.skin,hc:CL.hair,cap,dir:wd(dir),e1:wd(e1),e2:wd(e2),TH})}
  }
  // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand.
  // ol: linke Hand lässt los und hängt seitlich. go: Schwert rutscht entlang seiner Achse um go zurück, der Bezugspunkt
@@ -80,9 +87,25 @@ function figure(p,o,prims){
 let BOX=null;
 function shade(c,k){const h=c.replace('#','');let r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
  const f=x=>Math.round(k<0?x*(1+k):x+(255-x)*k);return'#'+[f(r),f(g),f(b)].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
+let HID=0;
+// Konvexe Hülle (monotone Kette) für die Haarkappe
+function hull2(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+ for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+ for(const q of p.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+ return lo.slice(0,-1).concat(up.slice(0,-1))}
 function renderPrims(cam,prims){
  const bx=[1e9,1e9,-1e9,-1e9],grow=(x,y,r)=>{bx[0]=Math.min(bx[0],x-r);bx[1]=Math.min(bx[1],y-r);bx[2]=Math.max(bx[2],x+r);bx[3]=Math.max(bx[3],y+r)};
- const it=prims.map(q=>{if(q.t==="b"){const P=cam(q.a),r=q.r*P.s;grow(P.x,P.y,r);return{z:P.z+(q.dz||0),s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(r)}" fill="${q.c}"${r>2.5?` stroke="${shade(q.c,-.35)}" stroke-width=".6"`:""}/>`+(r>5&&!q.flat?`<circle cx="${n(P.x-r*.3)}" cy="${n(P.y-r*.35)}" r="${n(r*.35)}" fill="${shade(q.c,.2)}" opacity=".6"/>`:"")}}
+ const it=prims.map(q=>{if(q.t==="h"){const P=cam(q.a),R=q.r*P.s;grow(P.x,P.y,R);
+   // Haarkappe: sichtbare Punkte der Kappe (zur Kamera gewandt) plus die Punkte der Umrisslinie der Kugel, die in der Kappe liegen; davon die konvexe Hülle
+   const C=q.a,f0=cam(C).z,f=V.norm(v3(cam(V.add(C,v3(.01,0,0))).z-f0,cam(V.add(C,v3(0,.01,0))).z-f0,cam(V.add(C,v3(0,0,.01))).z-f0)),pts=[];
+   for(const v of q.cap)if(V.dot(V.sub(v,C),f)<0){const Q=cam(v);pts.push([Q.x,Q.y])}
+   const a=V.norm(V.cross(f,Math.abs(f.y)<.9?v3(0,1,0):v3(1,0,0))),b=V.cross(f,a);
+   for(let i=0;i<48;i++){const g=i/48*2*Math.PI,sv=V.add(V.mul(a,Math.cos(g)),V.mul(b,Math.sin(g)));if(Math.acos(Math.max(-1,Math.min(1,V.dot(sv,q.dir))))<q.TH(Math.atan2(V.dot(sv,q.e2),V.dot(sv,q.e1)))){const Q=cam(V.add(C,V.mul(sv,q.r)));pts.push([Q.x,Q.y])}}
+   const hull=hull2(pts).map(([x,y])=>n(x)+" "+n(y));
+   return{z:P.z-q.r*.8,s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}" fill="${q.c}"/>`+
+    (hull.length>2&&pts.length>2?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="M${hull.join("L")}Z" fill="${q.hc}"/>`:"")+
+    `<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}" fill="none" stroke="${shade(q.c,-.35)}" stroke-width=".6"/>`}}
+  if(q.t==="b"){const P=cam(q.a),r=q.r*P.s;grow(P.x,P.y,r);return{z:P.z+(q.dz||0),s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(r)}" fill="${q.c}"${r>2.5?` stroke="${shade(q.c,-.35)}" stroke-width=".6"`:""}/>`+(r>5&&!q.flat?`<circle cx="${n(P.x-r*.3)}" cy="${n(P.y-r*.35)}" r="${n(r*.35)}" fill="${shade(q.c,.2)}" opacity=".6"/>`:"")}}
   const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2,r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
   if(Math.abs(r1-r2)<.6){const w=r1+r2,ol=w>3?`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${shade(q.c,-.35)}" stroke-width="${n(w+1.2)}" stroke-linecap="round"/>`:"";
    const g=Math.atan2(B.y-A.y,B.x-A.x),ox=Math.sin(g)*w*.22,oy=-Math.cos(g)*w*.22,sg=oy<0?1:-1;
