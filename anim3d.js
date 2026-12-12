@@ -10,7 +10,7 @@ function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/
  return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
 const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
  kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
-const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ox:0,oz:0};
+const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ol:0,go:0,ox:0,oz:0};
 // ox/oz: Verschiebung der ganzen Figur im eigenen Rahmen (vor der Drehung yaw). Die Figur dreht sich um diesen Punkt,
 // so kann sie sich auf der Stelle umdrehen (Uchikomi) oder nach einem Schritt zum Partner wenden (Kihon 5).
 function toW(place,p,q){const py=place.yaw,c0=Math.cos(py),s0=Math.sin(py),ox=p.ox||0,oz=p.oz||0,yaw=py+(p.yaw||0),cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -45,8 +45,12 @@ function figure(p,o,prims){
   useg(v3(bx,1.44,bz+.01),v3(bx,1.52,bz+.01),.05,CL.skin);
   uball(H,.105,CL.skin);uball(v3(bx,1.64,bz-.015),.1,CL.hair);
  }
- // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand
- const d=V.norm(v3(p.dx,p.dy,p.dz)),L=v3(bx+p.lx,p.ly-sq,bz+p.lz),at=t=>V.add(L,V.mul(d,t)),R=lerp(at(.24),U(v3(bx+.24,.8,bz+.04)),p.oh||0);
+ // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand.
+ // ol: linke Hand lässt los und hängt seitlich. go: Schwert rutscht entlang seiner Achse um go zurück, der Bezugspunkt
+ // (lx/ly/lz) liegt dann am Schwert bei go (z. B. am Tsuba): Bokuto in der rechten Hand (go ≈ 0,27, ol 1) oder an der
+ // linken Hüfte (Taitō: Griff zeigt nach vorne, Klinge nach hinten, go ≈ 0,27, oh 1).
+ const d=V.norm(v3(p.dx,p.dy,p.dz)),Lr=v3(bx+p.lx,p.ly-sq,bz+p.lz),B0=V.sub(Lr,V.mul(d,p.go||0)),at=t=>V.add(B0,V.mul(d,t)),
+  R=lerp(at(.24),U(v3(bx+.24,.8,bz+.04)),p.oh||0),L=lerp(Lr,U(v3(bx-.24,.8,bz+.04)),p.ol||0);
  if(o.weapon==="bokuto"){seg(at(-.03),at(.27),.017,CL.bok);ball(at(.28),.03,CL.tsuba);seg(at(.29),at(1.02),.016,CL.bok,.012);}
  else if(o.weapon){seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(1.03),at(1.15),.016,CL.tsuka);}
  for(const [S,Hd,sx] of [[U(v3(bx-.19,1.42,bz)),L,-1],[U(v3(bx+.19,1.42,bz)),R,1]]){
@@ -268,7 +272,7 @@ const tech=(open,openCap,raise,hit,cap,ki)=>[
  [550,{m:open},openCap],...(raise?[[500,{k:raise},"Kakarite holt aus"]]:[]),
  ...(L=>[[440,{k:L.hit},cap,ki],[180,{k:L.fol},"Linker Fuß zieht nach"],[170,{},""],...zanStep(L.end,M0)])(lunge(hit)),[500,{},""],
  [850,back,"Schritt zurück auf den Ausgangsplatz"],[300,{},""]];
-const FORM1=seq({k:B,m:M0},[
+const F1S=[
  ...tech(mMen,"Motodachi öffnet Men: Spitze leicht nach rechts",UPM,kMen,"Men! Schritt vor, Schlag auf den Kopf","Men!"),
  ...tech(mKote,"Motodachi öffnet Kote: Spitze leicht hoch",UPK,kKote,"Kote! Schlag auf das rechte Handgelenk","Kote!"),
  ...tech(mDo,"Motodachi hebt beide Arme über die Augen: Dō ist offen",UP,kDo,"Dō! Gerade vor, Schlag auf die rechte Körperseite","Dō!"),
@@ -276,20 +280,22 @@ const FORM1=seq({k:B,m:M0},[
  [440,{k:kTsL.hit,m:mStepT},"Tsuki! Stoß zur Kehle, Motodachi geht gleichzeitig einen Schritt zurück","Tsuki!"],
  [300,{k:{...kTsL.fol,lz:kTsL.end.lz-.1}},"Linker Fuß zieht nach, Kakarite zieht das Bokuto leicht zurück"],
  ...zanStep({...kTsL.end,lz:kTsL.end.lz-.1},{...M0,...mStepT}),[500,{},""],
- [850,back,"Kakarite geht zurück, Motodachi gleichzeitig einen Schritt vor"],[300,{},""]]);
+ [850,back,"Kakarite geht zurück, Motodachi gleichzeitig einen Schritt vor"],[300,{},""]];
+const FORM1=seq({k:B,m:M0},F1S);
 // Kihon 2: Kote, dann Men. Motodachi öffnet Kote (Spitze hoch), geht nach dem Kote-Treffer einen Schritt zurück
 // und öffnet dabei Men (Spitze leicht nach rechts). Kakarite setzt mit einem weiteren Schritt nach.
 const mBack={...mStep,...mMen};
 const kMen2=aim(mAt({...M0,...mBack},v3(0,1.71,.06)),{lx:0,ly:1.32,lz:.5},BL,{f:1,kv:1});
 const kKoL=lunge(kKote),kM2L=lunge(kMen2),z2=zan(kM2L.end),mid={rf:(z2.rf+B.rf)/2,lf:(z2.lf+B.lf)/2};
-const FORM2=seq({k:B,m:M0},[
+const F2S=[
  [550,{m:mKote},"Motodachi öffnet Kote: Spitze leicht hoch"],[450,{k:UPK},"Kakarite holt aus"],
  [440,{k:kKoL.hit},"Kote! Schritt vor","Kote!"],
  [500,{m:mBack,k:{...UPM,rf:kKoL.end.rf,lf:kKoL.end.lf,f:0,kv:0}},"Motodachi geht einen Schritt zurück und öffnet Men, Kakarite holt sofort aus"],
  [440,{k:kM2L.hit},"Men! Kakarite setzt mit einem weiteren Schritt nach","Men!"],[180,{k:kM2L.fol},"Linker Fuß zieht nach"],[170,{},""],
  ...zanStep(kM2L.end,{...M0,...mStep}),[500,{},""],
  [600,{k:{...B,...mid}},"Schritt zurück"],
- [850,back,"Letzter Schritt zurück, Motodachi gleichzeitig einen Schritt vor"],[300,{},""]]);
+ [850,back,"Letzter Schritt zurück, Motodachi gleichzeitig einen Schritt vor"],[300,{},""]];
+const FORM2=seq({k:B,m:M0},F2S);
 const camDuoB=C(v3(1.7,2.1,-2.1),v3(0,1.0,1.2),330),camDuoS=C(v3(3.6,1.6,1.15),v3(0,1.0,1.15),330);
 EX.form1={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM1};
 EX.form2={figs:FIGB,cams:[["Über die Schulter",camDuoB],["Von der Seite",camDuoS]],fr:FORM2};
@@ -489,4 +495,46 @@ function scene(ex,ci,p,kw,bare){const cam=getCam(ex.cams[ci][1]),prims=[],out={}
   const lft=o.key==="k";s+=`<text x="${n(h.x+(lft?-10:10))}" y="${n(h.y)}" text-anchor="${lft?"end":"start"}" font-size="${on?14:12}" font-weight="${on?700:500}" fill="${on?"#e0583a":ST.label}" stroke="${ST.halo}" stroke-width="3" paint-order="stroke">${o.label}</text>`}
  if(kw&&kw!=="#"&&p.k.kv>.05){const hd=cam(out.k.head),a=p.k.kv;s+=`<text x="${n(hd.x)}" y="${n(hd.y-14-10*a)}" text-anchor="middle" font-size="${n(22+14*a)}" font-weight="800" fill="#b8361f" stroke="#fff" stroke-width="5" paint-order="stroke" opacity="${n(Math.min(1,a*1.4))}" font-style="italic">${kw}</text>`}
  return s}
+// Prüfungsform Kihon 1 und 2 mit Reihō, wie bei Nihon Kendo Kata (Quelle: Kaminarikan, „Bokuto ni yoru Kendo
+// Kihon-waza Keiko-ho“: neun Schritte Abstand, drei Schritte vor auf Issoku-ittō, nach jeder Form fünf Schritte zurück).
+// Beide Figuren machen den Rahmen gleichzeitig (gleiche Patches, gespiegelt über ihren Platz). Jede steht am Anfang
+// KD weiter hinten (oz), so liegen etwa 4,5 m zwischen ihnen. Für die Formen wird auf oz 0 umgerechnet.
+const KD=1.35;
+const SAGR={lx:.24,ly:.82,lz:.12,dx:0,dy:-.5,dz:.87,go:.27,ol:1,oh:0};          // Bokuto in der rechten Hand, Spitze vorne unten
+const KTRANS={lx:-.04,ly:1.0,lz:.3,dx:-.92,dy:-.15,dz:-.36,go:.27,ol:0,oh:0};      // vor dem Bauch: linke Hand übernimmt
+const TAITO={lx:-.24,ly:.93,lz:.1,dx:-.3,dy:-.2,dz:-.93,go:.27,ol:0,oh:1};       // linke Hüfte, Griff nach vorne
+const DRAW0={...TAITO,oh:0};                                                     // rechte Hand am Griff
+const DRAW1={lx:-.1,ly:1.02,lz:.45,dx:-.3,dy:-.2,dz:-.93,go:.27,ol:1,oh:0};      // nach vorne herausziehen
+const DRAW2={lx:.04,ly:1.0,lz:.3,dx:-.75,dy:.1,dz:.65,go:.05,ol:1,oh:0};       // Spitze schwingt links herum nach vorne
+const KSON={...SON,go:0,ol:0,oh:0};
+const TOKU={...reach({lx:0,ly:.9,lz:.3,dx:-.18,dy:-.5,dz:.85}),go:0,ol:0,oh:0}; // Kamae lösen: Spitze nach unten links
+const both=p=>({k:p,m:p});
+// Fünf kleine Schritte zurück (links beginnend) und drei Schritte vor (rechts beginnend), Ayumi-ashi, Bezug oz 0
+const k5back=(cap,end)=>[[450,both({lf:-.45,lh:0,rh:1}),cap],[450,both({rf:-.525,rh:0,lh:1})],[450,both({lf:-.95,lh:0,rh:1})],[450,both({rf:-1.2,rh:0,lh:1})],[450,both(end||{lf:-1.55,lh:1,rh:0})]];
+const k3fwd=cap=>[[550,both({rf:-.525,rh:0,lh:1}),cap],[600,both({lf:-.2,lh:0,rh:1})],[550,both({rf:.15,rh:0,lh:1})]];
+const between=[[700,both(TOKU),"Kamae lösen: Spitzen sinken nach unten links"],...k5back("Fünf kleine Schritte zurück, links beginnend"),
+ [700,both({...KH}),"Chūdan-no-kamae"],[300,{},""],...k3fwd("Drei Schritte vor auf Schlagdistanz, rechts beginnend"),[500,{},""]];
+const FULLS=[
+ [1200,{},"Ausgangsstellung: neun Schritte Abstand, Bokuto in der rechten Hand (Sagetō)"],
+ [800,both({bend:.27}),"Rei: Verbeugung etwa 15°, Blick bleibt beim Partner"],[600,{},""],[800,both({bend:0}),"Aufrichten"],[400,{},""],
+ [450,both(KTRANS),"Bokuto vor dem Bauch in die linke Hand","",1],[550,both(TAITO),"Taitō: Bokuto an der linken Hüfte, Daumen am Tsuba"],[500,{},""],
+ [600,both({rf:.45,rh:0,lh:1}),"Drei große Schritte vor, rechts beginnend"],[600,both({lf:.95,lh:0,rh:1})],
+ [500,both({rf:1.47,...DRAW0,rh:0,lh:0}),"Beim dritten Schritt greift die rechte Hand den Griff"],
+ [400,both({...DRAW1,sq:.15}),"Bokuto ziehen","",1],[350,both({...DRAW2,sq:.32}),"","",1],
+ [700,both({...KSON,rf:KD+.12,lf:KD-.06}),"Sonkyo: die Spitzen treffen sich"],[900,{},""],
+ [1100,both({...B,oz:-KD,rf:KD+.15,lf:KD-.2}),"Aufstehen in Chūdan-no-kamae"],[1,both({oz:0,rf:.15,lf:-.2}),"","",1],[400,{},""],
+ ...between.slice(0,between.length-4),...k3fwd("Drei Schritte vor auf Schlagdistanz"),[500,{},""],
+ ...F1S,
+ ...between,
+ ...F2S,
+ [900,both({...KSON}),"Sonkyo"],[400,{},""],
+ [350,both({...DRAW2,sq:.46}),"Osame-tō: Bokuto zurück an die linke Hüfte","",1],[400,both({...DRAW1,sq:.46}),"","",1],
+ [450,both({...TAITO,sq:.46}),"Linke Hand nimmt das Bokuto, rechte Hand lässt los"],[300,{},""],
+ [1000,both({sq:0,rh:0,lh:0,rf:.15,lf:-.06,rfx:.1,lfx:-.1}),"Aufstehen"],[300,{},""],
+ [450,both({lf:-.45}),"Fünf kleine Schritte zurück an den Ausgangsplatz"],[450,both({rf:-.7})],[450,both({lf:-1.0})],[450,both({rf:-1.35})],[450,both({lf:-1.35})],[400,{},""],
+ [450,both({...KTRANS}),"Bokuto vor dem Bauch in die rechte Hand","",1],[550,both({...SAGR}),"Sagetō"],[400,{},""],
+ [800,both({bend:.27}),"Rei"],[600,{},""],[800,both({bend:0}),"Aufrichten"],[800,{},""],
+ [1,both({oz:-KD,rf:0,lf:0}),"","",1]];
+const FULL0={...B,...SAGR,oz:-KD,rf:0,lf:0,rh:0,lh:0};
+EX.formfull={figs:FIGB,cams:[["Von der Seite",C(v3(6.2,1.7,1.15),v3(0,.85,1.15),330)],["Schräg von oben",C(v3(4.6,4.2,-.9),v3(0,.6,1.15),330)]],fr:seq({k:FULL0,m:FULL0},FULLS)};
 if(typeof module!=="undefined")module.exports={EX,scene,setStage,lastBox};
