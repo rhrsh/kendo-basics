@@ -50,7 +50,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Verworfen nach Hörtest des Nutzers: Open JTalk mit nitech (männlich, „funktional, aber nicht toll“), Open JTalk mit tohoku-f01 (weiblich, schlechter), weibliche Kokoro-Stimmen (hängen Laute an). Kokoro jm_kumo klang „deutlich besser“.
 - Einstellungen, „Zählen“: „Dojo“ (Aufnahmen, Standard, `countVar` `k`) oder „Lehrbuch“ (Handy-Stimme, `countVar` `a`).
 - Basics, Abschnitt „Sprache“: Kiai (Animation und Rufen „Yaaa!“), Zählen bis zehn, Onegaishimasu, Arigatō gozaimashita, Kommandos (`cm`, Karte ohne Animation).
-- Offen: Ob im Verein bei Sayu-Men „Men“ oder „Hidari-men/Migi-men“ gerufen wird, ist nicht geklärt. Bei Suburi wird derzeit gezählt statt gerufen.
+- Vom Nutzer bestätigt: Bei Sayu-Men und Kirikaeshi ruft man bei jedem Schlag „Men!“ (nicht „Hidari-men/Migi-men“). Bei Suburi wird gezählt statt gerufen.
 
 ## Bedienung
 
@@ -80,7 +80,8 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 ## Offene Punkte
 
 - Naname-buri mit Hiraki-ashi: umgesetzt nach der Praxis im Verein des Nutzers. Auf der Stelle, weit ausholen wie Joge-buri, Schnitt etwa 45° bis Kniehöhe. Erster Schnitt nach links mit rechtem Fuß vorne (Hüfte dreht nach links), nächster nach rechts mit linkem Fuß vorne (Hüfte dreht nach rechts). Die Füße wechseln beim Kippen des Shinai über dem Kopf (Wegpunkt `NMID`). Öffentliche Quellen (Ken-Iku Frankfurt, British Kendo Association, Kendo-USA) beschreiben meist einen Zickzack vorwärts; ein deutsches Glossar nennt Hiraki-ashi „mit Fußwechsel“. Die Vereinsvariante steht so in keiner gefundenen Quelle. Nicht zurück auf den Zickzack ändern.
-- 5. Kyu, angenommen und nicht mit dem Verein abgestimmt: Uchikomi ohne Motodachi als Durchgänge mit Durchgehen und Umdrehen; Kirikaeshi ohne Tai-atari; Kihon 5 endet schräg versetzt (Kakarite etwa 0,45 m rechts), weil der Bokuto-Abstand kein volles Vorbeigehen erlaubt. Figuren tragen auch im 5. Kyu Rüstung, obwohl sie erst ab 4. Kyu Pflicht ist.
+- Vom Nutzer bestätigt: Kirikaeshi ohne Motodachi ohne Tai-atari. Prüfungsablauf (Bokuto beim Rei in der rechten Hand, Kamae lösen nach Kata-Etikette) passt; ob vorher eine Verbeugung zum Prüfungstisch (Shōmen ni rei) kommt, weiß der Nutzer nicht, deshalb nicht animiert.
+- 5. Kyu, angenommen und nicht mit dem Verein abgestimmt: Uchikomi ohne Motodachi als Durchgänge mit Durchgehen und Umdrehen; Kihon 5 endet schräg versetzt (Kakarite etwa 0,45 m rechts), weil der Bokuto-Abstand kein volles Vorbeigehen erlaubt. Figuren tragen auch im 5. Kyu Rüstung, obwohl sie erst ab 4. Kyu Pflicht ist.
 - Schrittfolge bei Sayu-Men ist angenommen (Schlag beim Vorgehen, ohne Schlag zurück) und nicht mit dem Verein abgestimmt. Verbreitet ist auch: vor mit linkem Men, zurück mit rechtem Men.
 - Figuren sind bewusst einfach (Kapseln). Mögliche Verbesserungen: Hakama als Rock-Form, Tare, Handgelenk-Einschnappen.
 - Mögliche Funktion: eigene Trainingsclips hochladen.
