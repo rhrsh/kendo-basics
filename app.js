@@ -9,6 +9,14 @@ const D=[
 {t:"6",g:"Suburi",a:"sayu",pk:"10×",z:1,p:"10×",k:"左右面",y:"さゆうめん",n:"Sayu-Men",s:"sa-juu men",l:"„Links-rechts-Men“",d:"Schräge Schläge abwechselnd auf die linke und rechte Kopfseite, etwa im 45°-Winkel. Die Grundbewegung für Kirikaeshi."},
 {t:"6",g:"Bokuto",a:"form1",pk:"beide Seiten",r:{t:"Men! – Kote! – Dō! – Tsuki! (als Kakarite)",y:"めん、こて、どう、つき",s:"men, ko-te, doo, tsu-ki"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本一 一本打ちの技",y:"きほんいち いっぽんうちのわざ",kn:"Kihon 1",n:"Kihon 1: Ippon-uchi no waza",s:"ki-hon i-tschi, ip-pon u-tschi no wa-sa",l:"„Techniken mit einem Schlag“",d:"Form 1 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: Men, Kote, Dō und Tsuki, jeweils als einzelne Technik nacheinander."},
 {t:"6",g:"Bokuto",a:"form2",pk:"beide Seiten",r:{t:"Kote! – Men! (als Kakarite)",y:"こて、めん",s:"ko-te, men"},p:"beide Seiten: als Kakarite und als Motodachi",k:"基本二 二・三段の技",y:"きほんに にさんだんのわざ",kn:"Kihon 2",n:"Kihon 2: Ni-san-dan no waza",s:"ki-hon ni, ni-san-dan no wa-sa",l:"„Techniken in zwei oder drei Stufen“",d:"Form 2 von Bokuto ni yoru Kendo Kihon-waza Keiko-ho: die Kombination Kote–Men, zwei Schläge direkt hintereinander."},
+{t:"6",g:"Bokuto",a:"formfull",pk:"Ablauf",p:"Kihon 1 und 2 nacheinander, mit Rei am Anfang und Ende, dann Rollen tauschen",r:{t:"Men! – Kote! – Dō! – Tsuki!, dann Kote! – Men! (als Kakarite)",y:"めん、こて、どう、つき、こて、めん",s:"men, ko-te, doo, tsu-ki, ko-te, men"},k:"礼法",y:"れいほう",kn:"Prüfungsablauf",n:"Prüfungsablauf mit Reihō",s:"rei-hoo",l:"„Etikette“",d:"So zeigst du Kihon 1 und 2 in der Prüfung. Der Rahmen ist bei allen Kihon gleich, wie bei Nihon Kendo Kata: Rei am Anfang, vor jeder Form drei Schritte vor auf Schlagdistanz, nach jeder Form fünf kleine Schritte zurück, am Ende Rei. Danach tauscht ihr die Rollen.",cm:[
+["Rei","れい","rei","Neun Schritte Abstand, Bokuto in der rechten Hand (Sagetō), Verbeugung etwa 15°, Blick zum Partner."],
+["Taitō","たいとう","tai-too","Bokuto in die linke Hand an die Hüfte, Daumen am Tsuba. Drei große Schritte vor, rechts beginnend."],
+["Sonkyo","そんきょ","son-kjo","Beim dritten Schritt das Bokuto ziehen und in die Hocke, die Spitzen treffen sich. Aufstehen in Chūdan."],
+["Kamae o toku","かまえをとく","ka-ma-e o to-ku","Spitze nach unten links senken, fünf kleine Schritte zurück (links beginnend), Chūdan, drei Schritte vor. So vor jeder Form."],
+["Kihon ichi","きほんいち","ki-hon i-tschi","Men, Kote, Dō, Tsuki."],
+["Kihon ni","きほんに","ki-hon ni","Kote, Men."],
+["Osame-tō","おさめとう","o-sa-me-too","Sonkyo, Bokuto zurück an die linke Hüfte, aufstehen, fünf kleine Schritte zurück, Bokuto in die rechte Hand, Rei."]]},
 {t:"5",g:"Shinai",pk:"ab 14 J.",p:"Shinai auseinander- und wieder zusammenbauen (ab 14 Jahren)",k:"竹刀",y:"しない",kn:"Shinai zerlegen",n:"Shinai zerlegen und zusammenbauen",s:"schi-nai",l:"„Bambusschwert“",d:"Ab 14 Jahren zeigst du, dass du dein Shinai pflegen kannst. Zerlegen: Tsuba und Tsuba-dome abnehmen, den Knoten der Tsuru am Griff lösen, Naka-yui lockern, Saki-gawa und Tsuka-gawa abziehen. Jetzt die vier Stäbe auf Splitter und Risse prüfen. Zusammenbauen in umgekehrter Reihenfolge: Stäbe mit Chigiri und Saki-gomu zusammensetzen, Tsuka-gawa und Saki-gawa aufstecken, die Tsuru straff spannen und am Griff verknoten, Naka-yui etwa ein Viertel der Länge von der Spitze festbinden. Die Tsuru liegt auf dem Rücken des Shinai, gegenüber ist die Schneide.",cm:[
  ["Take","たけ","ta-ke","die vier Bambusstäbe"],
  ["Tsuka-gawa","つかがわ","tsu-ka-ga-wa","Lederhülle über dem Griff"],
@@ -120,7 +128,7 @@ const TSIDE=C(v3(3,1.3,.6),v3(0,.9,.6),330),TPAIR=C(v3(3.4,1.35,1.3),v3(0,.95,1.
 const THUMB={
  "Ayumi-ashi":{icon:"ayumi"},"Okuri-ashi":{icon:"okuri"},"Suri-ashi":{icon:"suri"},"Hiraki-ashi":{icon:"hiraki"},
  "Joge-buri":{t:1424,ci:0},"Shomen-Suburi":{t:1300,cam:TSIDE},"Naname-buri":{t:1150,cam:TFRONT},"Sayu-Men":{t:1400,ci:0},
- "Kihon 1":{t:1485,ci:1,f:1},"Kihon 2":{t:1435,ci:1,f:1},
+ "Kihon 1":{t:1485,ci:1,f:1},"Kihon 2":{t:1435,ci:1,f:1},"Prüfungsablauf":{t:9000,ci:0},
  "Chūdan-no-kamae":{t:0,cam:TSIDE},"Rei":{t:2000,cam:TSIDE,hl:"k",solo:1,p:{bend:.5}},"Sonkyo":{t:2400,ci:0},
  "Ki-ken-tai-itchi":{t:1100,ci:1,f:1},"Kiai":{t:2700,ci:0,kw:"Yaaa!",hl:"k",solo:1},"Zählen bis zehn":{t:600,ci:1,kw:"1, 2, 3"},
  "Onegaishimasu":{t:2000,cam:TPAIR},"Arigatō gozaimashita":{t:2000,ci:1},
