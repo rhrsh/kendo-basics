@@ -20,7 +20,8 @@ function figure(p,o,prims){
  const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2;
  const seg=(a,b,r,c,r2)=>prims.push({t:"s",a:W(a),b:W(b),r,r2:r2??r,c});
  const ball=(a,r,c)=>prims.push({t:"b",a:W(a),r,c});
- const foot=(x,z,h)=>{seg(v3(x,.045+.07*h,z-.08),v3(x,.035,z+.15),.05,CL.foot,.042);seg(v3(x,.22,z-.04),v3(x,.06+.07*h,z-.06),.036,CL.foot)};
+ // Fuß etwa 0,26 m lang (Ferse bis Zehen), Knöchel über der Ferse
+ const foot=(x,z,h)=>{seg(v3(x,.045+.07*h,z-.06),v3(x,.035,z+.12),.045,CL.foot,.038);seg(v3(x,.22,z-.03),v3(x,.06+.07*h,z-.05),.034,CL.foot)};
  foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
  if(o.prints&&o.fp){for(const [x,z,c] of [[p.rfx,p.rf,"#c0392b"],[p.lfx,p.lf,"#2b4a9a"]])o.fp.push({pts:[v3(x-.07,0,z-.11),v3(x+.07,0,z-.11),v3(x+.07,0,z+.2),v3(x-.07,0,z+.2)].map(W),c})}
  // sq: Hüfte senkt sich (Hocke), bend: Oberkörper neigt sich um die Hüfte nach vorne
@@ -31,12 +32,14 @@ function figure(p,o,prims){
  const U=q=>{const dy=q.y-.95,dz=q.z-bz;return v3(q.x,hy+dy*cb-dz*sb,bz+dz*cb+dy*sb)};
  const useg=(a,b,r,c,r2)=>seg(U(a),U(b),r,c,r2),uball=(a,r,c)=>ball(U(a),r,c),uflat=(a,r,c)=>prims.push({t:"b",a:W(U(a)),r,c,flat:1});
  for(const [hx,fx,fz,sx] of [[.09,p.rfx+.02,p.rf,1],[-.09,p.lfx-.02,p.lf,-1]]){
-  const Hp=v3(bx+hx,hy,bz),A=v3(fx,.27,fz),ll=Math.max(V.len(V.sub(A,Hp))/2+.004,.37*Math.min(1,sq/.12)),K=ik3(Hp,A,ll,ll,v3(sx*(.3+2.5*sq),0,1));
+  // Gezeichnet bis zum Knöchel auf 0,09 m (Ober- und Unterschenkel je 0,43 m, Knie auf etwa 0,5 m Höhe).
+  // Die Hüfthöhe hy bleibt davon unberührt, damit Hände, Arme und Abstände gleich bleiben.
+  const Hp=v3(bx+hx,hy,bz),A=v3(fx,.09,fz),ll=Math.max(V.len(V.sub(A,Hp))/2+.004,.43*Math.min(1,sq/.12)),K=ik3(Hp,A,ll,ll,v3(sx*(.3+2.5*sq),0,1));
   const Hm=V.add(A,V.mul(V.sub(K,A),-.05));seg(Hp,K,.13,col.hak,.15);prims.push({t:"s",a:W(K),b:W(v3(Hm.x,.2,Hm.z)),r:.15,r2:.19,c:col.hak,flat:1})}
  {const mid=v3(bx,hy-.02,bz),Kf=v3((p.rfx+p.lfx)/2,hy-.3,(p.rf+p.lf)/2+.025);seg(mid,Kf,.14,col.hak,.15);}
  useg(v3(bx-.1,.99,bz-.12),v3(bx+.1,.99,bz-.12),.045,col.hak);
  useg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);
- useg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.08,col.gi);
+ useg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.07,col.gi);
  const H=v3(bx,1.6,bz+.02);
  if(o.armor){
   // Tare: Gürtel und drei Lappen vorne
@@ -55,13 +58,15 @@ function figure(p,o,prims){
   // Kopf: eine Kugel, die Haare sind eine Kappe auf ihr (hinten oben, Haaransatz kurz vor dem Scheitel).
   // Der Rand der Kappe wird als 3D-Kreis auf der Kugel berechnet und im Bild auf die sichtbare Seite geklemmt.
   useg(v3(bx,1.42,bz),v3(bx,1.52,bz+.01),.055,CL.skin);
-  {const r=.1,dir=V.norm(v3(0,.75,-.66)),e1=v3(1,0,0),e2=V.cross(dir,e1),TH=f=>1.38+.3*Math.cos(f)**2+.3*Math.max(0,Math.sin(f)),cap=[];
+  // Kopf 0,18 m breit, mit Kinn 0,23 m hoch (Scheitel 1,70 m, Kinn 1,48 m)
+  uflat(v3(bx,1.545,bz+.045),.065,CL.skin);
+  {const H=v3(bx,1.61,bz+.02),r=.09,dir=V.norm(v3(0,.75,-.66)),e1=v3(1,0,0),e2=V.cross(dir,e1),TH=f=>1.38+.3*Math.cos(f)**2+.3*Math.max(0,Math.sin(f)),cap=[];
    // TH: Haaransatz über den Ohren und im Nacken tiefer als an der Stirn
    for(let k=0;k<=6;k++)for(let i=0,m=k?32:1;i<m;i++){const f=i/m*2*Math.PI,a=TH(f)*k/6,ca=Math.cos(a),sa=Math.sin(a),
      q=V.add(V.mul(dir,ca),V.add(V.mul(e1,sa*Math.cos(f)),V.mul(e2,sa*Math.sin(f))));cap.push(W(U(V.add(H,V.mul(q,r)))))}
    const C0=W(U(H)),wd=q=>V.norm(V.sub(W(U(V.add(H,q))),C0));
    // Ohren auf Höhe der Kopfmitte, leicht hinten; das abgewandte Ohr liegt hinter dem Kopf und verschwindet
-   for(const sx of [-1,1])prims.push({t:"b",a:W(U(V.add(H,v3(sx*.097,-.012,-.012)))),r:.022,c:CL.ear,flat:1});
+   for(const sx of [-1,1])prims.push({t:"b",a:W(U(V.add(H,v3(sx*.087,-.015,-.012)))),r:.022,c:CL.ear,flat:1});
    prims.push({t:"h",a:C0,r,c:CL.skin,hc:CL.hair,cap,dir:wd(dir),e1:wd(e1),e2:wd(e2),TH})}
  }
  // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand.
