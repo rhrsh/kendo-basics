@@ -9,7 +9,7 @@ function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/
  const al=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(a*a-al*al,0));let p=V.sub(pole,V.mul(ax,V.dot(pole,ax)));p=V.norm(p);
  return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
 const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
- kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
+ kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",foot:"#d9a47c",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
 const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ol:0,go:0,ox:0,oz:0};
 // ox/oz: Verschiebung der ganzen Figur im eigenen Rahmen (vor der Drehung yaw). Die Figur dreht sich um diesen Punkt,
 // so kann sie sich auf der Stelle umdrehen (Uchikomi) oder nach einem Schritt zum Partner wenden (Kihon 5).
@@ -20,7 +20,7 @@ function figure(p,o,prims){
  const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2;
  const seg=(a,b,r,c,r2)=>prims.push({t:"s",a:W(a),b:W(b),r,r2:r2??r,c});
  const ball=(a,r,c)=>prims.push({t:"b",a:W(a),r,c});
- const foot=(x,z,h)=>seg(v3(x,.04+.07*h,z-.08),v3(x,.035,z+.15),.05,CL.skin);
+ const foot=(x,z,h)=>{seg(v3(x,.045+.07*h,z-.08),v3(x,.035,z+.15),.05,CL.foot,.042);seg(v3(x,.22,z-.04),v3(x,.06+.07*h,z-.06),.036,CL.foot)};
  foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
  if(o.prints&&o.fp){for(const [x,z,c] of [[p.rfx,p.rf,"#c0392b"],[p.lfx,p.lf,"#2b4a9a"]])o.fp.push({pts:[v3(x-.07,0,z-.11),v3(x+.07,0,z-.11),v3(x+.07,0,z+.2),v3(x-.07,0,z+.2)].map(W),c})}
  // sq: Hüfte senkt sich (Hocke), bend: Oberkörper neigt sich um die Hüfte nach vorne
@@ -29,21 +29,33 @@ function figure(p,o,prims){
  const sq=p.sq||0,legMax=.76,hzMax=Math.max(...[[.09,p.rfx+.02,p.rf],[-.09,p.lfx-.02,p.lf]].map(([hx,fx,fz])=>Math.hypot(fx-bx-hx,fz-bz))),
   hy=Math.min(.95-sq,hzMax<legMax?.27+Math.sqrt(legMax*legMax-hzMax*hzMax):.27),cb=Math.cos(p.bend||0),sb=Math.sin(p.bend||0);
  const U=q=>{const dy=q.y-.95,dz=q.z-bz;return v3(q.x,hy+dy*cb-dz*sb,bz+dz*cb+dy*sb)};
- const useg=(a,b,r,c,r2)=>seg(U(a),U(b),r,c,r2),uball=(a,r,c)=>ball(U(a),r,c);
+ const useg=(a,b,r,c,r2)=>seg(U(a),U(b),r,c,r2),uball=(a,r,c)=>ball(U(a),r,c),uflat=(a,r,c)=>prims.push({t:"b",a:W(U(a)),r,c,flat:1});
  for(const [hx,fx,fz,sx] of [[.09,p.rfx+.02,p.rf,1],[-.09,p.lfx-.02,p.lf,-1]]){
   const Hp=v3(bx+hx,hy,bz),A=v3(fx,.27,fz),ll=Math.max(V.len(V.sub(A,Hp))/2+.004,.37*Math.min(1,sq/.12)),K=ik3(Hp,A,ll,ll,v3(sx*(.3+2.5*sq),0,1));
-  seg(Hp,K,.13,col.hak,.14);seg(K,A,.14,col.hak,.15)}
+  const Hm=V.add(A,V.mul(V.sub(K,A),-.05));seg(Hp,K,.13,col.hak,.15);prims.push({t:"s",a:W(K),b:W(v3(Hm.x,.2,Hm.z)),r:.15,r2:.19,c:col.hak,flat:1})}
+ {const mid=v3(bx,hy-.02,bz),Kf=v3((p.rfx+p.lfx)/2,hy-.3,(p.rf+p.lf)/2+.025);seg(mid,Kf,.14,col.hak,.15);}
+ useg(v3(bx-.1,.99,bz-.12),v3(bx+.1,.99,bz-.12),.045,col.hak);
  useg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);
  useg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.08,col.gi);
  const H=v3(bx,1.6,bz+.02);
  if(o.armor){
-  useg(v3(bx,1.12,bz+.09),v3(bx,1.32,bz+.1),.15,col.do);
+  // Tare: Gürtel und drei Lappen vorne
+  useg(v3(bx-.14,.97,bz+.12),v3(bx+.14,.97,bz+.12),.035,col.men);
+  for(const x of [-.1,0,.1])useg(v3(bx+x,.95,bz+.14),v3(bx+x*1.1,.8,bz+.17),.045,col.men,.05);
+  
+  // Dō: gewölbte Platte, oben Mune aus Leder
+  useg(v3(bx,1.07,bz+.09),v3(bx,1.26,bz+.11),.16,col.do,.15);
+  useg(v3(bx-.07,1.3,bz+.11),v3(bx+.07,1.3,bz+.11),.07,CL.kote);
   uball(H,.13,col.men);uball(v3(bx,1.58,bz+.1),.09,CL.grill);
-  useg(v3(bx+.15,1.55,bz),v3(bx+.2,1.38,bz+.02),.055,col.men);useg(v3(bx-.15,1.55,bz),v3(bx-.2,1.38,bz+.02),.055,col.men);
+  for(const y of [1.52,1.57,1.62,1.67])useg(v3(bx-.07,y,bz+.17),v3(bx+.07,y,bz+.17),.007,shade(CL.grill,-.45));
+
+  useg(v3(bx+.15,1.55,bz),v3(bx+.24,1.34,bz+.02),.06,col.men,.07);useg(v3(bx-.15,1.55,bz),v3(bx-.24,1.34,bz+.02),.06,col.men,.07);
   uball(v3(bx,1.62,bz-.12),.025,CL.himo);useg(v3(bx,1.62,bz-.13),v3(bx+.03,1.4,bz-.17),.012,CL.himo);useg(v3(bx,1.62,bz-.13),v3(bx-.04,1.41,bz-.16),.012,CL.himo);
  }else{
-  useg(v3(bx,1.44,bz+.01),v3(bx,1.52,bz+.01),.05,CL.skin);
-  uball(H,.105,CL.skin);uball(v3(bx,1.64,bz-.015),.1,CL.hair);
+  // Kopf: Hals, Gesicht, Haare als Kappe hinten oben, kleine Nase zeigt die Blickrichtung
+  useg(v3(bx,1.42,bz),v3(bx,1.52,bz+.01),.055,CL.skin);
+  uflat(H,.1,CL.skin);uflat(v3(bx,1.645,bz-.025),.098,CL.hair);
+  uflat(v3(bx,1.6,bz+.1),.022,CL.skin);
  }
  // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand.
  // ol: linke Hand lässt los und hängt seitlich. go: Schwert rutscht entlang seiner Achse um go zurück, der Bezugspunkt
@@ -52,11 +64,11 @@ function figure(p,o,prims){
  const d=V.norm(v3(p.dx,p.dy,p.dz)),Lr=v3(bx+p.lx,p.ly-sq,bz+p.lz),B0=V.sub(Lr,V.mul(d,p.go||0)),at=t=>V.add(B0,V.mul(d,t)),
   R=lerp(at(.24),U(v3(bx+.24,.8,bz+.04)),p.oh||0),L=lerp(Lr,U(v3(bx-.24,.8,bz+.04)),p.ol||0);
  if(o.weapon==="bokuto"){seg(at(-.03),at(.27),.017,CL.bok);ball(at(.28),.03,CL.tsuba);seg(at(.29),at(1.02),.016,CL.bok,.012);}
- else if(o.weapon){seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(1.03),at(1.15),.016,CL.tsuka);}
+ else if(o.weapon){seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(.86),at(.89),.02,CL.tsuka);seg(at(1.03),at(1.15),.016,CL.tsuka);}
  for(const [S,Hd,sx] of [[U(v3(bx-.19,1.42,bz)),L,-1],[U(v3(bx+.19,1.42,bz)),R,1]]){
   const E=ik3(S,Hd,ARM,ARM,v3(sx,-1,-.2));
   seg(S,E,.055,col.gi);
-  if(o.armor){seg(E,Hd,.05,CL.kote);ball(V.add(E,V.mul(V.sub(Hd,E),.35)),.06,CL.cuff);ball(Hd,.052,CL.kote)}
+  if(o.armor){seg(E,Hd,.055,CL.kote,.05);seg(V.add(E,V.mul(V.sub(Hd,E),.3)),V.add(E,V.mul(V.sub(Hd,E),.5)),.065,CL.cuff);ball(Hd,.058,CL.kote)}
   else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),Hd,.035,CL.skin);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);ball(Hd,.042,CL.skin)}
  }
  // Zusätzliche Punkte für Prüfwerkzeuge (tools/check-animations.js): Schultern, Hände, Hüften, Knöchel, Kopfmitte, Klingenanfang
@@ -66,13 +78,18 @@ function figure(p,o,prims){
 }
 // BOX: Bildausschnitt aller Figurenteile der letzten Szene [x0,y0,x1,y1], z. B. für Vorschaubilder
 let BOX=null;
+function shade(c,k){const h=c.replace('#','');let r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+ const f=x=>Math.round(k<0?x*(1+k):x+(255-x)*k);return'#'+[f(r),f(g),f(b)].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
 function renderPrims(cam,prims){
  const bx=[1e9,1e9,-1e9,-1e9],grow=(x,y,r)=>{bx[0]=Math.min(bx[0],x-r);bx[1]=Math.min(bx[1],y-r);bx[2]=Math.max(bx[2],x+r);bx[3]=Math.max(bx[3],y+r)};
- const it=prims.map(q=>{if(q.t==="b"){const P=cam(q.a);grow(P.x,P.y,q.r*P.s);return{z:P.z,s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(q.r*P.s)}" fill="${q.c}"/>`}}
+ const it=prims.map(q=>{if(q.t==="b"){const P=cam(q.a),r=q.r*P.s;grow(P.x,P.y,r);return{z:P.z+(q.dz||0),s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(r)}" fill="${q.c}"${r>2.5?` stroke="${shade(q.c,-.35)}" stroke-width=".6"`:""}/>`+(r>5&&!q.flat?`<circle cx="${n(P.x-r*.3)}" cy="${n(P.y-r*.35)}" r="${n(r*.35)}" fill="${shade(q.c,.2)}" opacity=".6"/>`:"")}}
   const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2,r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
-  if(Math.abs(r1-r2)<.6)return{z,s:`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${q.c}" stroke-width="${n(r1+r2)}" stroke-linecap="round"/>`};
+  if(Math.abs(r1-r2)<.6){const w=r1+r2,ol=w>3?`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${shade(q.c,-.35)}" stroke-width="${n(w+1.2)}" stroke-linecap="round"/>`:"";
+   const g=Math.atan2(B.y-A.y,B.x-A.x),ox=Math.sin(g)*w*.22,oy=-Math.cos(g)*w*.22,sg=oy<0?1:-1;
+   const hl=w>5?`<path d="M${n(A.x+sg*ox)} ${n(A.y+sg*oy)}L${n(B.x+sg*ox)} ${n(B.y+sg*oy)}" stroke="${shade(q.c,.18)}" stroke-width="${n(w*.3)}" stroke-linecap="round" opacity=".7"/>`:"";
+   return{z,s:ol+`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${q.c}" stroke-width="${n(w)}" stroke-linecap="round"/>`+hl}};
   const g=Math.atan2(B.y-A.y,B.x-A.x),nx=-Math.sin(g),ny=Math.cos(g);
-  return{z,s:`<path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" fill="${q.c}"/><circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" fill="${q.c}"/><circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" fill="${q.c}"/>`}});
+  return{z,s:`<path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" fill="${q.c}" stroke="${shade(q.c,-.35)}" stroke-width=".6"/><circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" fill="${q.c}"/>${q.flat?`<path d="M${n(A.x)} ${n(A.y)}L${n((B.x*2+A.x)/3)} ${n((B.y*2+A.y)/3)}" stroke="${shade(q.c,-.25)}" stroke-width="1"/>`:`<circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" fill="${q.c}"/>`}`}});
  BOX=bx;it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
 function lastBox(){return BOX}
 // Farben der Bühne, umschaltbar für den Dunkelmodus (setStage("dark"))

@@ -84,7 +84,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Vom Nutzer bestätigt: Kirikaeshi ohne Motodachi ohne Tai-atari. Prüfungsablauf (Bokuto beim Rei in der rechten Hand, Kamae lösen nach Kata-Etikette) passt; ob vorher eine Verbeugung zum Prüfungstisch (Shōmen ni rei) kommt, weiß der Nutzer nicht, deshalb nicht animiert.
 - 5. Kyu, angenommen und nicht mit dem Verein abgestimmt: Uchikomi ohne Motodachi als Durchgänge mit Durchgehen und Umdrehen; Kihon 5 endet schräg versetzt (Kakarite etwa 0,45 m rechts), weil der Bokuto-Abstand kein volles Vorbeigehen erlaubt. Figuren tragen auch im 5. Kyu Rüstung, obwohl sie erst ab 4. Kyu Pflicht ist.
 - Schrittfolge bei Sayu-Men ist angenommen (Schlag beim Vorgehen, ohne Schlag zurück) und nicht mit dem Verein abgestimmt. Verbreitet ist auch: vor mit linkem Men, zurück mit rechtem Men.
-- Figuren sind bewusst einfach (Kapseln). Mögliche Verbesserungen: Hakama als Rock-Form, Tare, Handgelenk-Einschnappen.
+- Figuren (v57, Entwurf vom Nutzer gutgeheißen: „Man kann vor allem die Füße besser sehen. Noch nicht ideal, aber besser“): Hakama als weite Hosenbeine mit geradem Saum (`flat`) auf 0,2 m Höhe, Füße und Knöchel darunter sichtbar und etwas dunkler als die Haut (`CL.foot`, Kontrast zum Boden). Tare, Dō mit Mune, Men-Gitter, Kote mit Bund, Nakayui am Shinai. `renderPrims` zeichnet dunklere Umrisse und leichte Glanzlichter (`shade`). Kopf ohne Rüstung: Hals, Gesicht, Haare als Kappe hinten oben, kleine Nase für die Blickrichtung, ohne Glanzlicht (`uflat`), weil die Köpfe in den Kihon sonst merkwürdig aussahen. Mögliche nächste Schritte: Füße noch deutlicher, Handgelenk-Einschnappen.
 - Mögliche Funktion: eigene Trainingsclips hochladen.
 
 ## Prüfen
