@@ -48,7 +48,7 @@ function figure(p,o,prims){
   const Hm=V.add(A,V.mul(V.sub(K,A),-.05));seg(Hp,K,.13,col.hak,.15);prims.push({t:"s",a:W(K),b:W(v3(Hm.x,.2,Hm.z)),r:.15,r2:.19,c:col.hak,flat:1})}
  {const mid=v3(bx,hy-.02,bz),Kf=v3((p.rfx+p.lfx)/2,hy-.3,(p.rf+p.lf)/2+.025);seg(mid,Kf,.14,col.hak,.15);}
  useg(v3(bx-.1,.99,bz-.12),v3(bx+.1,.99,bz-.12),.045,col.hak);
- const PU=(x,y,z)=>W(U(v3(bx+x,y,bz+z))),pc=(a,b,r,r2)=>({a:PU(...a),b:PU(...b),r,r2:r2??r}),lc=shade(col.gi,lum(col.gi)<.4?.22:-.28);
+ let TP=null;const PU=(x,y,z)=>W(U(v3(bx+x,y,bz+z))),pc=(a,b,r,r2)=>({a:PU(...a),b:PU(...b),r,r2:r2??r}),lc=shade(col.gi,lum(col.gi)<.4?.22:-.28);
  if(o.armor){useg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);useg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.07,col.gi)}
  else{
   // Oberkörper ohne Innenlinien (wie der Fuß): Rumpf, schräge Schultern (Nacken zur Schulter abfallend), runde Schultergelenke.
@@ -56,7 +56,7 @@ function figure(p,o,prims){
   // Der Kragen hat die Farbe der Jacke und ist nur an seinen Kanten zu sehen (feine Linien, kein Wulst).
   const ln=pts=>({line:pts.map(q=>PU(...q)),c:lc});
   prims.push({t:"f",c:col.gi,oc:shade(col.gi,-.35),ow:1.2,fwd:V.norm(V.sub(PU(0,1.3,1),PU(0,1.3,0))),
-   parts:[pc([0,.98,0],[0,1.3,0],.17),pc([-.055,1.43,0],[-.19,1.415,0],.072,.066),pc([.055,1.43,0],[.19,1.415,0],.072,.066),pc([-.19,1.415,0],[-.19,1.42,0],.072),pc([.19,1.415,0],[.19,1.42,0],.072)],
+   parts:TP=[pc([0,.98,0],[0,1.3,0],.17),pc([-.055,1.43,0],[-.19,1.415,0],.072,.066),pc([.055,1.43,0],[.19,1.415,0],.072,.066),pc([-.19,1.415,0],[-.19,1.42,0],.072),pc([.19,1.415,0],[.19,1.42,0],.072)],
    deco:[{poly:[[-.05,1.475,.05],[.05,1.475,.05],[.004,1.35,.15]].map(q=>PU(...q)),c:CL.skin},
     ln([[.05,1.475,.05],[.004,1.35,.16]]),ln([[.092,1.455,.07],[.052,1.375,.15],[.03,1.335,.162]]),
     ln([[-.05,1.475,.05],[.004,1.35,.16],[.09,1.15,.17]]),ln([[-.092,1.455,.07],[-.03,1.32,.162],[.046,1.13,.17]])]});
@@ -85,11 +85,10 @@ function figure(p,o,prims){
      q=V.add(V.mul(dir,ca),V.add(V.mul(e1,sa*Math.cos(f)),V.mul(e2,sa*Math.sin(f))));cap.push(W(U(V.add(H,V.mul(q,r)))))}
    const C0=W(U(H)),wd=q=>V.norm(V.sub(W(U(V.add(H,q))),C0));
    // Ohren auf Höhe der Kopfmitte, leicht hinten; das abgewandte Ohr liegt hinter dem Kopf und verschwindet
-   // Hals, Kragen im Nacken (halber Ring), Ohren, Augen und Nase gehören zum Kopf (eine Form, keine Innenlinien)
-   const ring=[];for(let i=0;i<6;i++){const g0=i/6*Math.PI,g1=(i+1)/6*Math.PI;ring.push(pc([.062*Math.cos(g0),1.475,-.005-.062*Math.sin(g0)],[.062*Math.cos(g1),1.475,-.005-.062*Math.sin(g1)],.019))}
+   // Hals, Ohren, Augen und Nase gehören zum Kopf (eine Form, keine Innenlinien)
    const HP=q=>W(U(V.add(H,q)));
    prims.push({t:"h",a:C0,jaw:W(U(v3(bx,1.55,bz+.04))),jr:.07,r,c:CL.skin,hc:CL.hair,cap,capN:32,dir:wd(dir),e1:wd(e1),e2:wd(e2),TH,
-    neck:pc([0,1.455,-.008],[0,1.56,0],.05),ring,lc:col.gi,ears:[-1,1].map(sx=>HP(v3(sx*.088,-.012,-.008))),eyes:[-1,1].map(sx=>HP(v3(sx*.034,.004,.082))),nose:HP(v3(0,-.024,.091))})}
+    neck:pc([0,1.455,-.008],[0,1.56,0],.05),fwd:V.norm(V.sub(PU(0,1.3,1),PU(0,1.3,0))),torso:TP,ears:[-1,1].map(sx=>HP(v3(sx*.088,-.012,-.008))),eyes:[-1,1].map(sx=>HP(v3(sx*.034,.004,.082))),nose:HP(v3(0,-.024,.091))})}
  }
  // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand.
  // ol: linke Hand lässt los und hängt seitlich. go: Schwert rutscht entlang seiner Achse um go zurück, der Bezugspunkt
@@ -140,7 +139,7 @@ function renderPrims(cam,prims){
    return{z:zs/parts.length,s:caps.map(f=>f(`fill="${oc}" stroke="${oc}" stroke-width="${ow}" stroke-linejoin="round"`)).join("")+caps.map(f=>f(`fill="${c}"`)).join("")}};
  // Blickrichtung der Kamera (Richtung zunehmender Tiefe) an einem Punkt
  const fdir=C=>{const f0=cam(C).z;return V.norm(v3(cam(V.add(C,v3(.01,0,0))).z-f0,cam(V.add(C,v3(0,.01,0))).z-f0,cam(V.add(C,v3(0,0,.01))).z-f0))};
- const it=prims.map(q=>{if(q.t==="h"){const P=cam(q.a),R=q.r*P.s,C=q.a,f=fdir(C);grow(P.x,P.y,R);
+ const it=prims.map(q=>{if(q.t==="h"){let mk="";const P=cam(q.a),R=q.r*P.s,C=q.a,f=fdir(C);grow(P.x,P.y,R);
    // Haare: sichtbare Flächen der Kappe als Netz (der Haaransatz bleibt rund), auf den Kopfkreis zugeschnitten
    const cp=q.cap.map(v=>{const Q=cam(v);return[Q.x,Q.y,V.dot(V.norm(V.sub(v,C)),f)]}),N=q.capN,id=(k,i)=>k?1+(k-1)*N+(i%N):0,face=[];
    for(let k=0;k<6;k++)for(let i=0;i<N;i++){const ix=k?[id(k,i),id(k+1,i),id(k+1,i+1),id(k,i+1)]:[0,id(1,i),id(1,i+1)];
@@ -154,10 +153,14 @@ function renderPrims(cam,prims){
     quad=`M${n(P.x+k1[0]*R)} ${n(P.y+k1[1]*R)}L${n(J.x+k1[0]*JR)} ${n(J.y+k1[1]*JR)}L${n(J.x+k2[0]*JR)} ${n(J.y+k2[1]*JR)}L${n(P.x+k2[0]*R)} ${n(P.y+k2[1]*R)}Z`,
     NA=cam(q.neck.a),NB=cam(q.neck.b),nr1=q.neck.r*NA.s,nr2=q.neck.r*NB.s,ng=Math.atan2(NB.y-NA.y,NB.x-NA.x),nx=-Math.sin(ng),ny=Math.cos(ng),
     neck=a=>cc(NA.x,NA.y,nr1,a)+cc(NB.x,NB.y,nr2,a)+`<path d="M${n(NA.x+nx*nr1)} ${n(NA.y+ny*nr1)}L${n(NB.x+nx*nr2)} ${n(NB.y+ny*nr2)}L${n(NB.x-nx*nr2)} ${n(NB.y-ny*nr2)}L${n(NA.x-nx*nr1)} ${n(NA.y-ny*nr1)}Z" ${a}/>`,
-    shape=a=>neck(a)+ears.replaceAll("FILL",a)+cc(J.x,J.y,JR,a)+cc(P.x,P.y,R,a)+`<path d="${quad}" ${a}/>`;
+    low=a=>neck(a)+cc(J.x,J.y,JR,a)+`<path d="${quad}" ${a}/>`,
+    shape=a=>(mk?`<g mask="url(#${mk})">${low(a)}</g>`:low(a))+ears.replaceAll("FILL",a)+cc(P.x,P.y,R,a);
    // Kragen im Nacken: Teile hinter dem Hals vor dem Kopf zeichnen, Teile davor danach
-   const nz=(NA.z+NB.z)/2,rb=[],ra=[];for(const r of q.ring)((cam(r.a).z+cam(r.b).z)/2>nz-.03?rb:ra).push(r);
-   const rs=L=>L.length?comp(L,q.lc,shade(q.lc,-.35),1.2).s:"";
+   // Von hinten gesehen liegt der Kopf in der Reihenfolge hinter dem Rumpf: Die Jacke verdeckt den Halsansatz (durchgehend
+   // Jackenfarbe im Nacken). Ein eigener Kragenring wirkte wie eine Wurst und ploppte je nach Blickwinkel auf.
+   const bk=V.dot(q.fwd,f)>.35;let mdef="";
+   // Von hinten: Hals und Kinn nur dort zeichnen, wo die Jacke nicht davorliegt (Maske aus dem Umriss des Oberkörpers)
+   if(bk&&q.torso){mk="nm"+(++HID);mdef=`<mask id="${mk}" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><rect x="-2000" y="-2000" width="5000" height="5000" fill="#fff"/>${comp(q.torso,"#000","#000",0).s}</mask>`}
    const vis=v=>V.dot(V.norm(V.sub(v,C)),f);let feat="";
    // Ohren gehören zur Form (stehen am Umriss etwas ab), die zugewandte Ohrmuschel bekommt innen einen dunkleren Fleck
    let ears="";for(const e of q.ears){const d=vis(e);if(d<.12){const E=cam(e),w=Math.max(.4,Math.min(1,.3-d)),el=`<ellipse cx="${n(E.x)}" cy="${n(E.y)}" rx="${n(.014*E.s*w)}" ry="${n(.021*E.s)}" `;ears+=el+`FILL/>`;
@@ -166,8 +169,8 @@ function renderPrims(cam,prims){
    for(const e of q.eyes){const d=vis(e);if(d<-.2){const E=cam(e);feat+=`<ellipse cx="${n(E.x)}" cy="${n(E.y)}" rx="${n(.0065*E.s*Math.max(.35,Math.min(1,-d*1.3)))}" ry="${n(.0095*E.s)}" fill="${CL.hair}"/>`}}
    // Nase nur als kleine Beule am Umriss (Teil der Form), von vorne unsichtbar
    {const d=vis(q.nose);if(d<.25&&d>-.45){const E=cam(q.nose);ears+=`<circle cx="${n(E.x)}" cy="${n(E.y)}" r="${n(.012*E.s)}" FILL/>`}}
-   return{z:P.z-q.r*.8,s:rs(rb)+shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
-    (face.length?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="${face.join("")}" fill="${q.hc}" stroke="${q.hc}" stroke-width=".6" stroke-linejoin="round"/>`:"")+feat+rs(ra)}}
+   return{z:P.z-q.r*.8,s:mdef+shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
+    (face.length?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="${face.join("")}" fill="${q.hc}" stroke="${q.hc}" stroke-width=".6" stroke-linejoin="round"/>`:"")+feat}}
   if(q.t==="k"){const r=comp(q.parts,q.c,shade(q.c,-.35),1.2);r.z+=q.dz;return r}
   if(q.t==="f"){const r=comp(q.parts,q.c,q.oc||shade(q.c,-.45),q.ow||1.6);
    // deco: Kragen und Haut vorne, nur wenn die Brust zur Kamera zeigt
