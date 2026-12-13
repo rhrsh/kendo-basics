@@ -153,7 +153,11 @@ const FT=(x,y,side,o=1,r=0,sc=1)=>{const m=side==="R"?1:-1,c="#7d6234";
 const FR="R",FL="L",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
  SLIDE=(x,y0,y1,o=.15)=>`<path d="M${x} ${y0}V${y1}" stroke="#7d6234" stroke-width="5" stroke-linecap="round" opacity="${o}"/>`,
  // Bewegungslinien wie im Comic: drei Striche hinter dem Fuß, Länge = Weg, den er gerade gegangen ist
- SPD=(x,y,len)=>[-2.6,0,2.6].map((dx,k)=>`<path d="M${x+dx} ${y}v${len*(k===1?1:.7)}" stroke="#8a8f9c" stroke-width="1.3" stroke-linecap="round"/>`).join("");
+ SPD=(x,y,len)=>[-2.6,0,2.6].map((dx,k)=>`<path d="M${x+dx} ${y}v${len*(k===1?1:.7)}" stroke="#8a8f9c" stroke-width="1.3" stroke-linecap="round"/>`).join(""),
+ // dieselben Linien schräg (Winkel a im Uhrzeigersinn, 0 = nach hinten)
+ SPR=(x,y,len,a)=>`<g transform="rotate(${a} ${x} ${y})">${SPD(x,y,len)}</g>`,
+ // Schleifspur: Fuß bleibt am Boden (Suri-ashi)
+ SLB=(x,y0,y1)=>`<path d="M${x} ${y0}V${y1}" stroke="#7d6234" stroke-width="6" stroke-linecap="round" opacity=".22"/>`;
 const TICON={
  bokuto:'<path d="M7 41 Q24 26 43 6" stroke="#b07a3c" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M7 41 L15 33.4" stroke="#5a3a1c" stroke-width="5" stroke-linecap="round"/><ellipse cx="16.4" cy="32.2" rx="1.6" ry="4.6" transform="rotate(43 16.4 32.2)" fill="#2b2b2b"/>',
  // Fußarbeit als ein großer Moment mit Bewegungslinien (v93, Variante G, vom Nutzer gewählt; vorher bewegte Vorschaubilder)
@@ -161,16 +165,16 @@ const TICON={
  ayumi:FT(17,19,FL,1,0,1.25)+SPD(17,27,14)+FT(32,32,FR,1,0,1.25),
  // Nachziehschritt: rechts vorne, links hinten, beide mit kurzen Linien – sie rücken gemeinsam vor, die Reihenfolge bleibt
  okuri:FT(31,17,FR,1,0,1.25)+SPD(31,25,6)+FT(17,33,FL,1,0,1.25)+SPD(17,41,6),
- // Gleitschritt: Füße bleiben am Boden, Spuren zeigen das Gleiten
- suri:SLIDE(31,40,14,.3)+SLIDE(17,46,23,.3)+FT(31,12,FR)+FT(17,21,FL),
- // Seitlicher Ausweichschritt: schräg zur Seite, Körper dreht zum Partner
+ // Gleitschritt (v94 im Stil von Ayumi/Okuri): große Abdrücke, die Füße bleiben am Boden, deshalb statt Bewegungslinien eine Schleifspur
+ suri:SLB(31,24,44)+FT(31,15,FR,1,0,1.25)+SLB(17,40,48)+FT(17,31,FL,1,0,1.25),
  // Zählen: Ziffern 1, 2, 3 in Rot (Lautschrift ist in der Liste nicht erwünscht)
  count:'<text x="24" y="32" text-anchor="middle" font-size="19" font-weight="800" font-style="italic" fill="#b8361f">1·2·3</text>',
  // Shinai zerlegt: Griff mit Tsuka-gawa und Tsuba, die vier Stäbe gespreizt, Saki-gawa abgenommen
  shinai:'<path d="M9 40 L17 32" stroke="#efe6d2" stroke-width="6" stroke-linecap="round"/><ellipse cx="18.2" cy="30.8" rx="1.7" ry="5" transform="rotate(45 18.2 30.8)" fill="#2b2b2b"/>'+
   '<g stroke="#d4a85a" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M20 29 L36 9"/><path d="M20 29 L39 12"/><path d="M20 29 L33 7"/><path d="M20 29 L41 15"/></g>'+
   '<path d="M37 5.5 l5 5" stroke="#efe6d2" stroke-width="4.5" stroke-linecap="round"/>',
- hiraki:FT(20,30,FR,.3)+FT(12,38,FL,.3)+FT(36,20,FR,1,-25)+FT(27,27,FL,1,-25)+ARR("M14 18L30 8M24 7l6 1-2 6")};
+ // Seitlicher Ausweichschritt: beide Füße schräg zur Seite versetzt und zum Partner gedreht, Bewegungslinien schräg dahinter
+ hiraki:SPR(33,25,8,58)+FT(31,19,FR,1,-25,1.25)+SPR(22,35,8,58)+FT(20,29,FL,1,-25,1.25)};
 const TCACHE={};
 function thumb(x){const nm=x.tk||x.kn||x.n,sp=THUMB[nm];
  if(!sp||!EX[sp.a||x.a]&&!sp.icon)return`<span class="th">${ICON.spk.replace('<svg','<svg class="ic"')}</span>`;
