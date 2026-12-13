@@ -10,7 +10,7 @@ function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/
  return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
 const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
  kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",foot:"#d9a47c",ear:"#dcae88",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
-const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ol:0,go:0,ox:0,oz:0};
+const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,fk:0,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ol:0,go:0,ox:0,oz:0};
 // ox/oz: Verschiebung der ganzen Figur im eigenen Rahmen (vor der Drehung yaw). Die Figur dreht sich um diesen Punkt,
 // so kann sie sich auf der Stelle umdrehen (Uchikomi) oder nach einem Schritt zum Partner wenden (Kihon 5).
 function toW(place,p,q){const py=place.yaw,c0=Math.cos(py),s0=Math.sin(py),ox=p.ox||0,oz=p.oz||0,yaw=py+(p.yaw||0),cs=Math.cos(yaw),sn=Math.sin(yaw);
@@ -26,14 +26,14 @@ function figure(p,o,prims){
  const ball=(a,r,c)=>prims.push({t:"b",a:W(a),r,c});
  // Fuß etwa 0,26 m lang: Ferse, Mittelfuß bis zum Ballen, Zehen. h hebt die Ferse an, der Fuß kippt dabei um den Ballen.
  // Schatten: Sohle als Fläche auf dem Boden, blasser, wo der Fuß abhebt (Ferse).
- const foot=(x,z,h)=>{const hy0=.035+.075*h,heel=v3(x,hy0+.005,z-.055),ballp=v3(x,.03,z+.075),toe=v3(x,.024,z+.125);
+ const foot=(x,z,h,ly=0)=>{const hy0=.035+.075*h+ly,heel=v3(x,hy0+.005,z-.055),ballp=v3(x,.03+ly,z+.075),toe=v3(x,.024+ly,z+.125);
   const ank=v3(x,hy0+.045,z-.035);
   // Fuß als eine Form (Primitiv "f"): Ferse, Spann, Zehen und Knöchel ohne Innenlinien, mit kräftigerem Umriss
-  const big=v3(x+(x<bx?.012:-.012),.026,z+.11);
-  prims.push({t:"f",c:CL.foot,parts:[[heel,ballp,.034,.038],[ank,ballp,.034,.032],[ballp,toe,.036,.026],[ballp,big,.03,.024],[v3(x,.22,z-.03),ank,.033,.034]].map(([a,b,r,r2])=>({a:W(a),b:W(b),r,r2}))});
+  const big=v3(x+(x<bx?.012:-.012),.026+ly,z+.11);
+  prims.push({t:"f",c:CL.foot,parts:[[heel,ballp,.034,.038],[ank,ballp,.034,.032],[ballp,toe,.036,.026],[ballp,big,.03,.024],[v3(x,.22+ly,z-.03),ank,.033,.034]].map(([a,b,r,r2])=>({a:W(a),b:W(b),r,r2}))});
   if(o.sh)o.sh.push({pts:[[-.045,-.08],[.045,-.08],[.055,.06],[.045,.15],[-.045,.15],[-.05,.06]].map(([a,b])=>W(v3(x+a*(b<0?1-.4*h:1),0,z+b+(b<0?.04*h:0)))),a:.3-.12*h})};
  if(o.sh){const pts=[];for(let i=0;i<20;i++){const g=i/20*2*Math.PI;pts.push(W(v3(bx+.26*Math.cos(g),0,bz+.2*Math.sin(g))))}o.sh.push({pts,a:.12})}
- foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
+ foot(p.rfx,p.rf,p.rh,p.ry||0);foot(p.lfx,p.lf,p.lh);
  // sq: Hüfte senkt sich (Hocke), bend: Oberkörper neigt sich um die Hüfte nach vorne
  // Weiter Stand: Hüfte sinkt so weit, dass beide Beine (Hüfte–Knöchel höchstens 0,76 m) den Boden erreichen.
  // Die Hände sinken nicht mit, damit Treffpunkte erhalten bleiben.
@@ -41,10 +41,10 @@ function figure(p,o,prims){
   hy=Math.min(.95-sq,hzMax<legMax?.27+Math.sqrt(legMax*legMax-hzMax*hzMax):.27),cb=Math.cos(p.bend||0),sb=Math.sin(p.bend||0);
  const U=q=>{const dy=q.y-.95,dz=q.z-bz;return v3(q.x,hy+dy*cb-dz*sb,bz+dz*cb+dy*sb)};
  const useg=(a,b,r,c,r2)=>seg(U(a),U(b),r,c,r2),uball=(a,r,c)=>ball(U(a),r,c),uflat=(a,r,c)=>prims.push({t:"b",a:W(U(a)),r,c,flat:1});
- for(const [hx,fx,fz,sx] of [[.09,p.rfx+.02,p.rf,1],[-.09,p.lfx-.02,p.lf,-1]]){
+ for(const [hx,fx,fz,sx,fy] of [[.09,p.rfx+.02,p.rf,1,p.ry||0],[-.09,p.lfx-.02,p.lf,-1,0]]){
   // Gezeichnet bis zum Knöchel auf 0,09 m (Ober- und Unterschenkel je 0,43 m, Knie auf etwa 0,5 m Höhe).
   // Die Hüfthöhe hy bleibt davon unberührt, damit Hände, Arme und Abstände gleich bleiben.
-  const Hp=v3(bx+hx,hy,bz),A=v3(fx,.09,fz),ll=Math.max(V.len(V.sub(A,Hp))/2+.004,.43*Math.min(1,sq/.12)),K=ik3(Hp,A,ll,ll,v3(sx*(.3+2.5*sq),0,1));
+  const Hp=v3(bx+hx,hy,bz),A=v3(fx,.09+fy,fz),ll=Math.max(V.len(V.sub(A,Hp))/2+.004,.43*Math.min(1,sq/.12)),K=ik3(Hp,A,ll,ll,v3(sx*(.3+2.5*sq),0,1));
   const Hm=V.add(A,V.mul(V.sub(K,A),-.05));seg(Hp,K,.13,col.hak,.15);prims.push({t:"s",a:W(K),b:W(v3(Hm.x,.2,Hm.z)),r:.15,r2:.19,c:col.hak,flat:1})}
  {const mid=v3(bx,hy-.02,bz),Kf=v3((p.rfx+p.lfx)/2,hy-.3,(p.rf+p.lf)/2+.025);seg(mid,Kf,.14,col.hak,.15);}
  useg(v3(bx-.1,.99,bz-.12),v3(bx+.1,.99,bz-.12),.045,col.hak);
@@ -250,7 +250,10 @@ function stepFeet(q,a,b,u){
 // Ausholen zurückgetreten), laufen beide Füße mit dem Schlag und setzen im Treffer auf, statt dass der große Schritt vorher ausläuft.
 function hitFeet(q,a,b,u,e0,ts){const mz=(b.rf+b.lf)-(a.rf+a.lf),dr=Math.abs(b.rf-a.rf),dl=Math.abs(b.lf-a.lf),both=dr>=.03&&dl>=.03&&Math.min(dr,dl)>=.25*Math.max(dr,dl);
  const part=dr>=.03&&dl>=.03&&!both,lead=mz>=0?RF:LF,trail=mz>=0?LF:RF,eL=e0!=null?(part&&mz<0?u**1.4:e0):mz>=0?2*u*u-u*u*u:part?u**1.4:u*u,t0=Math.abs(b.lf-a.lf)>.5?.1:.3,eT=both?(ts?Math.max(0,(u-t0)/(1-t0))**1.6:Ez(Math.max(0,(u-t0)/(1-t0)))):eL;
- for(const f of lead)q[f]=lerp(a[f],b[f],eL);for(const f of trail)q[f]=lerp(a[f],b[f],eT)}
+ for(const f of lead)q[f]=lerp(a[f],b[f],eL);for(const f of trail)q[f]=lerp(a[f],b[f],eT);
+ // Fumikomi (fk in der Trefferpose): Der rechte Fuß hebt leicht ab, fliegt flach nach vorne und setzt im Treffer flach auf.
+ // Höhe nach Schrittlänge (höchstens 7 cm), Abheben früh, Aufsetzen steil (Stampfen). Ändert keine Treffpunkte.
+ if(b.fk&&mz>0){const dz=b.rf-a.rf,H=Math.min(.07,.03+.08*dz);if(dz>.05){q.ry=H*Math.sin(Math.PI*u**.75);q.rh=0}}}
 // Handgelenk-Einschnappen: Im Schlag laufen die Hände etwas voraus (eh = e + WS·sin(πe)) und werden zum Treffer hin
 // langsamer, die Klinge dreht mit voller Geschwindigkeit weiter. In den letzten Momenten klappt die Klinge also über
 // die Handgelenke auf das Ziel. Anfang und Ende bleiben gleich (Treffpunkte unverändert). Nicht bei Tsuki, Kiai und
@@ -315,7 +318,8 @@ EX.ayumi={prints:true,figs:SOLO,cams:[["Von der Seite",camLaneSide],["Schräg vo
 EX.hiraki={prints:true,figs:SOLO,cams:[["Schräg von hinten",camFeet],["Von vorne",camFrontS]],fr:solo([
  [500,{rfx:.42,rf:.42},"Rechter Fuß schräg nach rechts vorne"],[400,{lfx:.24,lf:.1,yaw:-.5},"Linker zieht nach, Körper dreht zur Mitte"],[500,{},""],
  [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"],
- [500,{lfx:-.36,lf:.12},"Linker Fuß schräg nach links vorne"],[400,{rfx:-.12,rf:.42,yaw:.5},"Rechter zieht nach, Körper dreht zur Mitte"],[500,{},""],
+ // Nach links führt der linke Fuß und bleibt vorne, der rechte wird zum hinteren Fuß (kendo-guide.com, Footwork: Hiraki-ashi)
+ [500,{lfx:-.42,lf:.42},"Linker Fuß schräg nach links vorne"],[400,{rfx:-.24,rf:.1,yaw:.5},"Rechter zieht nach und bleibt hinten, Körper dreht zur Mitte"],[500,{},""],
  [700,{rfx:.1,rf:.15,lfx:-.1,lf:-.2,yaw:0},"Zurück"]])};
 // Spitze endet auf Kopfhöhe des gedachten Gegners (~1,6 m)
 const SHO=reach({lx:0,ly:1.4,lz:.45,dx:0,dy:.17,dz:1});
@@ -455,22 +459,25 @@ const KKM=aim(v3(0,1.68,1.5),{lx:0,ly:1.32,lz:.45},1.15,{kv:1});
 const KTR={lx:.02,ly:1.7,lz:.2,dx:.6,dy:.78,dz:-.15},KTL={lx:-.02,ly:1.7,lz:.2,dx:-.6,dy:.78,dz:-.15};
 const K5ST=.3;
 // Okuri-ashi über eine Strecke: n Schritte, jeweils rechts vor, links zieht nach (deutlich sichtbare Bahn)
-function k5Walk(r0,l0,D,n,cap,ex){const out=[];for(let i=1;i<=n;i++){const d=D*i/n;
- out.push([210,{rf:r0+d,...(i===1?ex||{}:{})},i===1?cap:"","",1],[200,{lf:l0+d},""])}return out}
+function k5Walk(r0,l0,D,n,cap,ex,du){const out=[];for(let i=1;i<=n;i++){const d=D*i/n,[a,b]=du?du[i-1]:[210,200];
+ out.push([a,{rf:r0+d,...(i===1?ex||{}:{})},i===1?cap:"","",1],[b,{lf:l0+d},""])}return out}
+// Durchgehen nach dem Schlag mit Schwung (kendo-guide.com, Q&A Fumikomi: nach dem Schlag läuft der Körper weiter,
+// man kann nicht sofort anhalten): direkt nach dem Nachziehen des linken Fußes schnelle Okuri-ashi-Schritte, die langsamer werden.
+const RUSH=[[180,165],[195,175],[225,195],[260,220]];
 function k5Back(r0,l0,D,cap){const n=Math.ceil(D/.3-1e-9),out=[];for(let i=1;i<=n;i++){const d=D*i/n;
  out.push([300,{lf:l0-d},i===1?cap:"","",1],[260,{rf:r0-d},""])}return out}
-function k5Kiri(S0,last){const out=[[650,{...UP,...k5At({},S0),f:0,kv:0},"Ausholen"],[300,{...k5At(KKM,S0+.5),lf:-.2+S0},"Shōmen: großer Schritt vor, rechter Fuß setzt mit dem Treffer auf","Men!"]];
+function k5Kiri(S0,last){const out=[[650,{...UP,...k5At({},S0),f:0,kv:0},"Ausholen"],[300,{...k5At(KKM,S0+.5),lf:-.2+S0,fk:1},"Shōmen: großer Schritt vor, rechter Fuß setzt mit dem Treffer auf (Fumikomi)","Men!"]];
  let S=S0+.5;const side=i=>i%2===0?[KTR,KKA,"linke Kopfseite"]:[KTL,KKB,"rechte Kopfseite"];
  if(last)return out;
  for(let i=0;i<4;i++){const [tl,hb,nm]=side(i);S+=K5ST;
-  out.push([260,{...UP,lf:-.2+S-K5ST,f:0,kv:0},"Ausholen, gerade über den Kopf, linker Fuß zieht nach","",1],[80,tl,"","",1],[170,{...k5At(hb,S),lf:-.2+S-K5ST},`Men auf die ${nm}, rechter Fuß setzt mit dem Treffer auf`,"Men!"])}
+  out.push([260,{...UP,lf:-.2+S-K5ST,f:0,kv:0,fk:0},"Ausholen, gerade über den Kopf, linker Fuß zieht nach","",1],[80,tl,"","",1],[170,{...k5At(hb,S),lf:-.2+S-K5ST},`Men auf die ${nm}, rechter Fuß setzt mit dem Treffer auf`,"Men!"])}
  out.push([200,{lf:-.2+S},"Linker Fuß zieht nach"]);
  for(let i=0;i<5;i++){const [tl,hb,nm]=side(i);S-=K5ST;
   out.push([270,{...UP,lf:-.2+S,f:0,kv:0},"Ausholen, linker Fuß tritt zurück","",1],[80,tl,"","",1],[170,k5At(hb,S),`Men auf die ${nm}, rechter Fuß folgt zurück`,"Men!"])}
  out.push([500,{...KH,...k5At({},S0),f:0,kv:0},"Abstand nehmen, Chūdan-no-kamae"],[250,{},""]);return out}
 EX.kirikaeshi={figs:SOLO,cams:[["Schräg von hinten",C(v3(1.7,2.0,-1.9),v3(0,1.05,1.1),310)],["Von der Seite",C(v3(4.1,1.5,1.1),v3(0,1.0,1.1),330)]],fr:solo([
  [500,{},"Chūdan-no-kamae"],...k5Kiri(0),...k5Kiri(0),...k5Kiri(0,1),
- [250,{f:0},""],[300,{...KH,...k5At({},.5),kv:0},"Chūdan-no-kamae"],...k5Walk(.65,.3,1.2,4,"Durchgehen mit Okuri-ashi, Zanshin"),[500,{},""],
+ [180,{...k5At({},.5),f:0,fk:0},"Linker Fuß zieht sofort nach"],...k5Walk(.65,.3,1.2,4,"Mit Schwung durchgehen (Okuri-ashi), dabei in Chūdan, Zanshin",{...KH,kv:0},RUSH),[500,{},""],
  ...k5Back(.15+1.7,-.2+1.7,1.7,"Zurück an den Start"),[400,{},""]])};
 // Uchikomi ohne Motodachi: 2× Men, 2× Kote-Men, 2× Kote-Men-Dō, 1× Men. Schläge in die Luft auf einen gedachten Partner
 // auf Schlagdistanz, jeder Schlag mit eigenem Schritt vor (Fumikomi). Bei Kote-Men ist der Kopf das tiefere Ziel,
@@ -490,9 +497,9 @@ function k5Run(st,kind){const out=[[450,{...KH,ox:st.ox,oz:st.oz,yaw:st.yaw,rf:.
  let lfP=-.2;hits.forEach(([w,h,up],i)=>{
   out.push([i?270:450,{...up,f:0,kv:0},i?"Sofort wieder ausholen":"Ausholen"]);
   if(w==="Dō!")out.push([120,{lx:.06,ly:1.5,lz:.25,dx:.55,dy:.75,dz:-.35},"Hände drehen für den Dō-Schlag","",1]);
-  out.push([w==="Kote!"||!i?270:240,{...h,lf:Math.max(lfP,h.lf-.4)},`${w} Schritt vor, rechter Fuß stampft mit dem Treffer auf`,w],[200,{lf:h.lf,f:0},"Linker Fuß zieht sofort nach"]);lfP=h.lf});
+  out.push([w==="Kote!"||!i?270:240,{...h,lf:Math.max(lfP,h.lf-.4),fk:1},`${w} Schritt vor, rechter Fuß stampft mit dem Treffer auf`,w],[200,{lf:h.lf,f:0,fk:0},"Linker Fuß zieht sofort nach"]);lfP=h.lf});
  const last=hits[hits.length-1][1],S=last.rf-.15;
- const UW=1.2;out.push([250,{...KH,kv:0},"Chūdan-no-kamae"],...k5Walk(.15+S,-.2+S,UW,4,"Durchgehen mit Okuri-ashi, Zanshin",kind==="kmd"?{rfx:.3,lfx:.1}:{}),[250,{},""]);
+ const UW=1.2;out.push(...k5Walk(.15+S,-.2+S,UW,4,"Mit Schwung durchgehen (Okuri-ashi), dabei in Chūdan, Zanshin",{...KH,kv:0,...(kind==="kmd"?{rfx:.3,lfx:.1}:{})},RUSH),[400,{},""]);
  const ow=k5Conv(st,S+UW),ns={ox:ow.ox+(kind==="kmd"?.2*Math.cos(st.yaw):0),oz:ow.oz,yaw:st.yaw-Math.PI};
  out.push([1,{ox:ns.ox,oz:ns.oz,rf:.15,lf:-.2,rfx:.1,lfx:-.1},"","",1],[550,{yaw:ns.yaw},"Umdrehen, links herum"],[250,{},""]);
  return [out,ns]}
@@ -603,8 +610,8 @@ EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:false,weapon:"shinai"
  cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Von der Seite",C(v3(3.4,1.5,.9),v3(0,1.0,.9),330)]],
  fr:seq({k:B,m:OPP},[
  [650,{k:UP},"Ausholen"],
- [260,{k:kML.hit},"Men! Schlag, Ruf und Aufstampfen (Fumikomi) gleichzeitig","Men!"],
- [220,{k:kML.fol},"Linker Fuß zieht sofort nach"],[700,{},"Zanshin"],
+ [260,{k:{...kML.hit,fk:1}},"Men! Schlag, Ruf und Aufstampfen (Fumikomi) gleichzeitig","Men!"],
+ [220,{k:{...kML.fol,fk:0}},"Linker Fuß zieht sofort nach"],[700,{},"Zanshin"],
  [1100,{k:{...B,kv:0}},"Zurück in Chūdan-no-kamae"]])};
 // Grundschläge (Basics): Men, Kote, Dō, Tsuki mit dem Shinai. Partner öffnet die Trefferfläche, Kakarite schlägt mit
 // Fumikomi (lunge), linker Fuß zieht nach, kurz Zanshin, zurück in Chūdan. Trefferflächen nach den Shiai-Regeln (Datotsu-bui).
@@ -619,8 +626,8 @@ const gTsu=aim(toW(OPs,OPTs,v3(0,1.45,.1+TSG-.3)),{lx:0,ly:1.2,lz:.62},1.15,{f:0
 const gStrike=(open,raise,hit,ki,tsuki)=>{const L=lunge(hit,.2),sp=tsuki?{...L.fol,lz:L.end.lz-.1}:L.fol;return seq({k:B,m:OPP},[
  [500,{},"Chūdan-no-kamae"],[550,{m:open},"Partner öffnet "+ki.replace("!","")],
  ...(raise?[[480,{k:raise},"Ausholen"]]:[[250,{},""]]),
- [tsuki?320:260,{k:L.hit,...(tsuki?{m:OPTsB}:{})},ki+" Schlag, Ruf und Aufstampfen gleichzeitig"+(tsuki?", der Partner geht einen Schritt zurück":""),ki],
- [220,{k:sp},"Linker Fuß zieht nach"],[700,{},"Zanshin"],
+ [tsuki?320:260,{k:{...L.hit,fk:1},...(tsuki?{m:OPTsB}:{})},ki+" Schlag, Ruf und Aufstampfen gleichzeitig"+(tsuki?", der Partner geht einen Schritt zurück":""),ki],
+ [220,{k:{...sp,fk:0}},"Linker Fuß zieht nach"],[700,{},"Zanshin"],
  [1000,{k:{...B,kv:0,f:0},m:OPP},"Zurück in Chūdan-no-kamae"],[300,{},""]])};
 const GSIDE=C(v3(3.4,1.5,.9),v3(0,1.0,.9),330),GSIDEL=C(v3(-3.4,1.5,.9),v3(0,1.0,.9),330),GSHO=C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330);
 const gEx=(fr,side)=>({figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:false,weapon:"shinai"}],cams:[["Von der Seite",side||GSIDE],["Über die Schulter",GSHO]],fr});
