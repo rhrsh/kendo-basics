@@ -243,8 +243,8 @@ const KH={lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94};
 const C=(e,t,f)=>({e,t,f});
 // ---------- exercises ----------
 // Ohne Rüstung (Keikogi und Hakama): Im 6. und 5. Kyu wird ohne Rüstung geprüft, sie ist erst ab dem 4. Kyu Pflicht.
-// Partner, die getroffen werden (Sayu-Men, Ki-ken-tai-itchi), tragen weiter Rüstung; Kiai zeigt beide in Rüstung (Keiko).
-const SOLO=[{key:"k",place:ME,col:CL.me,armor:false,weapon:"shinai"}],SOLOA={...SOLO[0],armor:true};
+// Auch die Partner (Sayu-Men, Ki-ken-tai-itchi, Rei, Kiai) tragen keine Rüstung (auf Wunsch).
+const SOLO=[{key:"k",place:ME,col:CL.me,armor:false,weapon:"shinai"}];
 const camSide=C(v3(2.5,1.5,.3),v3(0,.75,.35),330),camBack=C(v3(1.4,1.9,-2.1),v3(0,1.05,.6),330),camFeet=C(v3(1.4,2.7,-1.6),v3(0,.35,.45),360),camFrontS=C(v3(-1.3,1.7,3.0),v3(0,1.0,.4),330);
 const B=BASE;
 function solo(steps,base){return seq({k:base||B},steps.map(([d,pt,c,ki,w])=>[d,{k:pt},c,ki,w]))}
@@ -316,7 +316,7 @@ const OPP={...B,...reach({lx:.05,ly:.95,lz:.25,dx:.35,dy:-.55,dz:.75})};
 const HL={lx:0,ly:1.3,lz:.42};
 // Treffer mit dem Monouchi (oberes Viertel der Klinge), nicht mit der Spitze: Zielpunkt liegt MU (Shinai) bzw. MB (Bokuto) vor der Spitze
 const sA=aim(v3(.11,1.63,1.69),HL,1.15-MU,{f:1,kv:1}),sB=aim(v3(-.11,1.63,1.69),HL,1.15-MU,{f:1,kv:1}),sAL=lunge(sA),sBL=lunge(sB);
-EX.sayu={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}],cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Hinter dem Partner",C(v3(-1.85,2.05,3.5),v3(0,1.15,.85),330)]],
+EX.sayu={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:false,weapon:"shinai"}],cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Hinter dem Partner",C(v3(-1.85,2.05,3.5),v3(0,1.15,.85),330)]],
  fr:seq({k:B,m:OPP},[
  [650,{k:UP},"Ausholen: Shinai gerade über den Kopf"],
  [160,{k:{lx:.02,ly:1.7,lz:.2,dx:.6,dy:.78,dz:-.15}},"Hände drehen, Shinai kippt etwa 45° zur Seite","",1],
@@ -431,7 +431,7 @@ EX.kirikaeshi={figs:SOLO,cams:[["Schräg von hinten",C(v3(1.7,2.0,-1.9),v3(0,1.0
 // auf Schlagdistanz, jeder Schlag mit eigenem Schritt vor (Fumikomi). Bei Kote-Men ist der Kopf das tiefere Ziel,
 // der zweite Schritt folgt daraus. Für Dō weicht der gedachte Partner einen Schritt zurück, der Schlagende setzt nach. Nach jedem Durchgang geht man durch, dreht sich um (links herum)
 // und beginnt den nächsten Durchgang in die Gegenrichtung.
-const K5OPP=figure(B,{place:OPs,col:CL.op,armor:true,weapon:"shinai"},[]).R;
+const K5OPP=figure(B,{place:OPs,col:CL.op,armor:false,weapon:"shinai"},[]).R;
 // Gedachter Partner auf Schlagdistanz (Issoku-ittō): 0,55 m weiter als beim Sayu-Men, sonst wäre Kote ein Schritt zurück
 const UD=.55;
 const UMen=(back)=>aim(v3(0,1.68,1.6+UD+back),{lx:0,ly:1.32,lz:.45},1.15,{kv:1});
@@ -554,7 +554,7 @@ EX.suri={prints:true,figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hin
 // Ki-ken-tai-itchi: Ruf, Schlag und Aufstampfen des rechten Fußes im selben Moment
 // Ziel: vordere Oberseite des Men (Kopfmitte des Partners bei z ≈ 1,73, y 1,6, Radius 0,13)
 const kM=aim(v3(0,1.68,1.6),{lx:0,ly:1.32,lz:.45},1.15-MU,{f:1,kv:1}),kML=lunge(kM);
-EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}],
+EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:false,weapon:"shinai"}],
  cams:[["Über die Schulter",C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330)],["Von der Seite",C(v3(3.4,1.5,.9),v3(0,1.0,.9),330)]],
  fr:seq({k:B,m:OPP},[
  [650,{k:UP},"Ausholen"],
@@ -563,7 +563,7 @@ EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}
  [1100,{k:{...B,kv:0}},"Zurück in Chūdan-no-kamae"]])};
 // Kiai: der freie Kampfschrei. Typisch beim Aufstehen aus Sonkyo, vor dem ersten Angriff (kein Schlag, kein Ziel)
 const OPK={x:0,z:2.65,yaw:Math.PI};
-EX.kiai={figs:[SOLOA,{key:"m",place:OPK,col:CL.op,armor:true,weapon:"shinai"}],
+EX.kiai={figs:[SOLO[0],{key:"m",place:OPK,col:CL.op,armor:false,weapon:"shinai"}],
  cams:[["Über die Schulter",C(v3(1.8,2.0,-1.9),v3(0,1.0,1.3),320)],["Von der Seite",C(v3(3.4,1.4,1.32),v3(0,.95,1.32),320)]],
  fr:seq({k:{...B,...SON},m:{...B,...SON}},[
  [900,{},"Beide in Sonkyo"],
