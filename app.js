@@ -232,7 +232,7 @@ function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
 const FCACHE={};
 function figSpan(ex,a,ci){const k=a+"/"+ci;if(FCACHE[k])return FCACHE[k];
  const tot=ex.fr.reduce((s,f)=>s+f.d,0);let y0=1e9,y1=-1e9;
- for(let t=0;t<tot;t+=40){const r=poseAt(ex.fr,t);scene(ex,ci,r.p,"");const b=lastBox();if(b){y0=Math.min(y0,b[1]);y1=Math.max(y1,b[3])}}
+ for(let t=0;t<tot;t+=40){const r=poseAt(ex.fr,t);scene(ex,ci,r.p,"",0,t);const b=lastBox();if(b){y0=Math.min(y0,b[1]);y1=Math.max(y1,b[3])}}
  const ki=ex.fr.some(f=>f.ki&&f.ki!=="#");return FCACHE[k]=[Math.max(0,y0-(ki?48:14)),Math.min(330,y1+12)]}
 function fitStage(){if(!act)return;const sv=act.svg,m=$("dmain");
  sv.setAttribute("viewBox","0 0 380 330");sv.style.height="";
