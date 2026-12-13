@@ -154,10 +154,12 @@ const FR="R",FL="L",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" f
  SLIDE=(x,y0,y1,o=.15)=>`<path d="M${x} ${y0}V${y1}" stroke="#7d6234" stroke-width="5" stroke-linecap="round" opacity="${o}"/>`;
 const TICON={
  bokuto:'<path d="M7 41 Q24 26 43 6" stroke="#b07a3c" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M7 41 L15 33.4" stroke="#5a3a1c" stroke-width="5" stroke-linecap="round"/><ellipse cx="16.4" cy="32.2" rx="1.6" ry="4.6" transform="rotate(43 16.4 32.2)" fill="#2b2b2b"/>',
- // Gehen (wechselnder Schritt): Gehspur, abwechselnd links und rechts, die älteren Abdrücke blasser
- ayumi:FT(16,41,FL,.25)+FT(31,31,FR,.45)+FT(16,20,FL,.7)+FT(31,10,FR),
- // Nachziehschritt: das Paar gleitet gemeinsam vor (Gleitspuren), rechts bleibt vorne; blass = Start, kräftig = Ziel
- okuri:SLIDE(31,31,13)+SLIDE(17,40,22)+FT(31,32,FR,.3)+FT(17,41,FL,.3)+FT(31,12,FR)+FT(17,21,FL),
+ // Bewegte Vorschaubilder (CSS in index.html, .ay-l, .ok-r, .ok-l): blass = Ausgangsstellung, kräftig = Fuß, der sich bewegt.
+ // Ohne Animation (reduzierte Bewegung) steht der Fuß am Ziel, der blasse Abdruck zeigt, woher er kam.
+ // Gehen (wechselnder Schritt): der hintere linke Fuß überholt den rechten und steht danach vorne
+ ayumi:FT(16,38,FL,.22)+FT(31,24,FR)+`<g class="ay-l">${FT(16,10,FL)}</g>`,
+ // Nachziehschritt: rechts geht vor, links zieht nach und bleibt hinten (überholt nie)
+ okuri:FT(31,24,FR,.22)+FT(17,38,FL,.22)+`<g class="ok-r">${FT(31,10,FR)}</g><g class="ok-l">${FT(17,24,FL)}</g>`,
  // Gleitschritt: Füße bleiben am Boden, Spuren zeigen das Gleiten
  suri:SLIDE(31,40,14,.3)+SLIDE(17,46,23,.3)+FT(31,12,FR)+FT(17,21,FL),
  // Seitlicher Ausweichschritt: schräg zur Seite, Körper dreht zum Partner
