@@ -189,7 +189,7 @@ function renderPrims(cam,prims){
  BOX=bx;it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
 function lastBox(){return BOX}
 // Farben der Bühne (nur noch hell; setStage bleibt für die Werkzeuge)
-const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8"}};
+const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8",print:"#7d6234"}};
 let ST=STAGES.light;function setStage(t){ST=STAGES[t]||STAGES.light}
 function floor(cam){const ls=[];for(let x=-5;x<=5.01;x+=.5){const a=cam(v3(x,0,-4)),b=cam(v3(x,0,6));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-4;z<=6.01;z+=.5){const a=cam(v3(-5,0,z)),b=cam(v3(5,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
  const hz=cam(cam.far).y;
@@ -633,10 +633,24 @@ function camTrack(ex){if(CTCACHE.has(ex))return CTCACHE.get(ex);
 function dynCam(ex,c,t){const r=camTrack(ex),x=Math.max(0,Math.min(r.k.length-1.001,(t%r.tot)/CTDT)),i=Math.floor(x),u=x-i,
   k=r.k[i]+(r.k[i+1]-r.k[i])*u,cz=r.c[i]+(r.c[i+1]-r.c[i])*u,T=v3(c.t.x,c.t.y,cz);
  return camera(V.add(T,V.mul(V.sub(c.e,c.t),k)),T,c.f)}
+// Fußabdrücke (Übungen mit prints): Jeder aufgesetzte Fuß hinterlässt einen Abdruck in Fußform, der in ~1,5 s verblasst.
+// Rechts und links erkennt man an der Form (Innenseite mit Fußgewölbe), die Reihenfolge an den verblassenden Abdrücken.
+const SOLE=[[.034,-.1],[.042,-.06],[.04,-.01],[.048,.05],[.046,.1],[.03,.135],[.005,.15],[-.022,.145],[-.04,.12],[-.042,.075],[-.026,.035],[-.016,0],[-.022,-.045],[-.03,-.085],[-.005,-.112]];
+const PRAGE=2200,PRDT=50;
+function soles(ex,cam,t,p0){const tot=ex.fr.reduce((a,f)=>a+f.d,0),L=[];
+ const samp=t==null?[[0,p0]]:[];if(t!=null)for(let a=0;a<=PRAGE&&t-a>=0;a+=PRDT)samp.push([a,poseAt(ex.fr,t-a).p,t-a>=40?poseAt(ex.fr,t-a-40).p:null]);
+ for(const o of ex.figs){const got={r:[],l:[]};
+  for(const [a,P,Q] of samp){const q=P[o.key];if(!q)continue;
+   for(const [k,x,z,h,qx,qz] of [["r",q.rfx,q.rf,q.rh,Q&&Q[o.key].rfx,Q&&Q[o.key].rf],["l",q.lfx,q.lf,q.lh,Q&&Q[o.key].lfx,Q&&Q[o.key].lf]]){
+    // aufgesetzt: Ferse unten und der Fuß bewegt sich in der Welt nicht (auch nicht durch Drehen des Körpers)
+    const w=toW(o.place,q,v3(x,0,z));if(h>.35)continue;if(Q){const w0=toW(o.place,Q[o.key],v3(qx,0,qz));if(Math.hypot(w.x-w0.x,w.z-w0.z)>.0015)continue}if(got[k].some(e=>Math.hypot(e.w.x-w.x,e.w.z-w.z)<.06))continue;
+    got[k].push({w,a,pts:SOLE.map(([dx,dz])=>toW(o.place,q,v3(x+(k==="r"?dx:-dx),0,z+.02+dz)))})}}
+  for(const k of ["r","l"])for(const e of got[k])L.push(e)}
+ return L.map(e=>{const op=.5*(1-e.a/PRAGE);return op<.02?"":`<path d="M${e.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${ST.print}" opacity="${n(op*100)/100}"/>`}).join("")}
 function scene(ex,ci,p,kw,bare,t){const cam=ex.cams[ci][2]&&t!=null?dynCam(ex,ex.cams[ci][1],t):getCam(ex.cams[ci][1]),prims=[],out={},fp=[],sh=[];
  for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp,sh:bare?null:sh},prims);
  const poly=q=>q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L");
- let s=(bare?"":floor(cam))+(bare===1?"":fp.map(q=>`<path d="M${poly(q)}Z" fill="${q.c}" opacity=".8"/>`).join(""))+
+ let s=(bare?"":floor(cam))+(bare===1?"":ex.prints?soles(ex,cam,t,p):fp.map(q=>`<path d="M${poly(q)}Z" fill="${q.c}" opacity=".8"/>`).join(""))+
   sh.map(q=>`<path d="M${poly(q)}Z" fill="${ST.shadow}" opacity="${n(q.a*100)/100}"/>`).join("")+renderPrims(cam,prims);
  if(t!=null)s+=trail(ex,cam,t);
  // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
