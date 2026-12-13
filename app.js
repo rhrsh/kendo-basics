@@ -156,8 +156,8 @@ const TICON={
  bokuto:'<path d="M7 41 Q24 26 43 6" stroke="#b07a3c" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M7 41 L15 33.4" stroke="#5a3a1c" stroke-width="5" stroke-linecap="round"/><ellipse cx="16.4" cy="32.2" rx="1.6" ry="4.6" transform="rotate(43 16.4 32.2)" fill="#2b2b2b"/>',
  // Bewegte Vorschaubilder (CSS in index.html, .ay-l, .ok-r, .ok-l): blass = Ausgangsstellung, kräftig = Fuß, der sich bewegt.
  // Ohne Animation (reduzierte Bewegung) steht der Fuß am Ziel, der blasse Abdruck zeigt, woher er kam.
- // Gehen (wechselnder Schritt): der hintere linke Fuß überholt den rechten und steht danach vorne
- ayumi:FT(16,38,FL,.22)+FT(31,24,FR)+`<g class="ay-l">${FT(16,10,FL)}</g>`,
+ // Gehen (wechselnder Schritt): erst überholt der linke Fuß den rechten, dann der rechte den linken (zwei Schritte)
+ ayumi:FT(16,42,FL,.22)+FT(31,30,FR,.22)+`<g class="ay-l">${FT(16,21,FL)}</g><g class="ay-r">${FT(31,9,FR)}</g>`,
  // Nachziehschritt: rechts geht vor, links zieht nach und bleibt hinten (überholt nie)
  okuri:FT(31,24,FR,.22)+FT(17,38,FL,.22)+`<g class="ok-r">${FT(31,10,FR)}</g><g class="ok-l">${FT(17,24,FL)}</g>`,
  // Gleitschritt: Füße bleiben am Boden, Spuren zeigen das Gleiten
