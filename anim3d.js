@@ -246,8 +246,10 @@ function stepFeet(q,a,b,u){
 // derselben Kurve wie die Klinge weiter (kein Stocken). Der hintere Fuß drückt erst ab und rutscht ab 30 % der Zeit nach
 // (bei langem Weg über 0,5 m schon ab 10 %, sonst wird er zu schnell). Beim Schlag im Rückwärtsgehen (Hiki-waza)
 // bleibt der Körper bis kurz vor dem Treffer beim Partner, damit die Klinge frei an ihm vorbeikommt.
-function hitFeet(q,a,b,u,e0){const mz=(b.rf+b.lf)-(a.rf+a.lf),both=Math.abs(b.rf-a.rf)>=.03&&Math.abs(b.lf-a.lf)>=.03;
- const lead=mz>=0?RF:LF,trail=mz>=0?LF:RF,eL=e0!=null?e0:mz>=0?2*u*u-u*u*u:u*u,t0=Math.abs(b.lf-a.lf)>.5?.1:.3,eT=both?Ez(Math.max(0,(u-t0)/(1-t0))):eL;
+// Macht ein Fuß nur einen kleinen Rest (unter einem Viertel des Wegs des anderen, z. B. Hiki-dō: links ist schon beim
+// Ausholen zurückgetreten), laufen beide Füße mit dem Schlag und setzen im Treffer auf, statt dass der große Schritt vorher ausläuft.
+function hitFeet(q,a,b,u,e0,ts){const mz=(b.rf+b.lf)-(a.rf+a.lf),dr=Math.abs(b.rf-a.rf),dl=Math.abs(b.lf-a.lf),both=dr>=.03&&dl>=.03&&Math.min(dr,dl)>=.25*Math.max(dr,dl);
+ const part=dr>=.03&&dl>=.03&&!both,lead=mz>=0?RF:LF,trail=mz>=0?LF:RF,eL=e0!=null?(part&&mz<0?u**1.4:e0):mz>=0?2*u*u-u*u*u:part?u**1.4:u*u,t0=Math.abs(b.lf-a.lf)>.5?.1:.3,eT=both?(ts?Math.max(0,(u-t0)/(1-t0))**1.6:Ez(Math.max(0,(u-t0)/(1-t0)))):eL;
  for(const f of lead)q[f]=lerp(a[f],b[f],eL);for(const f of trail)q[f]=lerp(a[f],b[f],eT)}
 // Handgelenk-Einschnappen: Im Schlag laufen die Hände etwas voraus (eh = e + WS·sin(πe)) und werden zum Treffer hin
 // langsamer, die Klinge dreht mit voller Geschwindigkeit weiter. In den letzten Momenten klappt die Klinge also über
@@ -256,7 +258,7 @@ function hitFeet(q,a,b,u,e0){const mz=(b.rf+b.lf)-(a.rf+a.lf),both=Math.abs(b.rf
 const WS=.15;
 function mix(a,b,u,w0,w1,hit,sl){const e=sl?herm(u,sl[0],sl[1]):ease(u,w0,w1,hit),q=lerp(a,b,e);
  if(hit&&hit!=="Tsuki!"&&hit!=="Yaaa!"){const eh=Math.min(1,e+WS*Math.sin(Math.PI*Math.max(0,Math.min(1,e))));for(const k in q)if(q[k]&&b[k]&&q[k].lx!==undefined&&b[k].rf+b[k].lf>=a[k].rf+a[k].lf-.01)for(const f of ['lx','ly','lz'])q[k][f]=lerp(a[k][f],b[k][f],eh)}
- for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);if(hit){hitFeet(q[k],a[k],b[k],u,w0?e:null);const h=Math.max(0,(u-.9)/.1);for(const f of ['kv','f'])if(b[k][f]>a[k][f])q[k][f]=a[k][f]+(b[k][f]-a[k][f])*h}else stepFeet(q[k],a[k],b[k],u)}return q}
+ for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);if(hit){hitFeet(q[k],a[k],b[k],u,w0?e:null,hit==="Tsuki!");const h=Math.max(0,(u-.9)/.1);for(const f of ['kv','f'])if(b[k][f]>a[k][f])q[k][f]=a[k][f]+(b[k][f]-a[k][f])*h}else stepFeet(q[k],a[k],b[k],u)}return q}
 // Schläge (Abschnitt mit ausruf) beschleunigen bis in den Treffer und stoppen dort hart (Tenouchi),
 // statt vorher abzubremsen. So ist der Treffer im Bild ein klarer Moment, auf den Ruf und Zahl passen.
 // Geschwindigkeit an Wegpunkten stetig: Jeder Abschnitt läuft als kubische Kurve (Hermite), deren Anfangs- und
@@ -610,11 +612,14 @@ EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:false,weapon:"shinai"
 const OPKo={...OPP,...reach({lx:.05,ly:1.0,lz:.25,dx:.3,dy:-.3,dz:.9})},OPDo={...OPP,...UP},OPTs={...OPP,...reach({lx:.05,ly:.93,lz:.25,dx:.45,dy:-.62,dz:.64})};
 const gKote=(()=>{const r=figure(OPKo,{place:OPs,col:CL.op,armor:false,weapon:"shinai"},[]).R;return aim(v3(r.x,r.y+.03,r.z+.04),{lx:0,ly:1.2,lz:.45},1.15-MU,{f:1,kv:1})})();
 const gDo=aim(toW(OPs,OPDo,v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},1.15-MU,{f:1,kv:1});
-const gTsu=aim(toW(OPs,OPTs,v3(0,1.45,.1+TSG)),{lx:0,ly:1.2,lz:.62},1.15,{f:0,kv:1});
+// Tsuki: Der Partner geht im selben Moment einen Schritt zurück (wie im Bokuto Kihon 1), sonst wäre im Chūdan-Abstand
+// kaum Weg für den Stoß und die Spitze stünde fast still. Ziel ist die Kehle des zurückgetretenen Partners.
+const OPTsB={...OPTs,rf:OPTs.rf-.3,lf:OPTs.lf-.3};
+const gTsu=aim(toW(OPs,OPTs,v3(0,1.45,.1+TSG-.3)),{lx:0,ly:1.2,lz:.62},1.15,{f:0,kv:1});
 const gStrike=(open,raise,hit,ki,tsuki)=>{const L=lunge(hit,.2),sp=tsuki?{...L.fol,lz:L.end.lz-.1}:L.fol;return seq({k:B,m:OPP},[
  [500,{},"Chūdan-no-kamae"],[550,{m:open},"Partner öffnet "+ki.replace("!","")],
  ...(raise?[[480,{k:raise},"Ausholen"]]:[[250,{},""]]),
- [tsuki?320:260,{k:L.hit},ki+" Schlag, Ruf und Aufstampfen gleichzeitig",ki],
+ [tsuki?320:260,{k:L.hit,...(tsuki?{m:OPTsB}:{})},ki+" Schlag, Ruf und Aufstampfen gleichzeitig"+(tsuki?", der Partner geht einen Schritt zurück":""),ki],
  [220,{k:sp},"Linker Fuß zieht nach"],[700,{},"Zanshin"],
  [1000,{k:{...B,kv:0,f:0},m:OPP},"Zurück in Chūdan-no-kamae"],[300,{},""]])};
 const GSIDE=C(v3(3.4,1.5,.9),v3(0,1.0,.9),330),GSIDEL=C(v3(-3.4,1.5,.9),v3(0,1.0,.9),330),GSHO=C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330);
