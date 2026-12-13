@@ -138,17 +138,22 @@ const THUMB={
  "Kakarite":{t:1485,ci:1,hl:"k"},"Motodachi":{t:1000,ci:1,hl:"m"},
  "Shinai zerlegen":{icon:"shinai"},"Choyaku-suburi":{t:1640,cam:TSIDE},"Kihon 3":{t:1060,ci:1},"Kihon 4":{t:2000,ci:1},"Kihon 5":{t:1875,ci:0,f:1},
  "Men-Kirikaeshi":{t:1790,ci:0},"Uchikomi":{t:15480,ci:1},"Japanisch zählen":{icon:"count"}};
-// Fußarbeit als Fußspuren von oben (wie in Lehrbüchern): rechts rot, links blau, vorne ist oben, blass = Ausgangsstellung
-const FT=(x,y,c,o=1,r=0)=>`<path d="M0-8.5c3 0 4.6 2.6 4.6 6.2 0 2.6-1.4 4-1.7 6.8-.2 2.3-1.2 3.5-2.9 3.5s-2.7-1.2-2.9-3.5c-.3-2.8-1.7-4.2-1.7-6.8 0-3.6 1.6-6.2 4.6-6.2z" fill="${c}" opacity="${o}" transform="translate(${x} ${y}) rotate(${r})"/>`;
-const FR="#c0492f",FL="#3f5ea8",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+// Fußarbeit als Fußabdrücke von oben (gleiche Form und Farbe wie die Abdrücke in der Animation, SOLE aus anim3d.js):
+// rechts und links an der Form (Ballen und großer Zeh innen), vorne ist oben, blass = früher
+const FT=(x,y,side,o=1,r=0)=>{const m=side==="R"?1:-1,c="#7d6234";
+ // Sohle etwas kürzer, davor die Zehen (großer Zeh innen), damit man den Abdruck sofort als Fuß erkennt
+ return`<g fill="${c}" opacity="${o}" transform="translate(${x} ${y}) rotate(${r})"><path d="M${SOLE.map(([a,b])=>(m*a*48).toFixed(1)+" "+(-(b*.86-.005)*48).toFixed(1)).join("L")}Z" stroke="${c}" stroke-width="1" stroke-linejoin="round"/>`+
+  [[-.9,-6.9,1.25],[.8,-7.2,.8],[1.95,-6.8,.7],[2.85,-6.1,.6]].map(([a,b,r0])=>`<circle cx="${(m*a).toFixed(2)}" cy="${b}" r="${r0}"/>`).join("")+`</g>`};
+const FR="R",FL="L",ARR=(d)=>`<path d="${d}" stroke="#8a8f9c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ SLIDE=(x,y0,y1,o=.15)=>`<path d="M${x} ${y0}V${y1}" stroke="#7d6234" stroke-width="5" stroke-linecap="round" opacity="${o}"/>`;
 const TICON={
  bokuto:'<path d="M7 41 Q24 26 43 6" stroke="#b07a3c" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M7 41 L15 33.4" stroke="#5a3a1c" stroke-width="5" stroke-linecap="round"/><ellipse cx="16.4" cy="32.2" rx="1.6" ry="4.6" transform="rotate(43 16.4 32.2)" fill="#2b2b2b"/>',
- // Gehen: der hintere Fuß überholt den vorderen (geschwungener Pfeil), danach steht links vorne
- ayumi:FT(17,39,FL,.3)+FT(30,25,FR)+FT(17,11,FL)+ARR("M12 33C6 24 8 18 12 15M8 17l4-2.5 1.5 4.5"),
- // Nachziehschritt: beide Füße rücken gleich weit vor, rechts bleibt vorne (gerade Pfeile, Paar bleibt gleich)
- okuri:FT(30,30,FR,.3)+FT(18,38,FL,.3)+FT(30,13,FR)+FT(18,21,FL)+ARR("M40 34V12M36.5 15.5l3.5-3.5 3.5 3.5M8 40V20M4.5 23.5l3.5-3.5 3.5 3.5"),
+ // Gehen (wechselnder Schritt): Gehspur, abwechselnd links und rechts, die älteren Abdrücke blasser
+ ayumi:FT(16,41,FL,.25)+FT(31,31,FR,.45)+FT(16,20,FL,.7)+FT(31,10,FR),
+ // Nachziehschritt: das Paar gleitet gemeinsam vor (Gleitspuren), rechts bleibt vorne; blass = Start, kräftig = Ziel
+ okuri:SLIDE(31,31,13)+SLIDE(17,40,22)+FT(31,32,FR,.3)+FT(17,41,FL,.3)+FT(31,12,FR)+FT(17,21,FL),
  // Gleitschritt: Füße bleiben am Boden, Spuren zeigen das Gleiten
- suri:'<path d="M27 40V20M17 44V30" stroke="#c9b48c" stroke-width="7" stroke-linecap="round" opacity=".55"/>'+FT(27,15,FR)+FT(17,25,FL)+ARR("M41 38V10M37 14l4-4 4 4"),
+ suri:SLIDE(31,40,14,.3)+SLIDE(17,46,23,.3)+FT(31,12,FR)+FT(17,21,FL),
  // Seitlicher Ausweichschritt: schräg zur Seite, Körper dreht zum Partner
  // Zählen: Ziffern 1, 2, 3 in Rot (Lautschrift ist in der Liste nicht erwünscht)
  count:'<text x="24" y="32" text-anchor="middle" font-size="19" font-weight="800" font-style="italic" fill="#b8361f">1·2·3</text>',
