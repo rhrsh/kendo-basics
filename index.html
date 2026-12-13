@@ -74,11 +74,11 @@ nav button[aria-current=page]{color:var(--navon);font-weight:700}nav button[aria
 .spk.on{background:var(--red);color:var(--onred)}
 .spk svg{width:22px;height:22px}
 .spk.on{animation:pulse .9s ease-in-out infinite}
-.ay-l{animation:ayl 20s ease-in-out infinite}.ay-r{animation:ayr 20s ease-in-out infinite}.ok-r{animation:okr 20s ease-in-out infinite}.ok-l{animation:okl 20s ease-in-out infinite}
-@keyframes ayl{0%,0.0%{transform:translate(0,21px);opacity:1}8.0%,63.0%{transform:translate(0,0);opacity:1}66.0%{transform:translate(0,0);opacity:0}66.25%{transform:translate(0,21px);opacity:0}69.0%,100%{transform:translate(0,21px);opacity:1}}
-@keyframes ayr{0%,11.0%{transform:translate(0,21px);opacity:1}19.0%,63.0%{transform:translate(0,0);opacity:1}66.0%{transform:translate(0,0);opacity:0}66.25%{transform:translate(0,21px);opacity:0}69.0%,100%{transform:translate(0,21px);opacity:1}}
-@keyframes okr{0%,31.5%{transform:translate(0,14px);opacity:1}39.5%,81.5%{transform:translate(0,0);opacity:1}84.5%{transform:translate(0,0);opacity:0}84.75%{transform:translate(0,14px);opacity:0}87.5%,100%{transform:translate(0,14px);opacity:1}}
-@keyframes okl{0%,42.5%{transform:translate(0,14px);opacity:1}50.5%,81.5%{transform:translate(0,0);opacity:1}84.5%{transform:translate(0,0);opacity:0}84.75%{transform:translate(0,14px);opacity:0}87.5%,100%{transform:translate(0,14px);opacity:1}}
+.ay-l{animation:ayl 15.1s ease-in-out infinite}.ay-r{animation:ayr 15.1s ease-in-out infinite}.ok-r{animation:okr 15.1s ease-in-out infinite}.ok-l{animation:okl 15.1s ease-in-out infinite}
+@keyframes ayl{0%,0.0%{transform:translate(0,21px)}10.6%,83.44%{transform:translate(0,0)}83.45%,100%{transform:translate(0,21px)}}
+@keyframes ayr{0%,14.57%{transform:translate(0,21px)}25.17%,83.44%{transform:translate(0,0)}83.45%,100%{transform:translate(0,21px)}}
+@keyframes okr{0%,41.72%{transform:translate(0,14px)}52.32%,83.44%{transform:translate(0,0)}83.45%,100%{transform:translate(0,14px)}}
+@keyframes okl{0%,56.29%{transform:translate(0,14px)}66.89%,83.44%{transform:translate(0,0)}83.45%,100%{transform:translate(0,14px)}}
 @media(prefers-reduced-motion:reduce){.spk.on,.ay-l,.ay-r,.ok-r,.ok-l{animation:none}}
 @keyframes pulse{50%{transform:scale(.92)}}
 .exam{margin-top:12px;border-radius:12px;background:var(--chip);padding:10px 14px}
