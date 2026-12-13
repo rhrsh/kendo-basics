@@ -141,9 +141,8 @@ function renderPrims(cam,prims){
   return{z,s:`<path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" fill="${q.c}" stroke="${shade(q.c,-.35)}" stroke-width=".6"/><circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" fill="${q.c}"/>${q.flat?`<path d="M${n(A.x)} ${n(A.y)}L${n((B.x*2+A.x)/3)} ${n((B.y*2+A.y)/3)}" stroke="${shade(q.c,-.25)}" stroke-width="1"/>`:`<circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" fill="${q.c}"/>`}`}});
  BOX=bx;it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
 function lastBox(){return BOX}
-// Farben der Bühne, umschaltbar für den Dunkelmodus (setStage("dark"))
-const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8"},
- dark:{wall:"#1c2238",floor:"#5c6480",grid:"#6c7490",label:"#eef0f8",halo:"#1c2238",shadow:"#0b0e1c",trail:"#dfe6ff"}};
+// Farben der Bühne (nur noch hell; setStage bleibt für die Werkzeuge)
+const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8"}};
 let ST=STAGES.light;function setStage(t){ST=STAGES[t]||STAGES.light}
 function floor(cam){const ls=[];for(let x=-3;x<=3.01;x+=.5){const a=cam(v3(x,0,-2.5)),b=cam(v3(x,0,5));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-2.5;z<=5.01;z+=.5){const a=cam(v3(-3,0,z)),b=cam(v3(3,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
  const hz=cam(cam.far).y;
