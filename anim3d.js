@@ -230,7 +230,9 @@ const UP={lx:0,ly:1.78,lz:.08,dx:0,dy:.72,dz:-.69};
 const KH={lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94};
 const C=(e,t,f)=>({e,t,f});
 // ---------- exercises ----------
-const SOLO=[{key:"k",place:ME,col:CL.me,armor:true,weapon:"shinai"}];
+// Ohne Rüstung (Keikogi und Hakama): Im 6. und 5. Kyu wird ohne Rüstung geprüft, sie ist erst ab dem 4. Kyu Pflicht.
+// Partner, die getroffen werden (Sayu-Men, Ki-ken-tai-itchi), tragen weiter Rüstung; Kiai zeigt beide in Rüstung (Keiko).
+const SOLO=[{key:"k",place:ME,col:CL.me,armor:false,weapon:"shinai"}],SOLOA={...SOLO[0],armor:true};
 const camSide=C(v3(2.5,1.5,.3),v3(0,.75,.35),330),camBack=C(v3(1.4,1.9,-2.1),v3(0,1.05,.6),330),camFeet=C(v3(1.4,2.7,-1.6),v3(0,.35,.45),360),camFrontS=C(v3(-1.3,1.7,3.0),v3(0,1.0,.4),330);
 const B=BASE;
 function solo(steps,base){return seq({k:base||B},steps.map(([d,pt,c,ki,w])=>[d,{k:pt},c,ki,w]))}
@@ -523,7 +525,7 @@ EX.kamae={figs:SOLO,cams:[["Von der Seite",camSide],["Schräg von hinten",camBac
 // Rei: beide stehen in Sagetō, verbeugen sich etwa 15° und richten sich wieder auf
 const SAGE={lx:-.12,ly:.9,lz:.05,dx:0,dy:-.42,dz:.91,oh:1};
 const OPR={x:0,z:2.7,yaw:Math.PI};
-EX.rei={figs:[SOLO[0],{key:"m",place:OPR,col:CL.op,armor:true,weapon:"shinai"}],
+EX.rei={figs:[SOLO[0],{key:"m",place:OPR,col:CL.op,armor:false,weapon:"shinai"}],
  cams:[["Von der Seite",C(v3(3.1,1.45,1.35),v3(0,1.0,1.35),340)],["Über die Schulter",C(v3(1.7,2.1,-2.1),v3(0,1.0,1.35),300)]],
  fr:seq({k:{...B,...SAGE},m:{...B,...SAGE}},[
  [900,{},"Beide stehen aufrecht, Shinai in der linken Hand (Sagetō)"],
@@ -549,7 +551,7 @@ EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:true,weapon:"shinai"}
  [1100,{k:{...B,kv:0}},"Zurück in Chūdan-no-kamae"]])};
 // Kiai: der freie Kampfschrei. Typisch beim Aufstehen aus Sonkyo, vor dem ersten Angriff (kein Schlag, kein Ziel)
 const OPK={x:0,z:2.65,yaw:Math.PI};
-EX.kiai={figs:[SOLO[0],{key:"m",place:OPK,col:CL.op,armor:true,weapon:"shinai"}],
+EX.kiai={figs:[SOLOA,{key:"m",place:OPK,col:CL.op,armor:true,weapon:"shinai"}],
  cams:[["Über die Schulter",C(v3(1.8,2.0,-1.9),v3(0,1.0,1.3),320)],["Von der Seite",C(v3(3.4,1.4,1.32),v3(0,.95,1.32),320)]],
  fr:seq({k:{...B,...SON},m:{...B,...SON}},[
  [900,{},"Beide in Sonkyo"],
