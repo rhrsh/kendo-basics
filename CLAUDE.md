@@ -29,7 +29,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Treffer mit dem Monouchi (oberes Viertel der Klinge), nicht mit der Spitze: Partner-Schläge zielen mit `aim(…, BL-MB)` (Bokuto, `MB`=0,12 m) bzw. `1.15-MU` (Shinai, `MU`=0,18 m). Nur Tsuki zielt mit der Spitze (bleibt vor der Kehle stehen). `figure()` liefert dafür `mono`, dort sitzt auch der Trefferblitz (bei Tsuki an der Spitze). Weil Kakarite dadurch tiefer steht, ist der Zanshin-Schritt zurück um `MB` länger (`ZS`), ebenso der Schritt zurück in Kihon 5; Kihon 4 rechnet Block und Tsubazeriai vom alten Abstand (`kMen.rf-MB`).
 - Zieht nach einem Treffer der linke Fuß nach, rückt der Körper um die Hälfte vor: Hände dann um denselben Betrag zurücknehmen (`lz`), sonst schiebt sich die Spitze in den Partner.
 - Rüstung (v71, auf Wunsch): Die übende Figur (`SOLO`) trägt keine Rüstung (Keikogi und Hakama), weil im 6. und 5. Kyu ohne Rüstung geprüft wird (Pflicht erst ab 4. Kyu). Auch alle Partner (Sayu-Men, Ki-ken-tai-itchi, Rei, Kiai) ohne Rüstung (v73, auf Wunsch). Zurzeit trägt keine Figur Rüstung. Ab dem 4. Kyu für die neuen Übungen Rüstung verwenden. `armor` ändert nur die Zeichnung, alle Punkte aus `figure()` bleiben gleich (geprüft, Abweichung 0).
-- Jede Übung in `EX` hat `figs`, `cams` (Name + Kamera; die erste ist der Standard) und `fr`. Welche Karte welche Übung zeigt, steht im Feld `a` der Karte in `D`.
+- Jede Übung in `EX` hat `figs`, `cams` (Name + Kamera; Standard ist „Von der Seite“, sonst die erste) und `fr`. Welche Karte welche Übung zeigt, steht im Feld `a` der Karte in `D`.
 - Die Beschriftungen in `seq` werden nicht mehr angezeigt (auf Wunsch entfernt), dienen aber als Doku und tauchen in den Standbildern auf.
 
 ## Inhalte und Reiter
@@ -80,7 +80,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 - Keine japanischen Schriftzeichen anzeigen. Sie bleiben in `D` (`k`, `y`), weil die japanische Sprachausgabe die Kana liest.
 - Japanische Stimme ist immer Standard. Nur wenn das Gerät keine japanische Stimme hat, liest die App automatisch die deutsche Lautschrift. Der Nutzer kann das nicht umschalten.
 - Keine YouTube- oder Fremdvideos.
-- Animationen im 3D-Stil. Bevorzugte Ansicht: über die Schulter des Angreifers. Die zweite Ansicht ist per Knopf erreichbar.
+- Animationen im 3D-Stil. Beim Aufruf ist die Ansicht „Von der Seite“ Standard, wenn die Übung eine hat (v76, auf Wunsch; `ci0` in `app.js`, die Reihenfolge in `cams` bleibt, weil `THUMB` über `ci` darauf zeigt), sonst die erste Ansicht in `cams`. Weitere Ansichten per Knopf.
 - Statt einer Schrittliste erscheint beim Treffer der Ausruf („Men!“, „Kote!“, „Dō!“, „Tsuki!“).
 
 ## Offene Punkte
