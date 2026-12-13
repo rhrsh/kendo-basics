@@ -28,8 +28,9 @@ function figure(p,o,prims){
  // Schatten: Sohle als Fläche auf dem Boden, blasser, wo der Fuß abhebt (Ferse).
  const foot=(x,z,h)=>{const hy0=.035+.075*h,heel=v3(x,hy0+.005,z-.055),ballp=v3(x,.03,z+.075),toe=v3(x,.024,z+.125);
   const ank=v3(x,hy0+.045,z-.035);
-  seg(heel,ballp,.03,CL.foot,.036);seg(ank,ballp,.032,CL.foot,.03);seg(ballp,toe,.034,CL.foot,.022);
-  seg(v3(x,.22,z-.03),ank,.033,CL.foot);
+  // Fuß als eine Form (Primitiv "f"): Ferse, Spann, Zehen und Knöchel ohne Innenlinien, mit kräftigerem Umriss
+  const big=v3(x+(x<bx?.012:-.012),.026,z+.11);
+  prims.push({t:"f",c:CL.foot,parts:[[heel,ballp,.034,.038],[ank,ballp,.034,.032],[ballp,toe,.036,.026],[ballp,big,.03,.024],[v3(x,.22,z-.03),ank,.033,.034]].map(([a,b,r,r2])=>({a:W(a),b:W(b),r,r2}))});
   if(o.sh)o.sh.push({pts:[[-.045,-.08],[.045,-.08],[.055,.06],[.045,.15],[-.045,.15],[-.05,.06]].map(([a,b])=>W(v3(x+a*(b<0?1-.4*h:1),0,z+b+(b<0?.04*h:0)))),a:.3-.12*h})};
  if(o.sh){const pts=[];for(let i=0;i<20;i++){const g=i/20*2*Math.PI;pts.push(W(v3(bx+.26*Math.cos(g),0,bz+.2*Math.sin(g))))}o.sh.push({pts,a:.12})}
  foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
@@ -131,6 +132,11 @@ function renderPrims(cam,prims){
     shape=a=>cc(J.x,J.y,JR,a)+cc(P.x,P.y,R,a)+`<path d="${quad}" ${a}/>`;
    return{z:P.z-q.r*.8,s:shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
     (hull.length>2&&pts.length>2?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="M${hull.join("L")}Z" fill="${q.hc}"/>`:"")}}
+  if(q.t==="f"){let zs=0;const caps=q.parts.map(o=>{const A=cam(o.a),B=cam(o.b),r1=o.r*A.s,r2=o.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);zs+=(A.z+B.z)/2;
+    const g=Math.atan2(B.y-A.y,B.x-A.x),nx=-Math.sin(g),ny=Math.cos(g);
+    return a=>`<circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" ${a}/><circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" ${a}/><path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" ${a}/>`});
+   // erst alle Teile mit dickem dunklem Rand, dann alle Flächen darüber: es bleibt nur der äußere Umriss
+   const oc=shade(q.c,-.45);return{z:zs/q.parts.length,s:caps.map(f=>f(`fill="${oc}" stroke="${oc}" stroke-width="1.6" stroke-linejoin="round"`)).join("")+caps.map(f=>f(`fill="${q.c}"`)).join("")}}
   if(q.t==="b"){const P=cam(q.a),r=q.r*P.s;grow(P.x,P.y,r);return{z:P.z+(q.dz||0),s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(r)}" fill="${q.c}"${r>2.5?` stroke="${shade(q.c,-.35)}" stroke-width=".6"`:""}/>`+(r>5&&!q.flat?`<circle cx="${n(P.x-r*.3)}" cy="${n(P.y-r*.35)}" r="${n(r*.35)}" fill="${shade(q.c,.2)}" opacity=".6"/>`:"")}}
   const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2+(q.dz||0),r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
   if(Math.abs(r1-r2)<.6){const w=r1+r2,ol=w>3?`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${shade(q.c,-.35)}" stroke-width="${n(w+1.2)}" stroke-linecap="round"/>`:"";
@@ -200,7 +206,13 @@ function stepFeet(q,a,b,u){
 function hitFeet(q,a,b,u,e0){const mz=(b.rf+b.lf)-(a.rf+a.lf),both=Math.abs(b.rf-a.rf)>=.03&&Math.abs(b.lf-a.lf)>=.03;
  const lead=mz>=0?RF:LF,trail=mz>=0?LF:RF,eL=e0!=null?e0:mz>=0?2*u*u-u*u*u:u*u,t0=Math.abs(b.lf-a.lf)>.5?.1:.3,eT=both?Ez(Math.max(0,(u-t0)/(1-t0))):eL;
  for(const f of lead)q[f]=lerp(a[f],b[f],eL);for(const f of trail)q[f]=lerp(a[f],b[f],eT)}
+// Handgelenk-Einschnappen: Im Schlag laufen die Hände etwas voraus (eh = e + WS·sin(πe)) und werden zum Treffer hin
+// langsamer, die Klinge dreht mit voller Geschwindigkeit weiter. In den letzten Momenten klappt die Klinge also über
+// die Handgelenke auf das Ziel. Anfang und Ende bleiben gleich (Treffpunkte unverändert). Nicht bei Tsuki, Kiai und
+// Hiki-waza (Schlag im Rückwärtsgehen, sonst streift die Klinge den Partner).
+const WS=.15;
 function mix(a,b,u,w0,w1,hit,sl){const e=sl?herm(u,sl[0],sl[1]):ease(u,w0,w1,hit),q=lerp(a,b,e);
+ if(hit&&hit!=="Tsuki!"&&hit!=="Yaaa!"){const eh=Math.min(1,e+WS*Math.sin(Math.PI*Math.max(0,Math.min(1,e))));for(const k in q)if(q[k]&&b[k]&&q[k].lx!==undefined&&b[k].rf+b[k].lf>=a[k].rf+a[k].lf-.01)for(const f of ['lx','ly','lz'])q[k][f]=lerp(a[k][f],b[k][f],eh)}
  for(const k in q)if(q[k]&&q[k].dx!==undefined&&b[k]){const d=slerpDir(a[k],b[k],e);if(d)Object.assign(q[k],d);if(hit){hitFeet(q[k],a[k],b[k],u,w0?e:null);const h=Math.max(0,(u-.9)/.1);for(const f of ['kv','f'])if(b[k][f]>a[k][f])q[k][f]=a[k][f]+(b[k][f]-a[k][f])*h}else stepFeet(q[k],a[k],b[k],u)}return q}
 // Schläge (Abschnitt mit ausruf) beschleunigen bis in den Treffer und stoppen dort hart (Tenouchi),
 // statt vorher abzubremsen. So ist der Treffer im Bild ein klarer Moment, auf den Ruf und Zahl passen.
@@ -221,7 +233,7 @@ const herm=(t,m0,m1)=>(t*t*t-2*t*t+t)*m0+(-2*t*t*t+3*t*t)+(t*t*t-t*t)*m1;
 // Te-no-uchi: in den ersten TND ms nach einem Schlag (bei kürzerem Folgeabschnitt in dessen Dauer, ab 60 ms) (nicht bei Tsuki und Kiai) steigt tn von 0 auf 1 und fällt wieder
 const TND=160;
 function poseAt(fr,t){const tot=fr.reduce((s,f)=>s+f.d,0);let tm=t%tot,ci=1,kw="";
- for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d){let p=mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w||!!fr[i].ki,!!fr[i].ki,slopes(fr)[i]);
+ for(let i=1;i<fr.length;i++){if(fr[i].c)ci=i;if(fr[i].ki)kw=fr[i].ki;if(tm<=fr[i].d){let p=mix(fr[i-1].p,fr[i].p,tm/fr[i].d,fr[i-1].w,fr[i].w||!!fr[i].ki,fr[i].ki||false,slopes(fr)[i]);
   const pk=fr[i-1].ki;const T=Math.min(TND,fr[i].d);if(pk&&pk!=="Tsuki!"&&pk!=="Yaaa!"&&!fr[i].ki&&tm<T&&T>=60&&p.k)p={...p,k:{...p.k,tn:Math.sin(Math.PI*tm/T)**2}};
   return{p,c:ci,kw,seg:i}}tm-=fr[i].d}
  return{p:fr[fr.length-1].p,c:ci,kw}}
