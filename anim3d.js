@@ -34,7 +34,6 @@ function figure(p,o,prims){
   if(o.sh)o.sh.push({pts:[[-.045,-.08],[.045,-.08],[.055,.06],[.045,.15],[-.045,.15],[-.05,.06]].map(([a,b])=>W(v3(x+a*(b<0?1-.4*h:1),0,z+b+(b<0?.04*h:0)))),a:.3-.12*h})};
  if(o.sh){const pts=[];for(let i=0;i<20;i++){const g=i/20*2*Math.PI;pts.push(W(v3(bx+.26*Math.cos(g),0,bz+.2*Math.sin(g))))}o.sh.push({pts,a:.12})}
  foot(p.rfx,p.rf,p.rh);foot(p.lfx,p.lf,p.lh);
- if(o.prints&&o.fp){for(const [x,z,c] of [[p.rfx,p.rf,"#c0392b"],[p.lfx,p.lf,"#2b4a9a"]])o.fp.push({pts:[v3(x-.07,0,z-.11),v3(x+.07,0,z-.11),v3(x+.07,0,z+.2),v3(x-.07,0,z+.2)].map(W),c})}
  // sq: Hüfte senkt sich (Hocke), bend: Oberkörper neigt sich um die Hüfte nach vorne
  // Weiter Stand: Hüfte sinkt so weit, dass beide Beine (Hüfte–Knöchel höchstens 0,76 m) den Boden erreichen.
  // Die Hände sinken nicht mit, damit Treffpunkte erhalten bleiben.
@@ -189,7 +188,7 @@ function renderPrims(cam,prims){
  BOX=bx;it.sort((a,b)=>b.z-a.z);return it.map(i=>i.s).join("")}
 function lastBox(){return BOX}
 // Farben der Bühne (nur noch hell; setStage bleibt für die Werkzeuge)
-const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8",print:"#7d6234"}};
+const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8"}};
 let ST=STAGES.light;function setStage(t){ST=STAGES[t]||STAGES.light}
 function floor(cam){const ls=[];for(let x=-5;x<=5.01;x+=.5){const a=cam(v3(x,0,-4)),b=cam(v3(x,0,6));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-4;z<=6.01;z+=.5){const a=cam(v3(-5,0,z)),b=cam(v3(5,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
  const hz=cam(cam.far).y;
@@ -602,6 +601,26 @@ EX.kiken={figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:false,weapon:"shinai"
  [260,{k:kML.hit},"Men! Schlag, Ruf und Aufstampfen (Fumikomi) gleichzeitig","Men!"],
  [220,{k:kML.fol},"Linker Fuß zieht sofort nach"],[700,{},"Zanshin"],
  [1100,{k:{...B,kv:0}},"Zurück in Chūdan-no-kamae"]])};
+// Grundschläge (Basics): Men, Kote, Dō, Tsuki mit dem Shinai. Partner öffnet die Trefferfläche, Kakarite schlägt mit
+// Fumikomi (lunge), linker Fuß zieht nach, kurz Zanshin, zurück in Chūdan. Trefferflächen nach den Shiai-Regeln (Datotsu-bui).
+// Tsuki: ohne Rüstung bleibt die Spitze TSG vor der Kehle stehen (kein Trefferblitz), wie im Bokuto Kihon.
+const OPKo={...OPP,...reach({lx:.05,ly:1.0,lz:.25,dx:.3,dy:-.3,dz:.9})},OPDo={...OPP,...UP},OPTs={...OPP,...reach({lx:.05,ly:.93,lz:.25,dx:.45,dy:-.62,dz:.64})};
+const gKote=(()=>{const r=figure(OPKo,{place:OPs,col:CL.op,armor:false,weapon:"shinai"},[]).R;return aim(v3(r.x,r.y+.03,r.z+.04),{lx:0,ly:1.2,lz:.45},1.15-MU,{f:1,kv:1})})();
+const gDo=aim(toW(OPs,OPDo,v3(.21,1.12,.07)),{lx:.06,ly:1.32,lz:.4},1.15-MU,{f:1,kv:1});
+const gTsu=aim(toW(OPs,OPTs,v3(0,1.45,.1+TSG)),{lx:0,ly:1.2,lz:.62},1.15,{f:0,kv:1});
+const gStrike=(open,raise,hit,ki,tsuki)=>{const L=lunge(hit,.2),sp=tsuki?{...L.fol,lz:L.end.lz-.1}:L.fol;return seq({k:B,m:OPP},[
+ [500,{},"Chūdan-no-kamae"],[550,{m:open},"Partner öffnet "+ki.replace("!","")],
+ ...(raise?[[480,{k:raise},"Ausholen"]]:[[250,{},""]]),
+ [tsuki?320:260,{k:L.hit},ki+" Schlag, Ruf und Aufstampfen gleichzeitig",ki],
+ [220,{k:sp},"Linker Fuß zieht nach"],[700,{},"Zanshin"],
+ [1000,{k:{...B,kv:0,f:0},m:OPP},"Zurück in Chūdan-no-kamae"],[300,{},""]])};
+const GSIDE=C(v3(3.4,1.5,.9),v3(0,1.0,.9),330),GSIDEL=C(v3(-3.4,1.5,.9),v3(0,1.0,.9),330),GSHO=C(v3(1.75,2.05,-1.75),v3(0,1.15,.85),330);
+const gEx=(fr,side)=>({figs:[SOLO[0],{key:"m",place:OPs,col:CL.op,armor:false,weapon:"shinai"}],cams:[["Von der Seite",side||GSIDE],["Über die Schulter",GSHO]],fr});
+EX.gmen=gEx(gStrike({},UP,kM,"Men!"));
+EX.gkote=gEx(gStrike(OPKo,UPK,gKote,"Kote!"));
+// Dō auf der rechten Körperseite des Partners: von dieser Seite aus gesehen (sonst verdeckt der Partner den Treffer)
+EX.gdo=gEx(gStrike(OPDo,UP,gDo,"Dō!"),GSIDEL);
+EX.gtsuki=gEx(gStrike(OPTs,null,gTsu,"Tsuki!",1));
 // Kiai: der freie Kampfschrei. Typisch beim Aufstehen aus Sonkyo, vor dem ersten Angriff (kein Schlag, kein Ziel)
 const OPK={x:0,z:2.65,yaw:Math.PI};
 EX.kiai={figs:[SOLO[0],{key:"m",place:OPK,col:CL.op,armor:false,weapon:"shinai"}],
@@ -633,24 +652,12 @@ function camTrack(ex){if(CTCACHE.has(ex))return CTCACHE.get(ex);
 function dynCam(ex,c,t){const r=camTrack(ex),x=Math.max(0,Math.min(r.k.length-1.001,(t%r.tot)/CTDT)),i=Math.floor(x),u=x-i,
   k=r.k[i]+(r.k[i+1]-r.k[i])*u,cz=r.c[i]+(r.c[i+1]-r.c[i])*u,T=v3(c.t.x,c.t.y,cz);
  return camera(V.add(T,V.mul(V.sub(c.e,c.t),k)),T,c.f)}
-// Fußabdrücke (Übungen mit prints): Jeder aufgesetzte Fuß hinterlässt einen Abdruck in Fußform, der in ~1,5 s verblasst.
-// Rechts und links erkennt man an der Form (Innenseite mit Fußgewölbe), die Reihenfolge an den verblassenden Abdrücken.
+// Umriss einer Fußsohle (rechter Fuß, x nach außen, z nach vorne) für die Vorschaubilder der Fußarbeit in app.js
 const SOLE=[[.034,-.1],[.042,-.06],[.04,-.01],[.048,.05],[.046,.1],[.03,.135],[.005,.15],[-.022,.145],[-.04,.12],[-.042,.075],[-.026,.035],[-.016,0],[-.022,-.045],[-.03,-.085],[-.005,-.112]];
-const PRAGE=2200,PRDT=50;
-function soles(ex,cam,t,p0){const tot=ex.fr.reduce((a,f)=>a+f.d,0),L=[];
- const samp=t==null?[[0,p0]]:[];if(t!=null)for(let a=0;a<=PRAGE&&t-a>=0;a+=PRDT)samp.push([a,poseAt(ex.fr,t-a).p,t-a>=40?poseAt(ex.fr,t-a-40).p:null]);
- for(const o of ex.figs){const got={r:[],l:[]};
-  for(const [a,P,Q] of samp){const q=P[o.key];if(!q)continue;
-   for(const [k,x,z,h,qx,qz] of [["r",q.rfx,q.rf,q.rh,Q&&Q[o.key].rfx,Q&&Q[o.key].rf],["l",q.lfx,q.lf,q.lh,Q&&Q[o.key].lfx,Q&&Q[o.key].lf]]){
-    // aufgesetzt: Ferse unten und der Fuß bewegt sich in der Welt nicht (auch nicht durch Drehen des Körpers)
-    const w=toW(o.place,q,v3(x,0,z));if(h>.35)continue;if(Q){const w0=toW(o.place,Q[o.key],v3(qx,0,qz));if(Math.hypot(w.x-w0.x,w.z-w0.z)>.0015)continue}if(got[k].some(e=>Math.hypot(e.w.x-w.x,e.w.z-w.z)<.06))continue;
-    got[k].push({w,a,pts:SOLE.map(([dx,dz])=>toW(o.place,q,v3(x+(k==="r"?dx:-dx),0,z+.02+dz)))})}}
-  for(const k of ["r","l"])for(const e of got[k])L.push(e)}
- return L.map(e=>{const op=.5*(1-e.a/PRAGE);return op<.02?"":`<path d="M${e.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L")}Z" fill="${ST.print}" opacity="${n(op*100)/100}"/>`}).join("")}
 function scene(ex,ci,p,kw,bare,t){const cam=ex.cams[ci][2]&&t!=null?dynCam(ex,ex.cams[ci][1],t):getCam(ex.cams[ci][1]),prims=[],out={},fp=[],sh=[];
  for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp,sh:bare?null:sh},prims);
  const poly=q=>q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L");
- let s=(bare?"":floor(cam))+(bare===1?"":ex.prints?soles(ex,cam,t,p):fp.map(q=>`<path d="M${poly(q)}Z" fill="${q.c}" opacity=".8"/>`).join(""))+
+ let s=(bare?"":floor(cam))+(bare===1?"":fp.map(q=>`<path d="M${poly(q)}Z" fill="${q.c}" opacity=".8"/>`).join(""))+
   sh.map(q=>`<path d="M${poly(q)}Z" fill="${ST.shadow}" opacity="${n(q.a*100)/100}"/>`).join("")+renderPrims(cam,prims);
  if(t!=null)s+=trail(ex,cam,t);
  // f steigt während des Schlags von 0 auf 1. Der Blitz leuchtet erst ab 0,9, also erst beim Auftreffen.
