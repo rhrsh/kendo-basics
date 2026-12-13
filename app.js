@@ -214,9 +214,11 @@ let act=null;
 function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
  const svg=$("stage").querySelector("svg");svg.setAttribute("aria-label","Animation: "+D[i].n);
  const ends=[];ex.fr.reduce((s,f)=>(ends.push(s+f.d),s+f.d),0);
- act={ex,ci:0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,showCount:!!D[i].z&&(D[i].t==="b"||!!D[i].zw),n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
+ // Ansicht „Von der Seite“ ist beim Aufruf Standard, wenn es sie gibt (auf Wunsch), sonst die erste
+ const ci0=Math.max(0,ex.cams.findIndex(c=>/Seite/.test(c[0])));
+ act={ex,ci:ci0,svg,t:0,last:performance.now(),paused:false,z:!!D[i].z,showCount:!!D[i].z&&(D[i].t==="b"||!!D[i].zw),n:0,word:"",ends,tot:ends[ends.length-1],fired:-1};
  const hasHit=ex.fr.some(f=>f.ki);$("call").hidden=!hasHit;updCall();
- $("camname").textContent=ex.cams[0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
+ $("camname").textContent=ex.cams[ci0][0];$("pause").innerHTML=ICON.pause;$("pause").setAttribute("aria-label","Pause");
  fitStage();act.raf=requestAnimationFrame(tick)}
 // Bühne an den Platz anpassen: Würde der Text darunter nicht ganz passen, wird die Bühne niedriger.
 // Zuerst fällt leere Wand oben und leerer Boden unten weg. Der Ausschnitt deckt dabei alle Posen der Animation ab
