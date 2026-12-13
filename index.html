@@ -50,11 +50,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset
 .row .s{color:var(--soft);font-size:14px}
 .badge{font-size:14px;font-weight:700;background:var(--chip);border-radius:14px;padding:3px 10px;white-space:nowrap}
 .chev{flex:none;width:20px;height:20px;color:var(--soft)}
-nav{flex:none;display:flex;background:var(--wood);border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;height:68px;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-nav .ring{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1;background:var(--chip);color:var(--ink)}
+/* Navigation (Vorschlag 4, vom Nutzer gewählt): hell auf Indigo wie die Kopfleiste, dunkel auf der Kartenfarbe.
+   Inaktiv nur Umriss, aktiv gefüllte Plakette im hellen Rot (auf Indigo 5,1:1), Ziffer dunkel, Name hell statt rot */
+nav{--navbg:light-dark(#1f2a48,#1a2340);--navsoft:light-dark(#b9bfd2,#aab1c6);--navon:light-dark(#f4efe4,#ece5d6);--navred:#ef7a5f;
+ flex:none;display:flex;background:var(--navbg);border-top:1px solid light-dark(#1f2a48,var(--edge));box-shadow:0 -4px 14px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:1}
+nav button{flex:1;height:68px;border:0;background:transparent;font-size:13px;font-weight:500;color:var(--navsoft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button:focus-visible{outline-color:var(--navred)}
+nav .ring{width:34px;height:34px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1;border:1.5px solid currentColor;transition:background .15s,border-color .15s}
 nav .ring svg{width:20px;height:20px}
-nav button[aria-current=page]{color:var(--red)}nav button[aria-current=page] .ring{background:var(--red);color:var(--onred)}
+nav button[aria-current=page]{color:var(--navon);font-weight:700}nav button[aria-current=page] .ring{background:var(--navred);border-color:var(--navred);color:#1b2338;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .bar h1 .area{font-weight:400;font-size:15px;opacity:.85}
 .stage{flex:none;position:relative;background:var(--stagebg)}
 .stage svg{display:block;width:100%;height:auto;max-height:46dvh}
