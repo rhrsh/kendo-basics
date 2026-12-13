@@ -49,8 +49,17 @@ function figure(p,o,prims){
   const Hm=V.add(A,V.mul(V.sub(K,A),-.05));seg(Hp,K,.13,col.hak,.15);prims.push({t:"s",a:W(K),b:W(v3(Hm.x,.2,Hm.z)),r:.15,r2:.19,c:col.hak,flat:1})}
  {const mid=v3(bx,hy-.02,bz),Kf=v3((p.rfx+p.lfx)/2,hy-.3,(p.rf+p.lf)/2+.025);seg(mid,Kf,.14,col.hak,.15);}
  useg(v3(bx-.1,.99,bz-.12),v3(bx+.1,.99,bz-.12),.045,col.hak);
- useg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);
- useg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.07,col.gi);
+ const PU=(x,y,z)=>W(U(v3(bx+x,y,bz+z))),pc=(a,b,r,r2)=>({a:PU(...a),b:PU(...b),r,r2:r2??r}),lc=shade(col.gi,lum(col.gi)<.4?.1:-.12);
+ if(o.armor){useg(v3(bx,.98,bz),v3(bx,1.38,bz),.17,col.gi);useg(v3(bx-.19,1.42,bz),v3(bx+.19,1.42,bz),.07,col.gi)}
+ else{
+  // Oberkörper ohne Innenlinien (wie der Fuß): Rumpf, schräge Schultern (Nacken zur Schulter abfallend), runde Schultergelenke.
+  // Vorne (nur sichtbar, wenn die Brust zur Kamera zeigt): Kragen des Keikogi, links über rechts, dazwischen Haut.
+  const lapel=pts=>({parts:pts.slice(1).map((q,i)=>pc(pts[i],q,.021)),c:lc});
+  prims.push({t:"f",c:col.gi,oc:shade(col.gi,-.35),ow:1.2,fwd:V.norm(V.sub(PU(0,1.3,1),PU(0,1.3,0))),
+   parts:[pc([0,.98,0],[0,1.3,0],.17),pc([-.055,1.43,0],[-.19,1.415,0],.072,.066),pc([.055,1.43,0],[.19,1.415,0],.072,.066),pc([-.19,1.415,0],[-.19,1.42,0],.072),pc([.19,1.415,0],[.19,1.42,0],.072)],
+   deco:[{parts:[pc([0,1.45,.075],[0,1.33,.155],.036,.012)],c:CL.skin,flat:1},
+    lapel([[.06,1.475,0],[.075,1.44,.095],[0,1.33,.16]]),lapel([[-.06,1.475,0],[-.075,1.44,.095],[0,1.31,.165],[.095,1.15,.165]])]});
+ }
  const H=v3(bx,1.6,bz+.02);
  if(o.armor){
   // Tare: Gürtel und drei Lappen vorne
@@ -68,7 +77,6 @@ function figure(p,o,prims){
  }else{
   // Kopf: eine Kugel, die Haare sind eine Kappe auf ihr (hinten oben, Haaransatz kurz vor dem Scheitel).
   // Der Rand der Kappe wird als 3D-Kreis auf der Kugel berechnet und im Bild auf die sichtbare Seite geklemmt.
-  useg(v3(bx,1.42,bz),v3(bx,1.52,bz+.01),.055,CL.skin);
   // Kopf 0,18 m breit, mit Kinn 0,23 m hoch (Scheitel 1,70 m, Kinn 1,48 m)
   {const H=v3(bx,1.61,bz+.02),r=.09,dir=V.norm(v3(0,.75,-.66)),e1=v3(1,0,0),e2=V.cross(dir,e1),TH=f=>1.38+.3*Math.cos(f)**2+.3*Math.max(0,Math.sin(f)),cap=[];
    // TH: Haaransatz über den Ohren und im Nacken tiefer als an der Stirn
@@ -76,8 +84,11 @@ function figure(p,o,prims){
      q=V.add(V.mul(dir,ca),V.add(V.mul(e1,sa*Math.cos(f)),V.mul(e2,sa*Math.sin(f))));cap.push(W(U(V.add(H,V.mul(q,r)))))}
    const C0=W(U(H)),wd=q=>V.norm(V.sub(W(U(V.add(H,q))),C0));
    // Ohren auf Höhe der Kopfmitte, leicht hinten; das abgewandte Ohr liegt hinter dem Kopf und verschwindet
-   for(const sx of [-1,1])prims.push({t:"b",a:W(U(V.add(H,v3(sx*.087,-.015,-.012)))),r:.022,c:CL.ear,flat:1});
-   prims.push({t:"h",a:C0,jaw:W(U(v3(bx,1.55,bz+.04))),jr:.07,r,c:CL.skin,hc:CL.hair,cap,dir:wd(dir),e1:wd(e1),e2:wd(e2),TH})}
+   // Hals, Kragen im Nacken (halber Ring), Ohren, Augen und Nase gehören zum Kopf (eine Form, keine Innenlinien)
+   const ring=[];for(let i=0;i<6;i++){const g0=i/6*Math.PI,g1=(i+1)/6*Math.PI;ring.push(pc([.062*Math.cos(g0),1.475,-.005-.062*Math.sin(g0)],[.062*Math.cos(g1),1.475,-.005-.062*Math.sin(g1)],.023))}
+   const HP=q=>W(U(V.add(H,q)));
+   prims.push({t:"h",a:C0,jaw:W(U(v3(bx,1.55,bz+.04))),jr:.07,r,c:CL.skin,hc:CL.hair,cap,capN:32,dir:wd(dir),e1:wd(e1),e2:wd(e2),TH,
+    neck:pc([0,1.455,-.008],[0,1.56,0],.05),ring,lc,ears:[-1,1].map(sx=>HP(v3(sx*.088,-.012,-.008))),eyes:[-1,1].map(sx=>HP(v3(sx*.034,.004,.082))),nose:HP(v3(0,-.024,.091))})}
  }
  // oh: rechte Hand lässt los und hängt seitlich (Sagetō), das Shinai bleibt in der linken Hand.
  // ol: linke Hand lässt los und hängt seitlich. go: Schwert rutscht entlang seiner Achse um go zurück, der Bezugspunkt
@@ -89,7 +100,7 @@ function figure(p,o,prims){
  else if(o.weapon){seg(at(-.04),at(.3),.019,CL.tsuka);ball(at(.31),.034,CL.tsuba);seg(at(.32),at(1.03),.017,CL.bam,.014);seg(at(.86),at(.89),.02,CL.tsuka);seg(at(1.03),at(1.15),.016,CL.tsuka);}
  for(const [S,Hd,sx] of [[U(v3(bx-.19,1.42,bz)),L,-1],[U(v3(bx+.19,1.42,bz)),R,1]]){
   const E=ik3(S,Hd,ARM,ARM,v3(sx,-1,-.2));
-  seg(S,E,.055,col.gi);
+  if(o.armor)seg(S,E,.055,col.gi);else seg(S,E,.064,col.gi,.056);
   // Faust: umfasst den Griff (links am Ende, rechts direkt unter dem Tsuba), länglich entlang der Klinge. Beim Te-no-uchi wird sie kurz etwas kleiner (zusammendrücken).
   const held=sx<0?(p.ol||0)<.5:(p.oh||0)<.5,fr=(o.armor?.052:.037)*(1-.12*(p.tn||0)),fc=o.armor?CL.kote:CL.skin;
   const fist=()=>{if(!held||!o.weapon){ball(Hd,o.armor?.058:.042,fc);return}
@@ -110,33 +121,52 @@ function shade(c,k){const h=c.replace('#','');let r=parseInt(h.slice(0,2),16),g=
  const f=x=>Math.round(k<0?x*(1+k):x+(255-x)*k);return'#'+[f(r),f(g),f(b)].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')}
 let HID=0;
 // Konvexe Hülle (monotone Kette) für die Haarkappe
+function lum(c){const h=c.replace('#','');return(.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4,6),16))/255}
 function hull2(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
  for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
  for(const q of p.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
  return lo.slice(0,-1).concat(up.slice(0,-1))}
 function renderPrims(cam,prims){
  const bx=[1e9,1e9,-1e9,-1e9],grow=(x,y,r)=>{bx[0]=Math.min(bx[0],x-r);bx[1]=Math.min(bx[1],y-r);bx[2]=Math.max(bx[2],x+r);bx[3]=Math.max(bx[3],y+r)};
- const it=prims.map(q=>{if(q.t==="h"){const P=cam(q.a),R=q.r*P.s;grow(P.x,P.y,R);
-   // Haarkappe: sichtbare Punkte der Kappe (zur Kamera gewandt) plus die Punkte der Umrisslinie der Kugel, die in der Kappe liegen; davon die konvexe Hülle
-   const C=q.a,f0=cam(C).z,f=V.norm(v3(cam(V.add(C,v3(.01,0,0))).z-f0,cam(V.add(C,v3(0,.01,0))).z-f0,cam(V.add(C,v3(0,0,.01))).z-f0)),pts=[];
-   for(const v of q.cap)if(V.dot(V.sub(v,C),f)<0){const Q=cam(v);pts.push([Q.x,Q.y])}
-   const a=V.norm(V.cross(f,Math.abs(f.y)<.9?v3(0,1,0):v3(1,0,0))),b=V.cross(f,a);
-   for(let i=0;i<48;i++){const g=i/48*2*Math.PI,sv=V.add(V.mul(a,Math.cos(g)),V.mul(b,Math.sin(g)));if(Math.acos(Math.max(-1,Math.min(1,V.dot(sv,q.dir))))<q.TH(Math.atan2(V.dot(sv,q.e2),V.dot(sv,q.e1)))){const Q=cam(V.add(C,V.mul(sv,q.r)));pts.push([Q.x,Q.y])}}
-   const hull=hull2(pts).map(([x,y])=>n(x)+" "+n(y));
-   // Kinn und Kopf als eine Form: erst beide Umrisse (breiter), dann beide Flächen darüber, so bleibt nur der äußere Umriss
+ // comp: mehrere Kapseln als eine Form, erst alle mit Umriss, dann alle Flächen (keine Innenlinien)
+ const comp=(parts,c,oc,ow)=>{let zs=0;const caps=parts.map(o=>{const A=cam(o.a),B=cam(o.b),r1=o.r*A.s,r2=o.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);zs+=(A.z+B.z)/2;
+    const g=Math.atan2(B.y-A.y,B.x-A.x),nx=-Math.sin(g),ny=Math.cos(g);
+    return a=>`<circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" ${a}/><circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" ${a}/><path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" ${a}/>`});
+   return{z:zs/parts.length,s:caps.map(f=>f(`fill="${oc}" stroke="${oc}" stroke-width="${ow}" stroke-linejoin="round"`)).join("")+caps.map(f=>f(`fill="${c}"`)).join("")}};
+ // Blickrichtung der Kamera (Richtung zunehmender Tiefe) an einem Punkt
+ const fdir=C=>{const f0=cam(C).z;return V.norm(v3(cam(V.add(C,v3(.01,0,0))).z-f0,cam(V.add(C,v3(0,.01,0))).z-f0,cam(V.add(C,v3(0,0,.01))).z-f0))};
+ const it=prims.map(q=>{if(q.t==="h"){const P=cam(q.a),R=q.r*P.s,C=q.a,f=fdir(C);grow(P.x,P.y,R);
+   // Haare: sichtbare Flächen der Kappe als Netz (der Haaransatz bleibt rund), auf den Kopfkreis zugeschnitten
+   const cp=q.cap.map(v=>{const Q=cam(v);return[Q.x,Q.y,V.dot(V.norm(V.sub(v,C)),f)]}),N=q.capN,id=(k,i)=>k?1+(k-1)*N+(i%N):0,face=[];
+   for(let k=0;k<6;k++)for(let i=0;i<N;i++){const ix=k?[id(k,i),id(k+1,i),id(k+1,i+1),id(k,i+1)]:[0,id(1,i),id(1,i+1)];
+    if(ix.reduce((a,j)=>a+cp[j][2],0)/ix.length<.3){const Pq=ix.map(j=>cp[j]);let A=0;for(let u=0;u<Pq.length;u++){const a=Pq[u],b=Pq[(u+1)%Pq.length];A+=a[0]*b[1]-b[0]*a[1]}
+     // alle Flächen gleich herum, sonst löschen sich überlappende Flächen gegenseitig aus (Löcher)
+     if(A<0)Pq.reverse();face.push("M"+Pq.map(v=>n(v[0])+" "+n(v[1])).join("L")+"Z")}}
+   // Hals, Kinn und Kopf als eine Form (äußere Tangenten zwischen Kopf- und Kinnkreis)
    const J=cam(q.jaw),JR=q.jr*J.s;grow(J.x,J.y,JR);const oc=shade(q.c,-.35),cc=(x,y,r,a)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" ${a}/>`;
-   // äußere Tangenten zwischen Kopf- und Kinnkreis, damit der Übergang glatt ist
    const dd=Math.hypot(J.x-P.x,J.y-P.y)||1e-6,ux=(J.x-P.x)/dd,uy=(J.y-P.y)/dd,c=Math.max(-1,Math.min(1,(R-JR)/dd)),sn=Math.sqrt(1-c*c),
     k1=[ux*c-uy*sn,uy*c+ux*sn],k2=[ux*c+uy*sn,uy*c-ux*sn],
     quad=`M${n(P.x+k1[0]*R)} ${n(P.y+k1[1]*R)}L${n(J.x+k1[0]*JR)} ${n(J.y+k1[1]*JR)}L${n(J.x+k2[0]*JR)} ${n(J.y+k2[1]*JR)}L${n(P.x+k2[0]*R)} ${n(P.y+k2[1]*R)}Z`,
-    shape=a=>cc(J.x,J.y,JR,a)+cc(P.x,P.y,R,a)+`<path d="${quad}" ${a}/>`;
-   return{z:P.z-q.r*.8,s:shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
-    (hull.length>2&&pts.length>2?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="M${hull.join("L")}Z" fill="${q.hc}"/>`:"")}}
-  if(q.t==="f"){let zs=0;const caps=q.parts.map(o=>{const A=cam(o.a),B=cam(o.b),r1=o.r*A.s,r2=o.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);zs+=(A.z+B.z)/2;
-    const g=Math.atan2(B.y-A.y,B.x-A.x),nx=-Math.sin(g),ny=Math.cos(g);
-    return a=>`<circle cx="${n(A.x)}" cy="${n(A.y)}" r="${n(r1)}" ${a}/><circle cx="${n(B.x)}" cy="${n(B.y)}" r="${n(r2)}" ${a}/><path d="M${n(A.x+nx*r1)} ${n(A.y+ny*r1)}L${n(B.x+nx*r2)} ${n(B.y+ny*r2)}L${n(B.x-nx*r2)} ${n(B.y-ny*r2)}L${n(A.x-nx*r1)} ${n(A.y-ny*r1)}Z" ${a}/>`});
-   // erst alle Teile mit dickem dunklem Rand, dann alle Flächen darüber: es bleibt nur der äußere Umriss
-   const oc=shade(q.c,-.45);return{z:zs/q.parts.length,s:caps.map(f=>f(`fill="${oc}" stroke="${oc}" stroke-width="1.6" stroke-linejoin="round"`)).join("")+caps.map(f=>f(`fill="${q.c}"`)).join("")}}
+    NA=cam(q.neck.a),NB=cam(q.neck.b),nr1=q.neck.r*NA.s,nr2=q.neck.r*NB.s,ng=Math.atan2(NB.y-NA.y,NB.x-NA.x),nx=-Math.sin(ng),ny=Math.cos(ng),
+    neck=a=>cc(NA.x,NA.y,nr1,a)+cc(NB.x,NB.y,nr2,a)+`<path d="M${n(NA.x+nx*nr1)} ${n(NA.y+ny*nr1)}L${n(NB.x+nx*nr2)} ${n(NB.y+ny*nr2)}L${n(NB.x-nx*nr2)} ${n(NB.y-ny*nr2)}L${n(NA.x-nx*nr1)} ${n(NA.y-ny*nr1)}Z" ${a}/>`,
+    shape=a=>neck(a)+ears.replaceAll("FILL",a)+cc(J.x,J.y,JR,a)+cc(P.x,P.y,R,a)+`<path d="${quad}" ${a}/>`;
+   // Kragen im Nacken: Teile hinter dem Hals vor dem Kopf zeichnen, Teile davor danach
+   const nz=(NA.z+NB.z)/2,rb=[],ra=[];for(const r of q.ring)((cam(r.a).z+cam(r.b).z)/2>nz-.03?rb:ra).push(r);
+   const rs=L=>L.length?comp(L,q.lc,shade(q.lc,-.35),1.2).s:"";
+   const vis=v=>V.dot(V.norm(V.sub(v,C)),f);let feat="";
+   // Ohren gehören zur Form (stehen am Umriss etwas ab), die zugewandte Ohrmuschel bekommt innen einen dunkleren Fleck
+   let ears="";for(const e of q.ears){const d=vis(e);if(d<.12){const E=cam(e),w=Math.max(.4,Math.min(1,.3-d)),el=`<ellipse cx="${n(E.x)}" cy="${n(E.y)}" rx="${n(.014*E.s*w)}" ry="${n(.021*E.s)}" `;ears+=el+`FILL/>`;
+     // zugewandtes Ohr liegt über den Haaren
+     if(d<0)feat+=el+`fill="${q.c}" stroke="${oc}" stroke-width=".8"/><ellipse cx="${n(E.x)}" cy="${n(E.y+.002*E.s)}" rx="${n(.007*E.s*w)}" ry="${n(.011*E.s)}" fill="${CL.ear}"/>`}}
+   for(const e of q.eyes){const d=vis(e);if(d<-.2){const E=cam(e);feat+=`<ellipse cx="${n(E.x)}" cy="${n(E.y)}" rx="${n(.0065*E.s*Math.max(.35,Math.min(1,-d*1.3)))}" ry="${n(.0095*E.s)}" fill="${CL.hair}"/>`}}
+   // Nase nur als kleine Beule am Umriss (Teil der Form), von vorne unsichtbar
+   {const d=vis(q.nose);if(d<.25&&d>-.45){const E=cam(q.nose);ears+=`<circle cx="${n(E.x)}" cy="${n(E.y)}" r="${n(.012*E.s)}" FILL/>`}}
+   return{z:P.z-q.r*.8,s:rs(rb)+shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
+    (face.length?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="${face.join("")}" fill="${q.hc}" stroke="${q.hc}" stroke-width=".6" stroke-linejoin="round"/>`:"")+feat+rs(ra)}}
+  if(q.t==="f"){const r=comp(q.parts,q.c,q.oc||shade(q.c,-.45),q.ow||1.6);
+   // deco: Kragen und Haut vorne, nur wenn die Brust zur Kamera zeigt
+   if(q.deco&&V.dot(q.fwd,fdir(q.parts[0].a))<.15)for(const d of q.deco)r.s+=comp(d.parts,d.c,shade(d.c,-.35),1).s;
+   return r}
   if(q.t==="b"){const P=cam(q.a),r=q.r*P.s;grow(P.x,P.y,r);return{z:P.z+(q.dz||0),s:`<circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(r)}" fill="${q.c}"${r>2.5?` stroke="${shade(q.c,-.35)}" stroke-width=".6"`:""}/>`+(r>5&&!q.flat?`<circle cx="${n(P.x-r*.3)}" cy="${n(P.y-r*.35)}" r="${n(r*.35)}" fill="${shade(q.c,.2)}" opacity=".6"/>`:"")}}
   const A=cam(q.a),B=cam(q.b),z=(A.z+B.z)/2+(q.dz||0),r1=q.r*A.s,r2=q.r2*B.s;grow(A.x,A.y,r1);grow(B.x,B.y,r2);
   if(Math.abs(r1-r2)<.6){const w=r1+r2,ol=w>3?`<path d="M${n(A.x)} ${n(A.y)}L${n(B.x)} ${n(B.y)}" stroke="${shade(q.c,-.35)}" stroke-width="${n(w+1.2)}" stroke-linecap="round"/>`:"";
