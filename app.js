@@ -112,13 +112,6 @@ let area=store.get("area")==="b"?"b":"kyu",kyu=avail(store.get("kyu"))?store.get
 let slowSpeak=store.get("slowSpeak")!=="0",slowAnim=store.get("slowAnim")!=="0",callAnim=store.get("callAnim")==="1",countVar=store.get("countVar")==="a"?"a":"k";
 let voice=null,deVoice=null,voicesKnown=false,cur=-1;
 const key=()=>area==="b"?"b":kyu;
-// Darstellung: "" = wie das System, "light" oder "dark" = manuell (Einstellungen)
-const darkMQ=matchMedia("(prefers-color-scheme: dark)");let ST_NAME="",themePref=["light","dark"].includes(store.get("theme"))?store.get("theme"):"";
-function applyStage(){const root=document.documentElement;
- if(themePref)root.dataset.theme=themePref;else delete root.dataset.theme;
- const dark=themePref?themePref==="dark":darkMQ.matches;root.classList.toggle("dark",dark);
- ST_NAME=dark?"dark":"light";setStage(ST_NAME)}applyStage();
-darkMQ.addEventListener("change",()=>{if(!themePref){applyStage();renderList()}});
 const items=()=>D.map((x,i)=>({x,i})).filter(o=>o.x.t===key());
 const ICON={
  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
@@ -168,7 +161,7 @@ const TCACHE={};
 function thumb(x){const nm=x.tk||x.kn||x.n,sp=THUMB[nm];
  if(!sp||!EX[sp.a||x.a]&&!sp.icon)return`<span class="th">${ICON.spk.replace('<svg','<svg class="ic"')}</span>`;
  if(sp.icon)return`<span class="th"><svg class="ti" viewBox="0 0 48 48" aria-hidden="true">${TICON[sp.icon]}</svg></span>`;
- const key=nm+ST_NAME;if(!TCACHE[key]){const ex0=EX[sp.a||x.a],ex=sp.cam?{...ex0,cams:[["",sp.cam]]}:ex0,ci=sp.cam?0:sp.ci||0;
+ const key=nm;if(!TCACHE[key]){const ex0=EX[sp.a||x.a],ex=sp.cam?{...ex0,cams:[["",sp.cam]]}:ex0,ci=sp.cam?0:sp.ci||0;
   const r=poseAt(ex.fr,sp.t||0),Q={};for(const k in r.p)Q[k]={...r.p[k],f:sp.f?r.p[k].f:0,kv:sp.kw?1:0,...(sp.p||{})};
   const part=keys=>{const s=scene({...ex,figs:ex.figs.filter(o=>keys.includes(o.key))},ci,Q,sp.kw||"",1);return[s,lastBox()]};
   let sv,b;if(sp.hl){const [s1,b1]=part([sp.hl]);b=b1;sv=s1;
@@ -300,8 +293,6 @@ function settings(){
   ${sw("slowSpeak",slowSpeak,"Langsam sprechen","Silben deutlicher, zum Nachsprechen")}
   ${sw("slowAnim",slowAnim,"Animation langsam","Gilt für alle Übungen")}
   <div class="opt static"><span class="t">Stimme<small>${vt}</small></span></div>
-  <div class="opt static col"><span class="t">Darstellung<small>System folgt der Einstellung des Handys.</small></span>
-   <span class="seg">${[["","System"],["light","Hell"],["dark","Dunkel"]].map(([v,t])=>`<button class="pill" data-theme-set="${v}" aria-pressed="${themePref===v}">${t}</button>`).join("")}</span></div>
   <div class="opt static col"><span class="t">Zählen<small>Dojo: einsilbig wie im Training („itsch, nii, san …“), aus einer Aufnahme. Lehrbuch: vollständige Wörter („i-chi, ni, san …“), mit der Stimme des Handys.</small></span>
    <span class="seg"><button class="pill" data-cv="k" aria-pressed="${countVar==="k"}">Dojo</button><button class="pill" data-cv="a" aria-pressed="${countVar==="a"}">Lehrbuch</button></span></div>
   <p class="src">Inhalte nach der <a href="https://dkenb.de/wp-content/uploads/2024/01/2023.Kyu-Pruefungsordnung.pdf">Kyu-Prüfungsordnung des DKenB (2023)</a>. Zähl-Aufnahmen erzeugt mit <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache 2.0).</p>`)}
@@ -324,8 +315,6 @@ document.addEventListener("click",e=>{
  if(b=q("#prev,#next")){if(b.dataset.go!=="")open(+b.dataset.go,"replace");return}
  if(b=q("#spk"))return speak(cur,b);
  if(b=q("[data-say]"))return sayPart(b.dataset.say,b);
- if(b=q("[data-theme-set]")){themePref=b.dataset.themeSet;store.set("theme",themePref);applyStage();renderList();
-  document.querySelectorAll("[data-theme-set]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.themeSet===themePref));return}
  if(b=q("[data-cv]")){clearTimeout(seqTimer);document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));countVar=b.dataset.cv;store.set("countVar",countVar);document.querySelectorAll("[data-cv]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cv===countVar));return}
  if(!act)return;
  if(b=q("#pause")){act.paused=!act.paused;b.innerHTML=act.paused?ICON.play:ICON.pause;b.setAttribute("aria-label",act.paused?"Weiter":"Pause");return}
