@@ -9,7 +9,7 @@ function ik3(S,H,a,b,pole){let d=V.sub(H,S),L=V.len(d)||.001;const ax=V.mul(d,1/
  const al=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(a*a-al*al,0));let p=V.sub(pole,V.mul(ax,V.dot(pole,ax)));p=V.norm(p);
  return V.add(V.add(S,V.mul(ax,al)),V.mul(p,h))}
 const CL={me:{gi:"#2b3a67",hak:"#1c2444",men:"#1d2238",do:"#5a2a1e"},op:{gi:"#ecE9e2",hak:"#5b6272",men:"#2a2f45",do:"#3b2b22"},
- kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",foot:"#d9a47c",ear:"#dcae88",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
+ kote:"#3a2a22",cuff:"#7a2e22",grill:"#9aa1b3",skin:"#e8c3a0",hand:"#deac85",foot:"#d9a47c",ear:"#dcae88",hair:"#2a211c",tsuka:"#efe6d2",bam:"#d4a85a",bok:"#7a5232",tsuba:"#2b211c",himo:"#c0392b"};
 const BASE={rf:.15,lf:-.2,rfx:.1,lfx:-.1,rh:0,lh:1,lx:0,ly:1.0,lz:.32,dx:0,dy:.33,dz:.94,yaw:0,f:0,kv:0,sq:0,bend:0,oh:0,ol:0,go:0,ox:0,oz:0};
 // ox/oz: Verschiebung der ganzen Figur im eigenen Rahmen (vor der Drehung yaw). Die Figur dreht sich um diesen Punkt,
 // so kann sie sich auf der Stelle umdrehen (Uchikomi) oder nach einem Schritt zum Partner wenden (Kihon 5).
@@ -108,9 +108,11 @@ function figure(p,o,prims){
   const fist=()=>{if(!held||!o.weapon){ball(Hd,o.armor?.058:.042,fc);return}
    const back=V.norm(V.sub(V.sub(Hd,E),V.mul(d,V.dot(V.sub(Hd,E),d)))),ctr=V.add(Hd,V.mul(back,-.004));
    // dz: die Faust liegt immer vor dem Griff, den sie umschließt
-   prims.push({t:"s",a:W(V.sub(ctr,V.mul(d,.04))),b:W(V.add(ctr,V.mul(d,.04))),r:fr,r2:fr,c:fc,dz:-.06})};
+   if(o.armor){prims.push({t:"s",a:W(V.sub(ctr,V.mul(d,.04))),b:W(V.add(ctr,V.mul(d,.04))),r:fr,r2:fr,c:fc,dz:-.06});return}
+   // Faust ohne Rüstung: etwas dunkler als der Unterarm und mit kräftigerem Umriss, damit sie sich vom Unterarm abhebt
+   prims.push({t:"k",a:W(V.sub(ctr,V.mul(d,.042))),b:W(V.add(ctr,V.mul(d,.042))),r:fr*1.1,r2:fr*1.1,c:CL.hand,dz:-.1})};
   if(o.armor){seg(E,Hd,.055,CL.kote,.05);seg(V.add(E,V.mul(V.sub(Hd,E),.3)),V.add(E,V.mul(V.sub(Hd,E),.5)),.065,CL.cuff);fist()}
-  else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),Hd,.035,CL.skin);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);fist()}
+  else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),V.add(E,V.mul(V.sub(Hd,E),.82)),.036,CL.skin,.027);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);fist()}
  }
  // Zusätzliche Punkte für Prüfwerkzeuge (tools/check-animations.js): Schultern, Hände, Hüften, Knöchel, Kopfmitte, Klingenanfang
  const legs=[[.09,p.rfx+.02,p.rf],[-.09,p.lfx-.02,p.lf]].map(([hx,fx,fz])=>({hip:W(v3(bx+hx,hy,bz)),ank:W(v3(fx,.27,fz))}));
@@ -165,6 +167,7 @@ function renderPrims(cam,prims){
    {const d=vis(q.nose);if(d<.25&&d>-.45){const E=cam(q.nose);ears+=`<circle cx="${n(E.x)}" cy="${n(E.y)}" r="${n(.012*E.s)}" FILL/>`}}
    return{z:P.z-q.r*.8,s:rs(rb)+shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
     (face.length?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="${face.join("")}" fill="${q.hc}" stroke="${q.hc}" stroke-width=".6" stroke-linejoin="round"/>`:"")+feat+rs(ra)}}
+  if(q.t==="k"){const r=comp([q],q.c,shade(q.c,-.5),1.4);r.z+=q.dz;return r}
   if(q.t==="f"){const r=comp(q.parts,q.c,q.oc||shade(q.c,-.45),q.ow||1.6);
    // deco: Kragen und Haut vorne, nur wenn die Brust zur Kamera zeigt
    const fd=q.deco?V.dot(q.fwd,fdir(q.parts[0].a)):1;
