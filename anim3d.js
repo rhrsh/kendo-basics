@@ -150,10 +150,10 @@ function lastBox(){return BOX}
 // Farben der Bühne (nur noch hell; setStage bleibt für die Werkzeuge)
 const STAGES={light:{wall:"#efe6d4",floor:"#e0cfac",grid:"#d2bd92",label:"#3d3d3a",halo:"#efe6d4",shadow:"#5a4320",trail:"#8794b8"}};
 let ST=STAGES.light;function setStage(t){ST=STAGES[t]||STAGES.light}
-function floor(cam){const ls=[];for(let x=-3;x<=3.01;x+=.5){const a=cam(v3(x,0,-2.5)),b=cam(v3(x,0,5));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-2.5;z<=5.01;z+=.5){const a=cam(v3(-3,0,z)),b=cam(v3(3,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
+function floor(cam){const ls=[];for(let x=-5;x<=5.01;x+=.5){const a=cam(v3(x,0,-4)),b=cam(v3(x,0,6));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}for(let z=-4;z<=6.01;z+=.5){const a=cam(v3(-5,0,z)),b=cam(v3(5,0,z));ls.push(`M${n(a.x)} ${n(a.y)}L${n(b.x)} ${n(b.y)}`)}
  const hz=cam(cam.far).y;
  // Wand und Boden breiter als das Bild, damit die App den Ausschnitt seitlich erweitern kann (fitStage)
- return `<rect x="-400" width="1180" height="330" fill="${ST.wall}"/><rect x="-400" y="${n(Math.max(0,hz))}" width="1180" height="330" fill="${ST.floor}"/><path d="${ls.join("")}" stroke="${ST.grid}" stroke-width="1"/>`}
+ return `<rect x="-600" y="-600" width="1580" height="1600" fill="${ST.wall}"/><rect x="-600" y="${n(Math.max(-600,hz))}" width="1580" height="1600" fill="${ST.floor}"/><path d="${ls.join("")}" stroke="${ST.grid}" stroke-width="1"/>`}
 // helpers for poses
 // Arme: Ober- und Unterarm je 0,34 m (Schulter bis Griff 0,68 m bei 1,7 m Körpergröße)
 const ARM=.34,REACH=.66;
