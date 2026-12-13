@@ -223,18 +223,23 @@ function play(i){stop();const ex=EX[D[i].a];if(!ex)return;
 // (über lastBox), mit Platz für den Ausruf. Reicht das nicht, werden die Figuren kleiner (höchstens auf 75 %),
 // und der Ausschnitt wird seitlich breiter, damit die Bühne die volle Breite füllt.
 const FCACHE={};
+// figSpan: Bildbereich aller Posen der Animation (alle 40 ms), auch über den Rand des 380×330-Bilds hinaus (Shinai beim Ausholen)
 function figSpan(ex,a,ci){const k=a+"/"+ci;if(FCACHE[k])return FCACHE[k];
- const tot=ex.fr.reduce((s,f)=>s+f.d,0);let y0=1e9,y1=-1e9;
- for(let t=0;t<tot;t+=40){const r=poseAt(ex.fr,t);scene(ex,ci,r.p,"",0,t);const b=lastBox();if(b){y0=Math.min(y0,b[1]);y1=Math.max(y1,b[3])}}
- const ki=ex.fr.some(f=>f.ki&&f.ki!=="#");return FCACHE[k]=[Math.max(0,y0-(ki?48:14)),Math.min(330,y1+12)]}
+ const tot=ex.fr.reduce((s,f)=>s+f.d,0);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ for(let t=0;t<tot;t+=40){const r=poseAt(ex.fr,t);scene(ex,ci,r.p,"",0,t);const b=lastBox();if(b){x0=Math.min(x0,b[0]);x1=Math.max(x1,b[2]);y0=Math.min(y0,b[1]);y1=Math.max(y1,b[3])}}
+ const ki=ex.fr.some(f=>f.ki&&f.ki!=="#");return FCACHE[k]=[y0-(ki?48:14),y1+12,x0-8,x1+8]}
+// Grundausschnitt: das 380×330-Bild, so weit vergrößert (Figuren kleiner), dass alle Posen hineinpassen
+function baseView(sp){const [y0,y1,x0,x1]=sp;let vy=Math.min(0,y0),vh=Math.max(330,y1-vy),vw=vh*380/330;
+ if(x1-x0>vw){vw=x1-x0;vh=vw*330/380}
+ const vx=Math.max(Math.min(190-vw/2,x0),x1-vw);if(vh>y1-vy&&y0<0)vy=Math.max(y1-vh,Math.min(vy,0));return{vx,vy,vw,vh}}
 function fitStage(){if(!act)return;const sv=act.svg,m=$("dmain");
- sv.setAttribute("viewBox","0 0 380 330");sv.style.height="";
+ const sp=figSpan(act.ex,D[cur].a,act.ci),[y0,y1]=sp,B=baseView(sp);
+ sv.setAttribute("viewBox",`${B.vx.toFixed(1)} ${B.vy.toFixed(1)} ${B.vw.toFixed(1)} ${B.vh.toFixed(1)}`);sv.style.height="";
  const over=m.scrollHeight-m.clientHeight;if(over<=0)return;
- const R=sv.getBoundingClientRect(),W=R.width,Hn=R.height,s=Math.min(W/380,Hn/330);if(!s)return;
- const [y0,y1]=figSpan(act.ex,D[cur].a,act.ci),span=y1-y0;
- const T=Math.max(Hn-over,span*s*.75),s2=Math.min(s,T/span),vh=Math.min(330,T/s2),vw=W/s2;
- const ys=Math.max(0,Math.min(330-vh,(y0+y1)/2-vh/2));
- sv.setAttribute("viewBox",`${(190-vw/2).toFixed(1)} ${ys.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);sv.style.height=T.toFixed(1)+"px"}
+ const R=sv.getBoundingClientRect(),W=R.width,Hn=R.height,s=Math.min(W/B.vw,Hn/B.vh);if(!s)return;
+ const span=y1-y0,T=Math.max(Hn-over,span*s*.75),s2=Math.min(s,T/span),vh=Math.min(B.vh,T/s2),vw=W/s2;
+ const ys=Math.max(B.vy,Math.min(B.vy+B.vh-vh,(y0+y1)/2-vh/2));
+ sv.setAttribute("viewBox",`${(B.vx+B.vw/2-vw/2).toFixed(1)} ${ys.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);sv.style.height=T.toFixed(1)+"px"}
 addEventListener("resize",()=>{if(act)fitStage()});
 function tick(now){if(!act)return;
  if(!act.paused)act.t+=(now-act.last)*(slowAnim?.45:.8);act.last=now;
