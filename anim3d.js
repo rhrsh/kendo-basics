@@ -105,12 +105,16 @@ function figure(p,o,prims){
   if(o.armor)seg(S,E,.055,col.gi);else seg(S,E,.064,col.gi,.056);
   // Faust: umfasst den Griff (links am Ende, rechts direkt unter dem Tsuba), länglich entlang der Klinge. Beim Te-no-uchi wird sie kurz etwas kleiner (zusammendrücken).
   const held=sx<0?(p.ol||0)<.5:(p.oh||0)<.5,fr=(o.armor?.052:.037)*(1-.12*(p.tn||0)),fc=o.armor?CL.kote:CL.skin;
-  const fist=()=>{if(!held||!o.weapon){ball(Hd,o.armor?.058:.042,fc);return}
+  const fist=()=>{if(!held||!o.weapon){ball(Hd,o.armor?.058:.034,fc);return}
    const back=V.norm(V.sub(V.sub(Hd,E),V.mul(d,V.dot(V.sub(Hd,E),d)))),ctr=V.add(Hd,V.mul(back,-.004));
    // dz: die Faust liegt immer vor dem Griff, den sie umschließt
-   prims.push({t:"s",a:W(V.sub(ctr,V.mul(d,.04))),b:W(V.add(ctr,V.mul(d,.04))),r:fr,r2:fr,c:fc,dz:-.06})};
+   if(o.armor){prims.push({t:"s",a:W(V.sub(ctr,V.mul(d,.04))),b:W(V.add(ctr,V.mul(d,.04))),r:fr,r2:fr,c:fc,dz:-.06});return}
+   // Faust ohne Rüstung, feingliedrig und in Hautfarbe: Handrücken, Finger (um den Griff gelegt, auf der Seite weg vom Unterarm)
+   // und Daumen (entlang des Griffs zur Spitze) als eine Form ohne Innenlinien
+   const T=(u,v)=>W(V.add(ctr,V.add(V.mul(d,u),V.mul(back,v)))),k=1-.12*(p.tn||0);
+   prims.push({t:"k",c:CL.skin,dz:-.1,parts:[{a:T(-.03,-.004),b:T(.03,-.004),r:.027*k,r2:.027*k},{a:T(-.026,.02),b:T(.026,.02),r:.019*k,r2:.019*k},{a:T(.018,-.012),b:T(.05,-.002),r:.012,r2:.01}]})};
   if(o.armor){seg(E,Hd,.055,CL.kote,.05);seg(V.add(E,V.mul(V.sub(Hd,E),.3)),V.add(E,V.mul(V.sub(Hd,E),.5)),.065,CL.cuff);fist()}
-  else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),Hd,.035,CL.skin);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);fist()}
+  else{seg(V.add(E,V.mul(V.sub(Hd,E),.25)),V.add(E,V.mul(V.sub(Hd,E),.86)),.032,CL.skin,.021);seg(E,V.add(E,V.mul(V.sub(Hd,E),.3)),.06,col.gi);fist()}
  }
  // Zusätzliche Punkte für Prüfwerkzeuge (tools/check-animations.js): Schultern, Hände, Hüften, Knöchel, Kopfmitte, Klingenanfang
  const legs=[[.09,p.rfx+.02,p.rf],[-.09,p.lfx-.02,p.lf]].map(([hx,fx,fz])=>({hip:W(v3(bx+hx,hy,bz)),ank:W(v3(fx,.27,fz))}));
@@ -165,6 +169,7 @@ function renderPrims(cam,prims){
    {const d=vis(q.nose);if(d<.25&&d>-.45){const E=cam(q.nose);ears+=`<circle cx="${n(E.x)}" cy="${n(E.y)}" r="${n(.012*E.s)}" FILL/>`}}
    return{z:P.z-q.r*.8,s:rs(rb)+shape(`fill="${oc}" stroke="${oc}" stroke-width="1.2" stroke-linejoin="round"`)+shape(`fill="${q.c}"`)+
     (face.length?`<clipPath id="hc${++HID}"><circle cx="${n(P.x)}" cy="${n(P.y)}" r="${n(R)}"/></clipPath><path clip-path="url(#hc${HID})" d="${face.join("")}" fill="${q.hc}" stroke="${q.hc}" stroke-width=".6" stroke-linejoin="round"/>`:"")+feat+rs(ra)}}
+  if(q.t==="k"){const r=comp(q.parts,q.c,shade(q.c,-.35),1.2);r.z+=q.dz;return r}
   if(q.t==="f"){const r=comp(q.parts,q.c,q.oc||shade(q.c,-.45),q.ow||1.6);
    // deco: Kragen und Haut vorne, nur wenn die Brust zur Kamera zeigt
    const fd=q.deco?V.dot(q.fwd,fdir(q.parts[0].a)):1;
