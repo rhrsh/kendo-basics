@@ -607,16 +607,21 @@ function scene(ex,ci,p,kw,bare,t){const cam=ex.cams[ci][2]&&t!=null?dynCam(ex,ex
  return s}
 // Klingenspur: Band zwischen Monouchi und Spitze über die letzten ~130 ms, sichtbar nur bei schneller Klinge
 // (also im Schlag), blasst nach hinten aus. Zeigt den Weg des Schlags (groß ausholen, Mittellinie, schräger Weg).
-const TRS=10,TRDT=13;
+const TRS=6,TRDT=12;
 // Monouchi und Spitze ohne die ganze Figur zu zeichnen (gleiche Rechnung wie in figure())
 function blade(p,o){const bz=(p.rf+p.lf)/2+.025,bx=(p.rfx+p.lfx)/2,d=bdir(p),B0=V.sub(v3(bx+p.lx,p.ly-(p.sq||0),bz+p.lz),V.mul(d,p.go||0)),
  at=t=>toW(o.place,p,V.add(B0,V.mul(d,t))),bk=o.weapon==="bokuto";return[at(bk?.9:.97),at(bk?1.02:1.15)]}
 function trail(ex,cam,t){const fr=ex.fr,tot=fr.reduce((a,f)=>a+f.d,0);if(!tot)return"";let s="";
+ // nur im Schlag selbst (Abschnitt mit Ausruf), nicht beim Ausholen
+ const sg=poseAt(fr,t).seg;if(!sg||!fr[sg].ki)return"";
  const smp=[];for(let i=0;i<=TRS;i++){const tt=((t-i*TRDT)%tot+tot)%tot,P=poseAt(fr,tt).p;smp.push(P)}
+ // Schmaler Keil hinter der Spitze (keine Fahne): Die Innenkante rückt mit dem Alter vom Monouchi zur Spitze,
+ // die Deckkraft fällt quadratisch ab, sichtbar erst ab 10 m/s, höchstens 0,35.
+ const L=(a,b,k)=>V.add(a,V.mul(V.sub(b,a),k)),kin=i=>.35+.65*i/TRS;
  for(const o of ex.figs){if(!o.weapon)continue;const pts=smp.map(P=>blade(P[o.key],o));
   for(let i=0;i<TRS;i++){const [m0,t0]=pts[i],[m1,t1]=pts[i+1],v=V.len(V.sub(t0,t1))/(TRDT/1000);
-   if(v>45)break;const a=Math.min(1,Math.max(0,(v-6)/8))*.7*(1-i/TRS);if(a<.02)continue;
-   const q=[m0,t0,t1,m1].map(cam);s+=`<path d="M${q.map(P=>n(P.x)+" "+n(P.y)).join("L")}Z" fill="${ST.trail}" opacity="${n(a*100)/100}"/>`}}
+   if(v>45)break;const a=Math.min(1,Math.max(0,(v-10)/10))*.35*(1-i/TRS)**2;if(a<.02)continue;
+   const q=[L(m0,t0,kin(i)),t0,t1,L(m1,t1,kin(i+1))].map(cam);s+=`<path d="M${q.map(P=>n(P.x)+" "+n(P.y)).join("L")}Z" fill="${ST.trail}" opacity="${n(a*100)/100}"/>`}}
  return s}
 // Prüfungsform Kihon 1 und 2 mit Reihō, wie bei Nihon Kendo Kata (Quelle: Kaminarikan, „Bokuto ni yoru Kendo
 // Kihon-waza Keiko-ho“: neun Schritte Abstand, drei Schritte vor auf Issoku-ittō, nach jeder Form fünf Schritte zurück).
