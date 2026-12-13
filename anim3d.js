@@ -563,7 +563,23 @@ const CAMCACHE=new Map();
 function getCam(c){if(!CAMCACHE.has(c))CAMCACHE.set(c,camera(c.e,c.t,c.f));return CAMCACHE.get(c)}
 // bare: ohne Boden und Namensschilder (Vorschaubilder der Liste), 1 auch ohne Fußspuren, 2 mit Fußspuren. (Vorschaubilder der Liste). Blitz und Ausruf steuert die Pose (f, kv).
 // t (Animationszeit, optional): zeichnet die Klingenspur der letzten Millisekunden
-function scene(ex,ci,p,kw,bare,t){const cam=getCam(ex.cams[ci][1]),prims=[],out={},fp=[],sh=[];
+// Mitfahrende Kamera (dritter Eintrag in cams gesetzt): Ausschnitt folgt den beiden Figuren entlang z. Stehen sie nah
+// beieinander, fährt die Kamera heran (Abstand bis auf CTMIN), stehen sie weit auseinander (Rei auf neun Schritte),
+// zieht sie zurück bis zur gegebenen Kamera. Geglättet: Die Kamera zieht schon vor dem Auseinandergehen zurück.
+const CTDT=50,CTW=24,CTS=14,CTMIN=.5,CTCACHE=new Map();
+function camTrack(ex){if(CTCACHE.has(ex))return CTCACHE.get(ex);
+ const tot=ex.fr.reduce((a,f)=>a+f.d,0),n=Math.ceil(tot/CTDT)+1,lo=[],hi=[];
+ for(let i=0;i<n;i++){const p=poseAt(ex.fr,i*CTDT).p,zk=(p.k.oz||0)+(p.k.rf+p.k.lf)/2,zm=MP.z-((p.m.oz||0)+(p.m.rf+p.m.lf)/2);
+  lo.push(Math.min(zk,zm)-.8);hi.push(Math.max(zk,zm)+.8)}
+ const win=(a,w,f)=>a.map((_,i)=>f(a.slice(Math.max(0,i-w),i+w+1)));
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const l=win(win(lo,CTW,a=>Math.min(...a)),CTS,avg),h=win(win(hi,CTW,a=>Math.max(...a)),CTS,avg);
+ const big=Math.max(...h.map((v,i)=>v-l[i])),r={tot,c:l.map((v,i)=>(v+h[i])/2),k:l.map((v,i)=>Math.max(CTMIN,(h[i]-v)/big))};
+ CTCACHE.set(ex,r);return r}
+function dynCam(ex,c,t){const r=camTrack(ex),x=Math.max(0,Math.min(r.k.length-1.001,(t%r.tot)/CTDT)),i=Math.floor(x),u=x-i,
+  k=r.k[i]+(r.k[i+1]-r.k[i])*u,cz=r.c[i]+(r.c[i+1]-r.c[i])*u,T=v3(c.t.x,c.t.y,cz);
+ return camera(V.add(T,V.mul(V.sub(c.e,c.t),k)),T,c.f)}
+function scene(ex,ci,p,kw,bare,t){const cam=ex.cams[ci][2]&&t!=null?dynCam(ex,ex.cams[ci][1],t):getCam(ex.cams[ci][1]),prims=[],out={},fp=[],sh=[];
  for(const o of ex.figs)out[o.key]=figure(p[o.key],{...o,prints:ex.prints,fp,sh:bare?null:sh},prims);
  const poly=q=>q.pts.map(v=>{const P=cam(v);return n(P.x)+" "+n(P.y)}).join("L");
  let s=(bare?"":floor(cam))+(bare===1?"":fp.map(q=>`<path d="M${poly(q)}Z" fill="${q.c}" opacity=".8"/>`).join(""))+
@@ -629,7 +645,7 @@ const fullSeq=forms=>[
  [1,both({oz:-KD,rf:0,lf:0}),"","",1]];
 const FULLS=fullSeq([F1S,F2S]);
 const FULL0={...B,...SAGR,oz:-KD,rf:0,lf:0,rh:0,lh:0};
-EX.formfull={figs:FIGB,cams:[["Von der Seite",C(v3(6.2,1.7,1.15),v3(0,.85,1.15),330)],["Schräg von oben",C(v3(4.6,4.2,-.9),v3(0,.6,1.15),330)]],fr:seq({k:FULL0,m:FULL0},FULLS)};
+EX.formfull={figs:FIGB,cams:[["Von der Seite",C(v3(6.2,1.7,1.15),v3(0,.85,1.15),330),1],["Schräg von oben",C(v3(4.6,4.2,-.9),v3(0,.6,1.15),330),1]],fr:seq({k:FULL0,m:FULL0},FULLS)};
 // 5. Kyu: derselbe Rahmen mit Kihon 3, 4 und 5
-EX.formfull5={figs:FIGB,cams:[["Von der Seite",C(v3(6.2,1.7,1.15),v3(0,.85,1.15),330)],["Schräg von oben",C(v3(4.6,4.2,-.9),v3(0,.6,1.15),330)]],fr:seq({k:FULL0,m:FULL0},fullSeq([F3S,F4S,F5S]))};
+EX.formfull5={figs:FIGB,cams:[["Von der Seite",C(v3(6.2,1.7,1.15),v3(0,.85,1.15),330),1],["Schräg von oben",C(v3(4.6,4.2,-.9),v3(0,.6,1.15),330),1]],fr:seq({k:FULL0,m:FULL0},fullSeq([F3S,F4S,F5S]))};
 if(typeof module!=="undefined")module.exports={EX,scene,setStage,lastBox};
