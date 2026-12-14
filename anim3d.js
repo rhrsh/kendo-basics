@@ -459,11 +459,15 @@ const KKM=aim(v3(0,1.68,1.5),{lx:0,ly:1.32,lz:.45},1.15,{kv:1});
 const KTR={lx:.02,ly:1.7,lz:.2,dx:.6,dy:.78,dz:-.15},KTL={lx:-.02,ly:1.7,lz:.2,dx:-.6,dy:.78,dz:-.15};
 const K5ST=.3;
 // Okuri-ashi über eine Strecke: n Schritte, jeweils rechts vor, links zieht nach (deutlich sichtbare Bahn)
-function k5Walk(r0,l0,D,n,cap,ex,du){const out=[];for(let i=1;i<=n;i++){const d=D*i/n,[a,b]=du?du[i-1]:[210,200];
- out.push([a,{rf:r0+d,...(i===1?ex||{}:{})},i===1?cap:"","",1],[b,{lf:l0+d},""])}return out}
+// sx = [[rfx0,lfx0],[rfx1,lfx1]]: seitliches Versetzen, über die ersten drei Schritte verteilt (sonst zu schneller erster Schritt).
+function k5Walk(r0,l0,D,n,cap,ex,du,sx){const out=[];for(let i=1;i<=n;i++){const d=D*i/n,[a,b]=du?du[i-1]:[210,200],
+ w=sx?Math.min(1,i/3):0,X=sx?j=>sx[0][j]+(sx[1][j]-sx[0][j])*w:null;
+ out.push([a,{rf:r0+d,...(i===1?ex||{}:{}),...(sx?{rfx:X(0)}:{})},i===1?cap:"","",1],[b,{lf:l0+d,...(sx?{lfx:X(1)}:{})},""])}return out}
 // Durchgehen nach dem Schlag mit Schwung (kendo-guide.com, Q&A Fumikomi: nach dem Schlag läuft der Körper weiter,
 // man kann nicht sofort anhalten): direkt nach dem Nachziehen des linken Fußes schnelle Okuri-ashi-Schritte, die langsamer werden.
 const RUSH=[[180,165],[195,175],[225,195],[260,220]];
+// Uchikomi läuft schneller durch (auf Wunsch, v97): etwa 25 % kürzere Schritte in der Zeit.
+const RUSHU=[[145,135],[155,140],[180,155],[210,180]];
 function k5Back(r0,l0,D,cap){const n=Math.ceil(D/.3-1e-9),out=[];for(let i=1;i<=n;i++){const d=D*i/n;
  out.push([300,{lf:l0-d},i===1?cap:"","",1],[260,{rf:r0-d},""])}return out}
 function k5Kiri(S0,last){const out=[[650,{...UP,...k5At({},S0),f:0,kv:0},"Ausholen"],[300,{...k5At(KKM,S0+.5),lf:-.2+S0,fk:1},"Shōmen: großer Schritt vor, rechter Fuß setzt mit dem Treffer auf (Fumikomi)","Men!"]];
@@ -499,7 +503,7 @@ function k5Run(st,kind){const out=[[450,{...KH,ox:st.ox,oz:st.oz,yaw:st.yaw,rf:.
   if(w==="Dō!")out.push([120,{lx:.06,ly:1.5,lz:.25,dx:.55,dy:.75,dz:-.35},"Hände drehen für den Dō-Schlag","",1]);
   out.push([w==="Kote!"||!i?270:240,{...h,lf:Math.max(lfP,h.lf-.4),fk:1},`${w} Schritt vor, rechter Fuß stampft mit dem Treffer auf`,w],[200,{lf:h.lf,f:0,fk:0},"Linker Fuß zieht sofort nach"]);lfP=h.lf});
  const last=hits[hits.length-1][1],S=last.rf-.15;
- const UW=1.2;out.push(...k5Walk(.15+S,-.2+S,UW,4,"Mit Schwung durchgehen (Okuri-ashi), dabei in Chūdan, Zanshin",{...KH,kv:0,...(kind==="kmd"?{rfx:.3,lfx:.1}:{})},RUSH),[400,{},""]);
+ const UW=1.2;out.push(...k5Walk(.15+S,-.2+S,UW,4,"Mit Schwung durchgehen (Okuri-ashi), dabei in Chūdan, Zanshin",{...KH,kv:0},kind==="kmd"?[[190,150],...RUSHU.slice(1)]:RUSHU,kind==="kmd"?[[.1,-.1],[.3,.1]]:null),[400,{},""]);
  const ow=k5Conv(st,S+UW),ns={ox:ow.ox+(kind==="kmd"?.2*Math.cos(st.yaw):0),oz:ow.oz,yaw:st.yaw-Math.PI};
  out.push([1,{ox:ns.ox,oz:ns.oz,rf:.15,lf:-.2,rfx:.1,lfx:-.1},"","",1],[550,{yaw:ns.yaw},"Umdrehen, links herum"],[250,{},""]);
  return [out,ns]}
