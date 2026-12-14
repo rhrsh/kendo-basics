@@ -98,6 +98,7 @@ Lern-App für die Kendo-Kyu-Prüfungen. Zielgruppe: Kendo-Anfänger, Nutzung vor
 
 ## Prüfen
 
+- GitHub Action `.github/workflows/check.yml` (Prüfungen) läuft bei jedem Pull Request nach `main` und bei jedem Push auf `main`: `tools/check-all.js` und bei geänderten App-Dateien die Prüfung, ob `V` in `sw.js` hochgezählt wurde. Erst mergen, wenn sie grün ist (`gh api repos/rhrsh/kendo-basics/commits/<sha>/check-runs`).
 - Vor jedem Veröffentlichen `node tools/check-all.js` ausführen: Es startet alle Prüfungen (Bewegungsfehler, Klinge im eigenen Körper, Schlag und Fußschritt, Vergleich mit gespeichertem Stand) und muss „alle Prüfungen bestanden“ melden. Der Vergleich (`tools/snapshot.js`) nimmt für jede Übung alle 50 ms Spitze, Monouchi, Hände, Kopf, Brust und Füße auf und meldet jede Übung, die sich um mehr als 5 mm oder in der Dauer geändert hat. Ändert sich eine Übung, die nicht geändert werden sollte, ist das ein Fehler. Nur wenn genau die gewollten Übungen gemeldet werden: `node tools/snapshot.js --update` und den neuen Stand mit einchecken. Reine Zeichenänderungen dürfen keine Übung melden.
 
 - Nach Änderungen an Posen oder Kameras: `node tools/render-sheets.js <übung>` ausführen und die Bilder in `sheets/` ansehen. Treffer, Überdeckungen und Bildausschnitt kontrollieren.
