@@ -465,6 +465,8 @@ function k5Walk(r0,l0,D,n,cap,ex,du,sx){const out=[];for(let i=1;i<=n;i++){const
  out.push([a,{rf:r0+d,...(i===1?ex||{}:{}),...(sx?{rfx:X(0)}:{})},i===1?cap:"","",1],[b,{lf:l0+d,...(sx?{lfx:X(1)}:{})},""])}return out}
 // Durchgehen nach dem Schlag mit Schwung (kendo-guide.com, Q&A Fumikomi: nach dem Schlag läuft der Körper weiter,
 // man kann nicht sofort anhalten): direkt nach dem Nachziehen des linken Fußes schnelle Okuri-ashi-Schritte, die langsamer werden.
+// Durchlaufen nach dem ersten Shōmen im Kirikaeshi (zwei Schritte)
+const KRUN=.6;
 const RUSH=[[180,165],[195,175],[225,195],[260,220]];
 // Uchikomi läuft schneller durch (auf Wunsch, v97): etwa 25 % kürzere Schritte in der Zeit.
 const RUSHU=[[145,135],[155,140],[180,155],[210,180]];
@@ -473,12 +475,15 @@ function k5Back(r0,l0,D,cap){const n=Math.ceil(D/.3-1e-9),out=[];for(let i=1;i<=
 function k5Kiri(S0,last){const out=[[650,{...UP,...k5At({},S0),f:0,kv:0},"Ausholen"],[300,{...k5At(KKM,S0+.5),lf:-.2+S0,fk:1},"Shōmen: großer Schritt vor, rechter Fuß setzt mit dem Treffer auf (Fumikomi)","Men!"]];
  let S=S0+.5;const side=i=>i%2===0?[KTR,KKA,"linke Kopfseite"]:[KTL,KKB,"rechte Kopfseite"];
  if(last)return out;
+ // Ohne Motodachi kein Tai-atari: nach dem Shōmen zieht der linke Fuß sofort nach, dann zwei Okuri-ashi-Schritte
+ // durchlaufen (auf Wunsch, v98), erst dann beginnen die vier Sayu-Men vor.
+ out.push([180,{...KH,...k5At({},S),f:0,fk:0},"Linker Fuß zieht sofort nach"],...k5Walk(.15+S,-.2+S,KRUN,2,"Zwei Schritte durchlaufen (Okuri-ashi), Chūdan",{kv:0},RUSH),[200,{},""]);S+=KRUN;
  for(let i=0;i<4;i++){const [tl,hb,nm]=side(i);S+=K5ST;
-  out.push([260,{...UP,lf:-.2+S-K5ST,f:0,kv:0,fk:0},"Ausholen, gerade über den Kopf, linker Fuß zieht nach","",1],[80,tl,"","",1],[170,{...k5At(hb,S),lf:-.2+S-K5ST},`Men auf die ${nm}, rechter Fuß setzt mit dem Treffer auf`,"Men!"])}
+  out.push([260,{...UP,lf:-.2+S-K5ST,f:0,kv:0,fk:0},i?"Ausholen, gerade über den Kopf, linker Fuß zieht nach":"Ausholen, gerade über den Kopf","",1],[80,tl,"","",1],[170,{...k5At(hb,S),lf:-.2+S-K5ST},`Men auf die ${nm}, rechter Fuß setzt mit dem Treffer auf`,"Men!"])}
  out.push([200,{lf:-.2+S},"Linker Fuß zieht nach"]);
  for(let i=0;i<5;i++){const [tl,hb,nm]=side(i);S-=K5ST;
   out.push([270,{...UP,lf:-.2+S,f:0,kv:0},"Ausholen, linker Fuß tritt zurück","",1],[80,tl,"","",1],[170,k5At(hb,S),`Men auf die ${nm}, rechter Fuß folgt zurück`,"Men!"])}
- out.push([500,{...KH,...k5At({},S0),f:0,kv:0},"Abstand nehmen, Chūdan-no-kamae"],[250,{},""]);return out}
+ out.push([400,{...KH,...k5At({},S-.2),f:0,kv:0},"Abstand nehmen, Chūdan-no-kamae"],...k5Back(.15+S-.2,-.2+S-.2,S-.2-S0,""),[250,{},""]);return out}
 EX.kirikaeshi={figs:SOLO,cams:[["Schräg von hinten",C(v3(1.7,2.0,-1.9),v3(0,1.05,1.1),310)],["Von der Seite",C(v3(4.1,1.5,1.1),v3(0,1.0,1.1),330)]],fr:solo([
  [500,{},"Chūdan-no-kamae"],...k5Kiri(0),...k5Kiri(0),...k5Kiri(0,1),
  [180,{...k5At({},.5),f:0,fk:0},"Linker Fuß zieht sofort nach"],...k5Walk(.65,.3,1.2,4,"Mit Schwung durchgehen (Okuri-ashi), dabei in Chūdan, Zanshin",{...KH,kv:0},RUSH),[500,{},""],
